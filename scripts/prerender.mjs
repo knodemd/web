@@ -18,7 +18,24 @@ const { render } = await import(path.join(ssr, 'entry-server.js'))
 const template = readFileSync(path.join(dist, 'index.html'), 'utf8')
 
 const pages = [
-  { page: 'home', file: 'index.html' },
+  { page: 'home', file: 'index.html', other: { es: '/es/' } },
+  {
+    page: 'es',
+    file: 'es/index.html',
+    lang: 'es',
+    other: { en: '/' },
+    title: 'Knode: cambia de IA, no de memoria',
+    description:
+      'Knode reúne tus notas, conversaciones, correo y reuniones en una sola memoria, en tu Mac, y las IA que autorices pueden buscar en ella. Gratis y de código abierto.',
+  },
+  {
+    page: 'es/install',
+    file: 'es/install/index.html',
+    lang: 'es',
+    other: { en: '/install' },
+    title: 'Instalar - Knode',
+    description: 'Instala la app de Knode para Mac o el comando knode, y conecta tus IA.',
+  },
   {
     page: 'changelog',
     file: 'changelog/index.html',
@@ -42,9 +59,9 @@ const pages = [
   {
     page: 'install',
     file: 'install/index.html',
+    other: { es: '/es/install' },
     title: 'Install - Knode',
-    description:
-      'Install the knode command and the Mac app, and connect your AI agents. Coming with v0.1.',
+    description: 'Install the Knode app for Mac or the knode command, and connect your AIs.',
   },
   {
     page: 'plan',
@@ -80,7 +97,8 @@ const pages = [
   },
 ]
 
-for (const { page, file, title, description } of pages) {
+const site = 'https://knode.md'
+for (const { page, file, title, description, lang = 'en', other } of pages) {
   let html = template.replace(
     '<div id="root"><!--app--></div>',
     `<div id="root" data-page="${page}">${render(page)}</div>`,
@@ -88,6 +106,26 @@ for (const { page, file, title, description } of pages) {
   if (title) html = html.replace(/<title>.*?<\/title>/, `<title>${title}</title>`)
   if (description)
     html = html.replace(/(<meta\s+name="description"\s+content=")[^"]*/, `$1${description}`)
+  const url = site + '/' + file.replace(/index\.html$/, '')
+  html = html.replace('<html lang="en">', `<html lang="${lang}">`)
+  if (lang === 'es') html = html.replace('/og-image.png', '/og-image-es.png')
+  if (page === 'not-found') html = html.replace(/\s*<link rel="canonical"[^>]*>/, '')
+  else {
+    const links = other
+      ? [
+          [lang, url],
+          ...Object.entries(other).map(([l, p]) => [l, site + p.replace(/([^/])$/, '$1/')]),
+        ]
+          .map(([l, u]) => `\n    <link rel="alternate" hreflang="${l}" href="${u}" />`)
+          .join('')
+      : ''
+    html = html
+      .replace(/(<link rel="canonical" href=")[^"]*(" \/>)/, `$1${url}$2${links}`)
+      .replace(/(<meta property="og:url" content=")[^"]*/, `$1${url}`)
+    if (title) html = html.replace(/(<meta\s+property="og:title"\s+content=")[^"]*/, `$1${title}`)
+    if (title && description)
+      html = html.replace(/(<meta\s+property="og:description"\s+content=")[^"]*/, `$1${description}`)
+  }
   mkdirSync(path.dirname(path.join(dist, file)), { recursive: true })
   writeFileSync(path.join(dist, file), html)
 }

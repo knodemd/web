@@ -16,6 +16,8 @@ import NotFoundPage from '@/pages/NotFoundPage'
 // A docs page is 'docs' plus its slug: 'docs', 'docs/install'.
 export type Page =
   | 'home'
+  | 'es'
+  | 'es/install'
   | 'changelog'
   | 'brand'
   | 'developers'
@@ -30,6 +32,8 @@ const routes: Record<string, Page> = {
   '/handbook': 'handbook',
   '/docs': 'docs',
   '/': 'home',
+  '/es': 'es',
+  '/es/install': 'es/install',
   '/changelog': 'changelog',
   '/brand': 'brand',
   '/developers': 'developers',
@@ -54,23 +58,32 @@ export function pageForPath(path: string): Page {
   return routes[clean] ?? 'not-found'
 }
 
+/** The pages with a translation, and where it is. */
+const translated: Partial<Record<Page, string>> = {
+  home: '/es/',
+  es: '/',
+  install: '/es/install',
+  'es/install': '/install',
+}
+
 export default function App({ page }: { page: Page }) {
+  const lang = page === 'es' || page === 'es/install' ? 'es' : 'en'
   return (
-    <Layout>
+    <Layout lang={lang} other={translated[page] ?? '/es/'}>
       {page.startsWith('handbook') ? (
         <HandbookPage slug={page.replace(/^handbook\/?/, '')} />
       ) : page.startsWith('docs') ? (
         <DocsPage slug={page.replace(/^docs\/?/, '')} />
-      ) : page === 'home' ? (
-        <HomePage />
+      ) : page === 'home' || page === 'es' ? (
+        <HomePage lang={lang} />
       ) : page === 'changelog' ? (
         <ChangelogPage />
       ) : page === 'brand' ? (
         <BrandPage />
       ) : page === 'developers' ? (
         <DevelopersPage />
-      ) : page === 'install' ? (
-        <InstallPage />
+      ) : page === 'install' || page === 'es/install' ? (
+        <InstallPage lang={lang} />
       ) : page === 'plan' ? (
         <PlanPage />
       ) : page === 'licenses' ? (

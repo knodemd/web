@@ -4,7 +4,7 @@ import { releases } from '@/content/releases'
 
 export default function ChangelogPage() {
   return (
-    <section className="mx-auto max-w-[1120px] px-6 pt-[clamp(40px,8vw,96px)]">
+    <section className="mx-auto max-w-[1200px] px-6 pt-[clamp(40px,8vw,96px)]">
       <div className="hero">
         <p className="m-0 mb-6 font-line text-[15px] text-accent uppercase">Changelog</p>
         <h1 className="m-0 font-block text-[clamp(32px,8vw,80px)] leading-[1.06] font-normal uppercase">

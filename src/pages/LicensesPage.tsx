@@ -46,7 +46,7 @@ const licenses: {
 export default function LicensesPage() {
   return (
     <>
-      <section className="hero mx-auto max-w-[1120px] px-6 pt-[clamp(40px,8vw,96px)]">
+      <section className="hero mx-auto max-w-[1200px] px-6 pt-[clamp(40px,8vw,96px)]">
         <p className="m-0 mb-6 font-line text-[15px] leading-[1.2] tracking-[.02em] text-accent uppercase">
           Licenses
         </p>
@@ -63,7 +63,7 @@ export default function LicensesPage() {
 
       <section
         aria-label="The two licenses"
-        className="mx-auto max-w-[1120px] px-6 pt-[clamp(56px,8vw,96px)]"
+        className="mx-auto max-w-[1200px] px-6 pt-[clamp(56px,8vw,96px)]"
       >
         <ul className="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(min(100%,420px),1fr))] gap-4 p-0">
           {licenses.map((l) => (

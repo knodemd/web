@@ -1,6 +1,6 @@
 // Scroll reveal for the sections below the first screen. Nothing is hidden until this runs, so
 // the prerendered page reads the same without JavaScript; whatever is already on screen stays
-// as it is, and the rest rises in as it scrolls into view.
+// as it is, and the rest rises in as it scrolls into view. The home page has its own movement.
 const SELECTOR = 'main > section:not(:first-child)'
 
 function targets(): HTMLElement[] {

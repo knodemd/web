@@ -10,3 +10,6 @@ export type Release = {
 }
 
 export const releases = data as Release[]
+
+/** Whether there is a version anyone can download. */
+export const released = releases.length > 0

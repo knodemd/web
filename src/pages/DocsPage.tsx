@@ -33,7 +33,7 @@ function Nav({ current }: { current: string }) {
 export default function DocsPage({ slug }: { slug: string }) {
   const page = docsPage(slug) ?? docsPage('')!
   return (
-    <section className="mx-auto grid max-w-[1120px] gap-10 px-6 pt-[clamp(32px,6vw,72px)] md:grid-cols-[240px_minmax(0,1fr)] md:gap-14">
+    <section className="mx-auto grid max-w-[1200px] gap-10 px-6 pt-[clamp(32px,6vw,72px)] md:grid-cols-[240px_minmax(0,1fr)] md:gap-14">
       <aside className="md:sticky md:top-24 md:self-start">
         <details className="md:hidden" open={false}>
           <summary className="cursor-pointer font-line text-[13px] text-muted uppercase">

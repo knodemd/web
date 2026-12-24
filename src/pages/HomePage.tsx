@@ -1,158 +1,171 @@
 import Button from '@/components/Button'
-import Icon from '@/components/Icon'
-import AsciiField from '@/components/AsciiField'
-import type { IconName } from '@/brand/icons'
+import Cta from '@/components/Cta'
+import AppTour from '@/home/AppTour'
+import Demo from '@/home/Demo'
+import Gather from '@/home/Gather'
+import Switch from '@/home/Switch'
+import { useAccess } from '@/home/useAccess'
+import { AIS, home, type Lang } from '@/content/home'
+import '@/home/home.css'
 
-const GH = 'https://github.com/knodemd'
-
-const principles: { icon: IconName; title: string; text: React.ReactNode }[] = [
-  {
-    icon: 'file',
-    title: 'Yours',
-    text: (
-      <>
-        Your thoughts live in <code className="font-mono text-[.9em]">.knode</code> files on your
-        own devices. No lock-in, no “our data”.
-      </>
-    ),
-  },
-  {
-    icon: 'link',
-    title: 'Open',
-    text: 'An open, documented file format and open-source code, from the very first commit.',
-  },
-  {
-    icon: 'node',
-    title: 'Native',
-    text: "Built for Mac first, then iPhone and iPad, with each platform's own tools. Works offline.",
-  },
-  {
-    icon: 'note',
-    title: 'Markdown',
-    text: 'Every node is Markdown. Your agents read it as it is, and any space can live as a folder of .md files too.',
-  },
-]
-
-const repos = [
-  { repo: 'knodemd/handbook', what: 'How the project works' },
-  { repo: 'knodemd/brand', what: 'The brand kit' },
-  { repo: 'knodemd/web', what: 'This website' },
-]
-
-export default function HomePage() {
+export default function HomePage({ lang }: { lang: Lang }) {
+  const t = home[lang]
+  const state = useAccess()
   return (
-    <>
-      <section className="relative overflow-hidden pt-[clamp(40px,8vw,96px)] pb-[clamp(140px,22vw,260px)]">
-        <AsciiField />
-        <div className="hero relative z-10 mx-auto max-w-[1120px] px-6">
-          <p className="m-0 mb-6 font-line text-[15px] leading-[1.2] tracking-[.02em] text-accent uppercase">
-            Open source. In early development.
-          </p>
-          <h1 className="m-0 font-block text-[clamp(32px,10.2vw,116px)] leading-[1.06] font-normal uppercase text-balance">
-            Connect your
-            <br />
-            thoughts.
-            <br />
-            <span className="highlight">Naturally.</span>
+    <div className="home" data-lang={lang}>
+      <section className="first">
+        <div className="first-text">
+          <h1>
+            {t.hero.title.map((line) => (
+              <span key={line}>{line} </span>
+            ))}
           </h1>
-          <p className="mt-8 mb-0 max-w-[34em] text-[clamp(18px,2vw,21px)] text-muted">
-            Knode turns your notes and your AI conversations into a map of knowledge that is yours,
-            saved in an open <code className="font-mono text-[.9em] text-fg">.knode</code> file.
-            Native, local first, open source.
-          </p>
-          <div className="mt-10 flex flex-wrap gap-3">
-            <Button href={GH} primary>
-              <Icon name="github" />
-              Follow on GitHub
-            </Button>
-            <Button href="/handbook">
-              <Icon name="note" />
-              Read the handbook
-            </Button>
+          <p>{t.hero.lead}</p>
+          <div className="actions">
+            <Cta lang={lang} />
+            <Button href="https://github.com/knodemd/knode">{t.hero.code}</Button>
+          </div>
+          <small>{t.hero.needs}</small>
+        </div>
+        <div className="first-demo">
+          <div>
+            <Demo lang={lang} {...state} />
+            <p className="note">{t.demo.invented}</p>
           </div>
         </div>
-        <img
-          src="/assets/img/node-field.svg"
-          alt=""
-          width={1280}
-          height={480}
-          className="field pointer-events-none absolute right-0 -bottom-0.5 left-0 h-[clamp(120px,20vw,260px)] w-full object-cover object-top opacity-(--field-opacity)"
-        />
       </section>
 
-      <section
-        id="what"
-        aria-labelledby="h-what"
-        className="mx-auto max-w-[1120px] px-6 pt-[clamp(64px,9vw,112px)]"
-      >
-        <h2
-          id="h-what"
-          className="principles-heading m-0 mb-8 font-line text-[15px] leading-none font-normal text-muted uppercase"
-        >
-          What we're building
-        </h2>
-        <ul className="m-0 grid list-none grid-cols-1 gap-4 p-0 min-[560px]:grid-cols-2 lg:grid-cols-4">
-          {principles.map((p, index) => (
-            <li
-              key={p.title}
-              className="principle-card rounded-[18px] border border-line bg-panel p-7"
-            >
-              <div className="flex items-center justify-between">
-                <span className="principle-icon inline-flex text-accent">
-                  <Icon name={p.icon} className="size-7" />
-                </span>
-                <span aria-hidden="true" className="font-line text-[12px] text-muted">
-                  0{index + 1}
-                </span>
-              </div>
-              <h3 className="mt-[22px] mb-2 font-block text-[26px] leading-none font-normal uppercase">
-                {p.title}
-              </h3>
-              <p className="m-0 text-muted">{p.text}</p>
+      <Gather lang={lang} />
+
+      <section className="access" aria-labelledby="h-access">
+        <div className="wrap">
+          <h2 id="h-access">{t.access.title}</h2>
+          <p className="lead">{t.access.text}</p>
+          <table>
+            <thead>
+              <tr>
+                <td />
+                {t.access.spaces.map((s) => (
+                  <th key={s} scope="col">
+                    {s}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {AIS.map((ai, a) => (
+                <tr key={ai}>
+                  <th scope="row">{ai}</th>
+                  {t.access.spaces.map((space, s) => {
+                    const on = state.access[a]?.[s] ?? false
+                    return (
+                      <td key={space}>
+                        <div data-space={space}>
+                          <Switch
+                            on={on}
+                            label={`${ai}, ${space}`}
+                            onChange={() => state.toggle(a, s)}
+                          />
+                          <span>{on ? t.access.on : t.access.off}</span>
+                        </div>
+                      </td>
+                    )
+                  })}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="note">{t.access.note}</p>
+        </div>
+      </section>
+
+      <section id="privacy" className="wrap block" aria-labelledby="h-privacy">
+        <h2 id="h-privacy">{t.leaves.title}</h2>
+        <div className="leaves">
+          {[t.leaves.stay, t.leaves.go].map((side, i) => (
+            <div key={side.title} className={i ? 'goes' : 'stays'}>
+              <h3>{side.title}</h3>
+              <ul>
+                {side.items.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="wrap block" aria-labelledby="h-app">
+        <h2 id="h-app">{t.app.title}</h2>
+        <p className="lead">{t.app.text}</p>
+        <AppTour lang={lang} />
+      </section>
+
+      <section className="wrap block" aria-labelledby="h-start">
+        <h2 id="h-start">{t.start.title}</h2>
+        <ol className="steps">
+          {t.start.steps.map((s) => (
+            <li key={s.title}>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
             </li>
           ))}
-        </ul>
-      </section>
-
-      <section
-        id="public"
-        aria-labelledby="h-public"
-        className="mx-auto max-w-[1120px] px-6 pt-[clamp(64px,9vw,112px)]"
-      >
-        <h2
-          id="h-public"
-          className="m-0 mb-8 font-line text-[15px] leading-none font-normal text-muted uppercase"
-        >
-          Built in public
-        </h2>
-        <p className="m-0 max-w-[24em] text-[clamp(24px,3.4vw,36px)] leading-[1.25] font-medium tracking-[-.01em] text-balance">
-          Every decision, issue and line of code is on GitHub from day one. Come and watch, or help
-          build it.
+        </ol>
+        <p className="terminal">
+          {t.start.terminal} <code>knode connect claude-code</code>
+          <a className="underlined" href={lang === 'es' ? '/es/install' : '/install'}>
+            {t.start.guide}
+          </a>
         </p>
-        <ul className="mt-10 list-none border-t border-line p-0">
-          {repos.map(({ repo, what }) => (
-            <li key={repo}>
-              <a
-                href={`https://github.com/${repo}`}
-                className="group flex flex-wrap justify-between gap-x-6 gap-y-2 border-b border-line py-5 no-underline"
-              >
-                <span className="inline-flex items-center gap-2.5 font-mono font-medium transition-[color,translate] duration-200 ease-out group-hover:translate-x-1 group-hover:text-indigo">
-                  <span className="text-muted">
-                    <Icon name="github" />
-                  </span>
-                  {repo}
-                </span>
-                <span className="inline-flex items-center gap-3 text-muted">
-                  {what}
-                  <span className="text-indigo opacity-0 transition-[opacity,translate] duration-200 ease-out group-hover:translate-x-0.5 group-hover:opacity-100 motion-reduce:transition-none">
-                    <Icon name="forward" />
-                  </span>
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
       </section>
-    </>
+
+      <section className="wrap block open" aria-labelledby="h-open">
+        <div>
+          <h2 id="h-open">{t.open.title}</h2>
+          <p className="lead">{t.open.text}</p>
+          <p className="links">
+            {t.open.links.map((l) => (
+              <a key={l.href} className="underlined" href={l.href}>
+                {l.label}
+              </a>
+            ))}
+          </p>
+        </div>
+        <div>
+          <h3>{t.open.soon}</h3>
+          <ul>
+            {t.open.items.map((x) => (
+              <li key={x.title}>
+                <b>{x.title}</b>
+                <span>{x.text}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section id="faq" className="wrap block faq" aria-labelledby="h-faq">
+        <h2 id="h-faq">{t.faq.title}</h2>
+        <div>
+          {t.faq.items.map((f) => (
+            <details key={f.q} name="faq">
+              <summary>
+                {f.q}
+                <svg viewBox="0 0 7 7" aria-hidden="true">
+                  <path d="M0 3h7v1H0z" />
+                  <path d="M3 0h1v7H3z" />
+                </svg>
+              </summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <section className="end">
+        <h2>{t.end}</h2>
+        <Cta lang={lang} ink />
+      </section>
+    </div>
   )
 }
