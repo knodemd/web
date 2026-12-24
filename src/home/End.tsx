@@ -10,14 +10,16 @@ export default function End({ lang }: { lang: Lang }) {
     const el = ref.current
     if (!el) return
     const io = new IntersectionObserver(
-      ([e]) => el.toggleAttribute('data-in', e!.intersectionRatio > 0.45),
+      ([e]) =>
+        // once it has gone by, it stays whole: it only comes apart below the screen
+        el.toggleAttribute('data-in', e!.intersectionRatio > 0.45 || e!.boundingClientRect.top < 0),
       { threshold: [0, 0.45, 0.5] },
     )
     io.observe(el)
     return () => io.disconnect()
   }, [])
   return (
-    <section className="end" ref={ref}>
+    <section className="end" data-tone="indigo" ref={ref}>
       <div className="wrap">
         <div>
           <h2>{home[lang].end}</h2>

@@ -1,0 +1,728 @@
+/* The file: made of the pieces, then open, then read. The scene is the dark inside of it. */
+.memory,
+.memory-stage {
+  background: var(--deep);
+}
+.memory .wrap {
+  max-width: clamp(1200px, 100svh * 1.42, 1480px);
+}
+.home .memory h2 {
+  font-size: min(3.9vw, 6.4svh, 56px);
+}
+.memory-panes {
+  display: grid;
+  gap: 40px;
+  padding-block: 110px;
+}
+/* the text keeps to the page's grid; the drawing may go past it */
+.pane-head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 26em);
+  justify-content: space-between;
+  align-items: end;
+  gap: 16px 48px;
+  width: 100%;
+  max-width: 1152px;
+  margin-inline: auto;
+}
+.symbol {
+  position: relative;
+  width: 25em;
+  height: 10em;
+}
+.symbol .slot {
+  position: absolute;
+}
+.symbol .slot,
+.graph .slot,
+.inline-piece .slot {
+  --r: 0deg;
+}
+.together {
+  width: max-content;
+  margin: 24px auto 72px;
+}
+.together .symbol {
+  font-size: min(56px, 3.3vw, calc((100svh - 340px) / 10));
+}
+.file-name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 22px !important;
+  font-size: 19px;
+  font-weight: 600;
+}
+.graph-room {
+  container-type: inline-size;
+}
+.graph {
+  --f: calc(100cqw / 115);
+  position: relative;
+  width: calc(var(--f) * 115);
+  margin-inline: auto;
+  padding-top: calc(var(--f) * 56);
+  font-size: var(--f);
+}
+.graph-file {
+  position: absolute;
+  inset: 0 calc((115em - 100cqw) / 2) auto;
+  height: 56em;
+  border-radius: 3em;
+  background: var(--file);
+}
+.graph-name {
+  position: absolute;
+  left: 25.4em;
+  top: 34em;
+  font-size: 1.5em;
+  font-weight: 600;
+  color: #aeb4ff;
+}
+.graph-lines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--file-line);
+  stroke-width: 0.36;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.graph-lines path {
+  stroke-dasharray: 1 1;
+}
+.graph-lines .walk {
+  stroke: #fff;
+  stroke-width: 0.62;
+}
+.graph-tall {
+  display: none;
+}
+.walker {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2.2em;
+  height: 2.2em;
+  border-radius: 0.65em;
+  background: #fff;
+  opacity: 0;
+  z-index: 4;
+}
+.kind {
+  position: absolute;
+  left: calc(var(--x) * var(--f));
+  top: calc(var(--y) * var(--f));
+  translate: -50% -50%;
+  padding: 0.2em 0.5em;
+  border-radius: 0.5em;
+  background: var(--file);
+  font-size: max(14px, 1.6em);
+  line-height: 1.2;
+  font-weight: 500;
+  white-space: nowrap;
+  color: #d5d8ff;
+}
+.kind-answers {
+  --x: 9;
+  --y: 32;
+}
+.kind-call {
+  --x: 45;
+  --y: 40.6;
+}
+.kind-mail {
+  --x: 67.5;
+  --y: 11.5;
+}
+.kind-photo {
+  --x: 44.5;
+  --y: 19.7;
+}
+.kind-note {
+  --x: 68.2;
+  --y: 47.5;
+}
+.kind-chat {
+  --x: 72.7;
+  --y: 31;
+}
+.project {
+  position: absolute;
+  left: 38em;
+  top: 23em;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  width: 26em;
+  height: 12em;
+  border-radius: 2.2em;
+  background: #e0e7ff;
+  color: var(--ink);
+}
+.project span {
+  font-size: 1.6em;
+  line-height: 1.3;
+}
+.project b {
+  font-size: 2.6em;
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+.graph .slot {
+  position: absolute;
+  left: calc(var(--x) * var(--f));
+  top: calc(var(--y) * var(--f));
+  font-size: calc(var(--c) * var(--f));
+  translate: -50% -50%;
+}
+.graph .slot-message {
+  --x: 15;
+  --y: 13.9;
+  --c: 3.5;
+}
+.graph .slot-call {
+  --x: 18;
+  --y: 44;
+  --c: 3.1;
+}
+.graph .slot-mail {
+  --x: 92.5;
+  --y: 12;
+  --c: 3;
+}
+.graph .slot-photo {
+  --x: 44.5;
+  --y: 10;
+  --c: 3.1;
+}
+.graph .slot-note {
+  --x: 93.2;
+  --y: 46.3;
+  --c: 2.8;
+}
+.graph .slot-chat {
+  --x: 93.6;
+  --y: 28.6;
+  --c: 2.5;
+}
+
+/* The AI that reads. Standing still it comes under the drawing; in the scene it slides over the
+   part of the file that has nothing to do with the question. */
+.reader {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  margin-top: 20px;
+  padding: clamp(20px, 2.6vw, 32px);
+  border-radius: 28px;
+  background: #c7d2fe;
+  color: var(--ink);
+  font-size: 17px;
+}
+.reader-ais {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.reader-ais span[data-ai] {
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  padding: 0.4em;
+  border-radius: 14px;
+  background: rgb(67 56 202 / 0.14);
+  font-weight: 600;
+}
+.reader .mark {
+  width: 2.2em;
+  height: 2.2em;
+  border-radius: 0.6em;
+}
+.reader-ais .mark {
+  background: #f1f2ff;
+}
+.reader-q {
+  justify-self: end;
+  max-width: 88%;
+  padding: 0.7em 1em;
+  border-radius: 1.1em;
+  background: #aab3fb;
+  font-weight: 500;
+  line-height: 1.3;
+}
+.reader-a p {
+  padding: 1em 1.1em;
+  border-radius: 1.1em;
+  background: var(--deep);
+  color: #fff;
+  font-size: 1.12em;
+  font-weight: 500;
+  line-height: 1.32;
+  letter-spacing: -0.015em;
+  text-wrap: pretty;
+}
+.reader-a p + p {
+  margin-top: 8px;
+}
+.reader-a .reader-wait {
+  display: none;
+}
+.reader-from {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  font-size: 0.92em;
+}
+.reader-from > em {
+  flex-basis: 100%;
+  font-style: normal;
+}
+.reader-from > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.28em 0.75em 0.28em 0.28em;
+  border-radius: 0.8em;
+  background: var(--indigo);
+  font-weight: 500;
+}
+.reader-from .mark {
+  width: 1.8em;
+  height: 1.8em;
+}
+
+@media (max-width: 900px) {
+  .home .memory h2 {
+    font-size: var(--title);
+  }
+  .pane-head {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .home .pane-head .lead {
+    font-size: min(17px, 4.1vw);
+    line-height: 1.4;
+  }
+  .together .slot,
+  .graph :is(.slot-mail, .slot-note, .slot-chat, .slot-photo) {
+    --mini: 1;
+  }
+  .together .symbol {
+    font-size: calc((100vw - 48px) / 25);
+  }
+  .graph {
+    --f: calc(100cqw / 34);
+    width: calc(var(--f) * 34);
+    padding-top: calc(var(--f) * 40);
+  }
+  .graph-file {
+    inset: 0 0 auto;
+    height: 40em;
+    border-radius: 2.2em;
+  }
+  .graph-name {
+    left: auto;
+    right: 1.3em;
+    top: 1.4em;
+    font-size: 1.5em;
+  }
+  .graph-wide {
+    display: none;
+  }
+  .graph-tall {
+    display: block;
+    stroke-width: 0.32;
+  }
+  .graph-lines .walk {
+    stroke-width: 0.5;
+  }
+  .walker {
+    width: 1.6em;
+    height: 1.6em;
+    border-radius: 0.5em;
+  }
+  .kind {
+    font-size: max(12.5px, 1.4em);
+    padding: 0.1em 0.35em;
+  }
+  .kind-answers {
+    --x: 5.9;
+    --y: 17.4;
+  }
+  .kind-call {
+    --x: 21.8;
+    --y: 18.6;
+  }
+  .kind:is(.kind-photo, .kind-chat, .kind-note, .kind-mail) {
+    display: none;
+  }
+  .project {
+    left: 17.2em;
+    top: 5.6em;
+    width: 15.3em;
+    height: 7.4em;
+    border-radius: 1.6em;
+  }
+  .project span {
+    font-size: 1.35em;
+  }
+  .project b {
+    font-size: 1.8em;
+  }
+  .graph .slot-message {
+    --x: 8.7;
+    --y: 7.6;
+    --c: 2.4;
+  }
+  .graph .slot-call {
+    --x: 10.8;
+    --y: 23.5;
+    --c: 2.1;
+  }
+  .graph .slot-photo {
+    --x: 30.3;
+    --y: 18.7;
+    --c: 1.45;
+  }
+  .graph .slot-mail {
+    --x: 6.3;
+    --y: 34.6;
+    --c: 1.02;
+  }
+  .graph .slot-chat {
+    --x: 17;
+    --y: 34.6;
+    --c: 1.02;
+  }
+  .graph .slot-note {
+    --x: 27.7;
+    --y: 34.6;
+    --c: 1.02;
+  }
+}
+
+/* The scene */
+@media (prefers-reduced-motion: no-preference) and (min-height: 600px) {
+  .js .memory {
+    height: 410svh;
+  }
+  .js .memory-stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    padding: 96px 0 28px;
+    overflow: clip;
+  }
+  .js .memory-panes {
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 24px;
+    height: 100%;
+    padding-block: 0;
+  }
+  .js .memory .pane-head {
+    grid-area: 1 / 1;
+  }
+  .js .together,
+  .js .graph-room {
+    grid-area: 2 / 1;
+    align-self: center;
+    margin-block: 0;
+  }
+  .js .graph-room {
+    width: 100%;
+  }
+  .js .graph {
+    --f: min(calc(100cqw / 115), calc((100svh - 148px - 2.24 * min(3.9vw, 6.4svh, 56px)) / 56));
+  }
+  /* one text leaves before the next one comes */
+  .js .memory :is(.pane-head, .file-name) {
+    transition:
+      opacity 240ms ease 110ms,
+      transform 420ms var(--ease) 110ms,
+      visibility 0s 110ms;
+  }
+  .js .act[data-open] :is(.head-file, .file-name),
+  .js .act:not([data-joined]) .file-name,
+  .js .act:not([data-open]) .head-links,
+  .js .act[data-reads] .head-links,
+  .js .act:not([data-reads]) .head-reads {
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 110ms ease,
+      visibility 0s 110ms;
+  }
+  .js .act:not([data-open]) .head-links,
+  .js .act:not([data-reads]) .head-reads {
+    transform: translateX(28px);
+  }
+  .js .graph-file,
+  .js .project {
+    transition:
+      opacity 200ms ease,
+      transform 560ms var(--spring);
+  }
+  .js .graph-name,
+  .js .kind,
+  .js .walker {
+    transition: opacity 180ms ease;
+  }
+  .js .act:not([data-open]) .graph-file {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  .js .act:not([data-open]) .graph-name,
+  .js .kind[data-off] {
+    opacity: 0;
+  }
+  .js .act:not([data-project]) .project {
+    opacity: 0;
+    transform: scale(0.86) rotate(-3deg);
+  }
+  .js .walker[data-on] {
+    opacity: 1;
+  }
+  .js .graph-lines path {
+    transition: stroke-opacity 200ms ease;
+  }
+  .js .act[data-reads] .kind:is(.kind-mail, .kind-chat, .kind-note),
+  .js .act[data-reads] .kind-photo {
+    opacity: 0;
+  }
+  .js
+    .act[data-reads]
+    .graph-lines
+    path:is([data-line='mail'], [data-line='chat'], [data-line='note']) {
+    stroke-opacity: 0;
+  }
+
+  /* what the question does not touch steps back, and the AI comes in over it */
+  .js .go .pc {
+    transition:
+      color 260ms ease calc(var(--i) * 40ms),
+      opacity 260ms ease;
+  }
+  .js .act[data-reads] :is(.go-mail, .go-chat, .go-note):not([data-away]) .pc {
+    opacity: 0;
+  }
+  .js .reader {
+    position: absolute;
+    left: 71em;
+    right: calc((115em - 100cqw) / 2);
+    top: 0;
+    height: 56em;
+    z-index: 3;
+    align-content: stretch;
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
+    gap: 1.8em;
+    margin: 0;
+    padding: 2.4em;
+    border-radius: 3em;
+    box-shadow: 0 0 0 1.1em var(--deep);
+    font-size: var(--f);
+    transition:
+      transform 560ms var(--ease),
+      opacity 160ms ease;
+  }
+  .js .reader > * {
+    font-size: max(15px, 1.7em);
+  }
+  .js .act:not([data-reads]) .reader {
+    opacity: 0;
+    transform: translateX(9em);
+    transition:
+      transform 260ms var(--ease),
+      opacity 160ms ease;
+  }
+  .js .reader-ais [data-ai] {
+    transition:
+      background-color 200ms ease,
+      color 200ms ease;
+  }
+  .js .act[data-reads]:not([data-swapped]) .reader-ais [data-ai='0'],
+  .js .act[data-swapped] .reader-ais [data-ai='1'] {
+    background: var(--violet);
+    color: #fff;
+  }
+  .js .reader-a {
+    display: grid;
+  }
+  .js .reader-a p {
+    grid-area: 1 / 1;
+    display: grid;
+    align-content: center;
+    margin: 0;
+    padding: 1em;
+    border-radius: 0.85em;
+    font-size: max(17px, 1.6em);
+    transform-origin: 0 0;
+    transition:
+      opacity 180ms ease,
+      transform 520ms var(--spring);
+  }
+  .js .reader-a .reader-wait {
+    display: grid;
+    align-content: end;
+    background: #2a2461;
+    color: #c3c1ef;
+  }
+  .js .act[data-answered] .reader-a .reader-wait,
+  .js .act:not([data-reads]) .reader-a .reader-wait {
+    opacity: 0;
+    visibility: hidden;
+  }
+  .js .reader-from {
+    transition: opacity 240ms ease 160ms;
+  }
+  .js .act:not([data-answered]) .reader-from {
+    opacity: 0;
+    transition: opacity 120ms ease;
+  }
+  .js .act:not([data-answered]) .reader-a [data-ai],
+  .js .act:not([data-swapped]) .reader-a [data-ai='1'],
+  .js .act[data-swapped] .reader-a [data-ai='0'] {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(1.4em) scale(0.96);
+    transition:
+      opacity 120ms ease,
+      visibility 0s 120ms,
+      transform 200ms ease;
+  }
+  .js .statement [data-word] {
+    opacity: 0.28;
+    transition: opacity 260ms ease;
+  }
+  .js .statement [data-lit] {
+    opacity: 1;
+  }
+}
+
+/* The same scene standing up: the text on top, the file under it, and the AI as a sheet that comes
+   from the bottom while the file moves up to make room. */
+@media (max-width: 900px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
+  .js .home {
+    --lead: 80px;
+  }
+  .js .memory-stage {
+    padding: 88px 0 12px;
+  }
+  .js .memory-panes {
+    grid-template-rows: calc(2.24 * var(--title) + 10px + var(--lead)) minmax(0, 1fr);
+    gap: 12px;
+  }
+  .js .memory .pane-head {
+    align-self: start;
+  }
+  .js .together {
+    align-self: start;
+    margin-top: 7svh;
+  }
+  .js .graph-room {
+    align-self: start;
+  }
+  .js .head-reads .lead {
+    display: none;
+  }
+  .js .graph {
+    --f: min(
+      calc(100cqw / 34),
+      calc((100svh - 122px - 2.24 * var(--title) - var(--lead)) / 40),
+      calc((100svh - 336px - 2.24 * var(--title)) / 28.8)
+    );
+  }
+  .js .graph,
+  .js .go {
+    transition: translate 460ms var(--ease);
+  }
+  .js .act[data-kept] .go:not([data-away]) .pc {
+    opacity: 0;
+  }
+  .js .act[data-reads] .graph,
+  .js .act[data-reads]:not([data-kept]) .go {
+    translate: 0 calc(-6px - var(--lead));
+  }
+  .js .reader {
+    left: 50%;
+    right: auto;
+    top: 28.8em;
+    width: 100vw;
+    height: calc(100svh - 98px - 2.24 * var(--title) - 28.8 * var(--f));
+    margin-left: -50vw;
+    padding: 14px 24px 18px;
+    gap: 9px;
+    border-radius: 26px 26px 0 0;
+    box-shadow: 0 0 0 8px var(--deep);
+  }
+  .js .reader > * {
+    font-size: min(16px, 4.1vw);
+  }
+  .js .act:not([data-reads]) .reader {
+    transform: translateY(40%);
+  }
+  .js .reader-from {
+    font-size: min(14px, 3.6vw);
+  }
+  .js .reader-ais .mark {
+    width: 1.8em;
+    height: 1.8em;
+  }
+  .js .reader-ais [data-ai] {
+    padding: 0.28em;
+  }
+  .js .reader-q {
+    padding: 0.5em 0.9em;
+  }
+  .js .reader-a p {
+    align-content: center;
+    padding: 0.7em 1em;
+    border-radius: 16px;
+    font-size: min(17px, 4.3vw);
+  }
+}
+@media (max-width: 900px) and (max-height: 720px) {
+  .js .reader-from {
+    display: none;
+  }
+}
+@media (min-width: 901px) and (max-width: 1240px) and (min-height: 600px) {
+  .js .reader {
+    gap: 1.3em;
+    padding: 1.8em;
+  }
+  .js .reader > * {
+    font-size: 15px;
+  }
+  .js .reader-a p {
+    align-content: end;
+    font-size: 1.45em;
+  }
+  .js .reader-from > em {
+    display: none;
+  }
+}
+/* a tablet has room for larger words */
+@media (min-width: 600px) and (max-width: 900px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
+  .js .reader {
+    gap: 12px;
+    padding: 18px 24px;
+  }
+  .js .reader > * {
+    font-size: 19px;
+  }
+  .js .reader-a p {
+    font-size: 21px;
+  }
+  .js .reader-from > em {
+    display: none;
+  }
+  .js .reader-from {
+    font-size: 17px;
+  }
+}

@@ -8,34 +8,34 @@ import { PIECES } from './shapes'
 // The inside of the file. Lines are drawn by the scroll, one after another; then an AI walks
 // along three of them. Times are in screens since the scene started to hold still.
 const wide = {
-  answers: 'M9.5 38V18.7',
-  call: 'M26 41.5H29.5V27H33',
-  mail: 'M58.5 8.500H50V22',
-  photo: 'M38 13.4V22',
-  note: 'M58.5 45H51V32',
-  chat: 'M38.5 41V32',
+  answers: 'M9 41V22.6',
+  call: 'M31.8 46H45V35',
+  mail: 'M77.4 11.5H58V23',
+  photo: 'M44.5 16.300V23',
+  note: 'M79.2 47.500H57V35',
+  chat: 'M81.2 31H64',
 }
 const tall = {
-  answers: 'M4.4 27V11.1',
-  call: 'M14 25.2V21',
-  mail: 'M21.5 4H18V14',
-  photo: 'M27.2 15H24.8',
-  note: 'M22 34.5H19.8V21',
-  chat: 'M22 27.6H19.8V21',
+  answers: 'M4.4 21.600V13.4',
+  call: 'M19.9 24H21.8V13',
+  photo: 'M30 15.800V13',
+  mail: 'M6 32V29.800H21.8V13',
+  chat: 'M17 32V29.800H21.8V13',
+  note: 'M28 32V29.800H21.8V13',
 }
-const walkWide = { in: 'M90 27H55', call: 'M33 27H29.5V41.5H26', answers: 'M9.5 38V18.7' }
-const walkTall = { in: 'M19.8 38V21', call: 'M14 21V25.2', answers: 'M4.4 27V11.1' }
+const walkWide = { in: 'M71 29H64', call: 'M45 35V46H31.8', answers: 'M9 41V22.6' }
+const walkTall = { in: 'M25.8 28.5V13', call: 'M21.8 13V24H19.9', answers: 'M4.4 21.600V13.4' }
 
 const times: Record<string, readonly [number, number]> = {
-  answers: [1.3, 1.5],
-  call: [1.42, 1.62],
-  mail: [1.52, 1.7],
-  photo: [1.6, 1.74],
-  note: [1.68, 1.84],
-  chat: [1.76, 1.9],
-  'walk-in': [2.2, 2.42],
-  'walk-call': [2.44, 2.62],
-  'walk-answers': [2.64, 2.8],
+  answers: [1.0, 1.16],
+  call: [1.1, 1.26],
+  mail: [1.18, 1.34],
+  photo: [1.26, 1.38],
+  note: [1.32, 1.46],
+  chat: [1.38, 1.5],
+  'walk-in': [1.9, 1.98],
+  'walk-call': [1.98, 2.18],
+  'walk-answers': [2.2, 2.36],
 }
 
 export default function Graph({ lang }: { lang: Lang }) {
@@ -127,12 +127,26 @@ export default function Graph({ lang }: { lang: Lang }) {
         </div>
         <p className="reader-q">{t.reads.question}</p>
         <div className="reader-a">
+          <p className="reader-wait" aria-hidden="true">
+            {t.reads.wait}
+          </p>
           {t.reads.replies.map((r, i) => (
             <p key={r.ai} data-ai={i}>
-              <b>{r.ai}:</b> {r.text}
+              <span>
+                <b>{r.ai}:</b> {r.text}
+              </span>
             </p>
           ))}
         </div>
+        <p className="reader-from">
+          <em>{t.reads.found}</em>
+          {(['message', 'call'] as const).map((id) => (
+            <span key={id}>
+              <Mark id={t.pieces[id].mark} />
+              {t.pieces[id].from}
+            </span>
+          ))}
+        </p>
       </div>
     </div>
   )

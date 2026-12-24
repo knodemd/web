@@ -44,11 +44,35 @@ export default function Navbar({ lang, other }: { lang: Lang; other: string }) {
   // A quiet surface at the top; a little more definition as content moves underneath.
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
+  // The bar takes the colour of the section that is under it.
+  const [tone, setTone] = useState<string>()
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8)
-    onScroll()
+    let parts: { top: number; bottom: number; tone: string }[] = []
+    let frame = 0
+    const look = () => {
+      frame = 0
+      setScrolled(scrollY > 8)
+      const y = scrollY + 36
+      setTone(parts.find((p) => p.top <= y && y < p.bottom)?.tone)
+    }
+    const measure = () => {
+      parts = [...document.querySelectorAll<HTMLElement>('[data-tone]')].map((el) => {
+        const r = el.getBoundingClientRect()
+        return { top: r.top + scrollY, bottom: r.bottom + scrollY, tone: el.dataset.tone! }
+      })
+      look()
+    }
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(look)
+    }
+    const size = new ResizeObserver(measure)
+    size.observe(document.body)
     window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
+    return () => {
+      size.disconnect()
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', onScroll)
+    }
   }, [])
   useEffect(() => {
     if (!open) return
@@ -67,6 +91,7 @@ export default function Navbar({ lang, other }: { lang: Lang; other: string }) {
       className="site-header sticky top-0 z-50"
       data-scrolled={scrolled || open ? '' : undefined}
       data-open={open || undefined}
+      data-over={tone}
     >
       <div className="site-bar">
         <a href={t.home} aria-label={t.label} className="text-fg">

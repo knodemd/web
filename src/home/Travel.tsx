@@ -71,7 +71,7 @@ function survey(act: HTMLElement) {
       moves: [
         // falling with the page, so slower to leave
         { a: view * 0.04 + late, b: pin + view * 0.1 + late, spin: 12 * side, slow: 1.5 },
-        { a: pin + view * 0.74 + late, b: pin + view * 1.14 + late, spin: 5 * side },
+        { a: pin + view * 0.5 + late, b: pin + view * 0.88 + late, spin: 5 * side },
         { a: word - view * 0.42, b: word, spin: 10 * side },
       ],
     })
@@ -83,6 +83,7 @@ function survey(act: HTMLElement) {
     ways,
     pin,
     leaves: pin + hold + view * 0.25,
+    end: pin + hold + view,
   }
 }
 
@@ -154,13 +155,20 @@ export default function Travel({ act, lang }: { act: RefObject<HTMLElement | nul
         }
       }
       set('near', q > -0.5)
-      set('joined', q > 0.22)
-      set('open', q > 0.72)
-      set('project', q > 1.12)
-      set('reads', q > 2.05)
-      set('answered', q > 2.82)
-      set('swapped', q > 3.2)
+      set('joined', q > 0.2)
+      set('open', q > 0.52)
+      set('project', q > 0.86)
+      set('reads', q > 1.72)
+      set('answered', q > 2.34)
+      set('swapped', q > 2.72)
       set('kept', scrollY > plan.leaves)
+      // A piece takes its new colour when it crosses into the dark.
+      for (const p of parts) {
+        const y = placeAt(plan.ways.get(p.id)!, scrollY).y + plan.way.top
+        p.el.toggleAttribute('data-deep', y > plan.pin)
+        // and is seen again, after the answer, once it is past the scene.
+        p.el.toggleAttribute('data-away', y > plan.end)
+      }
     }
 
     const still = () => {

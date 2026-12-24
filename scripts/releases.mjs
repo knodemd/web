@@ -1,5 +1,5 @@
 // GitHub release notes are fetched at build time; visitors never contact GitHub's API.
-import { readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -45,13 +45,22 @@ export async function fetchReleases(fetcher = fetch, token = process.env.GITHUB_
   return normalizeReleases(releases)
 }
 
+/** Only a local build may go on when the releases cannot be read. */
+export const canKeepOld = (env = process.env) => !env.CI && !env.RELEASES_FILE
+
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const releases = process.env.RELEASES_FILE
-    ? normalizeReleases(JSON.parse(readFileSync(process.env.RELEASES_FILE, 'utf8')))
-    : await fetchReleases()
-  writeFileSync(
-    new URL('../src/content/releases.json', import.meta.url),
-    JSON.stringify(releases, null, 2) + '\n',
-  )
-  console.log(`releases: ${releases.length} published versions`)
+  const file = new URL('../src/content/releases.json', import.meta.url)
+  try {
+    const releases = process.env.RELEASES_FILE
+      ? normalizeReleases(JSON.parse(readFileSync(process.env.RELEASES_FILE, 'utf8')))
+      : await fetchReleases()
+    writeFileSync(file, JSON.stringify(releases, null, 2) + '\n')
+    console.log(`releases: ${releases.length} published versions`)
+  } catch (error) {
+    // Without a token GitHub allows few requests an hour. On someone's machine the build goes on
+    // with what it had; the real site is built in CI, where old data must never pass unnoticed.
+    if (!canKeepOld()) throw error
+    if (!existsSync(file)) writeFileSync(file, '[]\n')
+    console.warn(`releases: ${error.message}; the build goes on with the last known versions`)
+  }
 }

@@ -30,7 +30,7 @@ export default function Journey({ lang }: { lang: Lang }) {
     <div className="act" ref={act}>
       <Travel act={act} lang={lang} />
 
-      <section className="hero-home">
+      <section className="hero-home" data-tone="indigo">
         <div className="wrap">
           <h1>
             {t.hero.title.map((line, i) => (
@@ -88,7 +88,7 @@ export default function Journey({ lang }: { lang: Lang }) {
         </div>
       </section>
 
-      <section id="how" className="memory" aria-labelledby="h-file">
+      <section id="how" className="memory" data-tone="deep" aria-labelledby="h-file">
         <div className="memory-stage">
           <div className="wrap memory-panes">
             <div className="pane-head head-file">

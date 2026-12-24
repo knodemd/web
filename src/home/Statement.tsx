@@ -24,7 +24,7 @@ export default function Statement({ children }: { children: ReactNode }) {
   }, [])
   useScene(ref, measure)
   return (
-    <section className="statement" ref={ref}>
+    <section className="statement" data-tone="deep" ref={ref}>
       <div className="wrap">
         <p>{children}</p>
       </div>

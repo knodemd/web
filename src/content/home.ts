@@ -1,3 +1,4 @@
+import type { Way } from '@/content/connections'
 import type { MarkId } from '@/home/Mark'
 
 export type Lang = 'en' | 'es'
@@ -13,7 +14,6 @@ export const startAccess: boolean[][] = [
   [true, true, false],
   [true, false, false],
 ]
-export const PERSONAL = 1
 
 type Copy = {
   meta: { title: string; description: string }
@@ -33,40 +33,40 @@ type Copy = {
     title: string[]
     text: string
     question: string
+    found: string
+    wait: string
     replies: { ai: string; mark: MarkId; text: string }[]
   }
   statement: (string | { piece: PieceId; after?: string })[]
   connect: {
     title: string[]
     text: string
-    groups: {
-      title: string
-      text: string
-      items: [MarkId | null, string][]
-      more?: string
-      also?: [MarkId | null, string][]
-    }[]
+    pick: string
+    every: string
+    hint: string
+    ways: Record<Way, { short: string; text: string; card: string }>
+    becomes: string
+    asks: string
     owners: string
   }
   access: {
     title: string[]
     text: string
     pick: string
-    spaces: { name: string; holds: string }[]
+    spaces: { name: string; holds: string; week: string }[]
     on: string
     off: string
+    sees: string
+    nothing: string
     question: string
-    answers: string[]
     none: string
     note: string
   }
   leaves: {
-    title: string[]
-    stay: { title: string; items: string[] }
-    go: { title: string; items: string[] }
+    stay: { title: string; text: string; items: string[] }
+    go: { title: string; text: string; items: string[] }
   }
   app: {
-    title: string[]
     text: string
     alt: string
     note: string
@@ -126,6 +126,8 @@ export const home: Record<Lang, Copy> = {
       title: ['Your AI follows', 'the links.'],
       text: 'It searches by words and by meaning, then follows the links to the rest. Change AI: the memory is the same.',
       question: 'What is left to do for Lisbon?',
+      found: 'It found it in',
+      wait: 'Looking in Personal.knode',
       replies: [
         {
           ai: 'Claude',
@@ -157,84 +159,28 @@ export const home: Record<Lang, Copy> = {
     connect: {
       title: ['Connect what', 'you already use.'],
       text: 'You turn on each connection yourself. Nothing comes in until you do.',
-      groups: [
-        {
-          title: 'Comes in on its own',
-          text: 'Connect it once and it stays up to date. Knode only reads it.',
-          items: [
-            ['whatsapp', 'WhatsApp'],
-            ['gmail', 'Gmail'],
-            ['mail', 'Apple Mail'],
-            ['mail', 'Any IMAP mail'],
-            ['imessage', 'Messages'],
-            ['telegram', 'Telegram'],
-            ['slack', 'Slack'],
-            ['calendar', 'Calendar'],
-            ['contacts', 'Contacts'],
-            ['photos', 'Photos'],
-            ['voice', 'Voice Memos'],
-            ['meeting', 'Recorded meetings'],
-          ],
-          more: 'And your conversations with',
-          also: [
-            ['claude-code', 'Claude Code'],
-            ['codex', 'Codex'],
-            ['cursor', 'Cursor'],
-            ['gemini', 'Gemini CLI'],
-            ['github-copilot', 'Copilot CLI'],
-            ['windsurf', 'Windsurf'],
-            ['cline', 'Cline'],
-            ['roo-code', 'Roo Code'],
-            ['opencode', 'OpenCode'],
-            ['amp', 'Amp'],
-            [null, 'Aider'],
-          ],
+      pick: 'Show the connections that',
+      every: 'All',
+      hint: 'Touch one to see what it brings and what it gets joined to.',
+      ways: {
+        live: {
+          short: 'On their own',
+          text: 'You connect them once and they stay up to date. Knode only reads them.',
+          card: 'Comes in on its own, read only',
         },
-        {
-          title: 'Comes in when you bring it',
-          text: 'Import a file or a folder with what you already have.',
-          items: [
-            ['chatgpt', 'ChatGPT'],
-            ['claude', 'Claude'],
-            ['gemini', 'Gemini'],
-            ['obsidian', 'Obsidian'],
-            ['notion', 'Notion'],
-            ['notes', 'Apple Notes'],
-            [null, 'Bear'],
-            ['evernote', 'Evernote'],
-            ['googlekeep', 'Google Keep'],
-            ['gmail', 'Gmail (Takeout)'],
-            [null, 'Readwise'],
-            ['kindle', 'Kindle'],
-            ['pdf', 'PDF'],
-            ['web', 'Web pages'],
-            ['markdown', 'Markdown folders'],
-            ['whatsapp', 'WhatsApp exports'],
-            ['telegram', 'Telegram exports'],
-            ['slack', 'Slack exports'],
-          ],
+        import: {
+          short: 'You import',
+          text: 'You import a file or a folder with what you already have, when you want.',
+          card: 'You import it when you want',
         },
-        {
-          title: 'Reads it and writes in it',
-          text: 'Only the AIs you allow, and only the spaces you choose.',
-          items: [
-            ['claude-code', 'Claude Code'],
-            ['claude', 'Claude Desktop'],
-            ['codex', 'Codex'],
-            ['cursor', 'Cursor'],
-            ['gemini', 'Gemini CLI'],
-            ['github-copilot', 'GitHub Copilot'],
-            ['vscode', 'VS Code'],
-            ['windsurf', 'Windsurf'],
-            ['cline', 'Cline'],
-            ['roo-code', 'Roo Code'],
-            ['opencode', 'OpenCode'],
-            ['amp', 'Amp'],
-            ['zed', 'Zed'],
-            ['mcp', 'Any other with MCP'],
-          ],
+        reads: {
+          short: 'They read',
+          text: 'They read your file and write in it. Only the ones you allow, only the spaces you choose.',
+          card: 'Reads and writes, if you allow it',
         },
-      ],
+      },
+      becomes: 'In your file, for example',
+      asks: 'When you ask it, for example',
       owners: 'Names and logos belong to their owners. Knode is not affiliated with them.',
     },
     access: {
@@ -242,25 +188,34 @@ export const home: Record<Lang, Copy> = {
       text: 'Keep work on one side and your own life on the other. A closed space is invisible: the AI does not know it is there. Try it.',
       pick: 'Choose an AI',
       spaces: [
-        { name: 'Work', holds: 'The launch, the budget, Monday’s meeting' },
-        { name: 'Personal', holds: 'Dinner with Grace, the trip to Lisbon' },
-        { name: 'Health', holds: 'Appointments and test results' },
+        {
+          name: 'Work',
+          holds: 'The launch, the budget',
+          week: 'Monday: the launch meeting, at ten.',
+        },
+        {
+          name: 'Personal',
+          holds: 'Your friends, the trip to Lisbon',
+          week: 'Friday: Grace’s dinner. Bring dessert.',
+        },
+        {
+          name: 'Health',
+          holds: 'Appointments and test results',
+          week: 'Thursday: the dentist, at five.',
+        },
       ],
       on: 'Reads',
       off: 'Can’t see it',
-      question: 'What did I promise Grace for Friday?',
-      answers: [
-        'Dessert, and a table for four at nine.',
-        'Two things: dessert, and booking a table at nine.',
-        'To bring dessert and to book for four, at nine.',
-      ],
-      none: 'I find nothing about Grace in what I can read.',
+      sees: 'What * can see',
+      nothing: 'Nothing. Every space is closed to it.',
+      question: 'What do I have this week?',
+      none: 'I find nothing about this week in what I can read.',
       note: 'Example with invented data. Permissions apply through Knode. A program that can open all your files could open the file itself.',
     },
     leaves: {
-      title: ['What stays,', 'what leaves.'],
       stay: {
         title: 'Stays',
+        text: 'On your Mac, with no account and no server of ours.',
         items: [
           'Your memory, in a file you own',
           'Search, by words and by meaning',
@@ -269,7 +224,8 @@ export const home: Record<Lang, Copy> = {
         ],
       },
       go: {
-        title: 'Leaves, because you allow it',
+        title: 'Leaves',
+        text: 'Because you allow it.',
         items: [
           'What an AI reads goes to the company behind it, like anything you type to it',
           'The connections you turn on, such as Gmail or Slack, talk to their own servers',
@@ -278,13 +234,12 @@ export const home: Record<Lang, Copy> = {
       },
     },
     app: {
-      title: ['Look inside', 'when you want.'],
       text: 'The app shows what is in the file. Read it, correct it, undo what an AI changed.',
-      alt: 'The map in the Knode app: eleven notes joined by their links, with a different shape for decisions, ideas, projects and sources.',
+      alt: 'The Knode app with a note open, Dinner with Grace, and its links to a call and a message.',
       note: 'A real screen of the app, with invented notes.',
     },
     start: {
-      title: ['Ready in', 'three steps.'],
+      title: ['Ready in three steps.'],
       steps: [
         {
           title: 'Open Knode',
@@ -384,6 +339,8 @@ export const home: Record<Lang, Copy> = {
       title: ['Tu IA sigue', 'los enlaces.'],
       text: 'Busca por palabras y por significado, y sigue los enlaces hasta el resto. Cambia de IA: la memoria es la misma.',
       question: '¿Qué falta para lo de Lisboa?',
+      found: 'Lo ha encontrado en',
+      wait: 'Busca en Personal.knode',
       replies: [
         {
           ai: 'Claude',
@@ -415,84 +372,28 @@ export const home: Record<Lang, Copy> = {
     connect: {
       title: ['Conecta lo que', 'ya usas.'],
       text: 'Cada conexión la activas tú. Nada entra hasta que lo haces.',
-      groups: [
-        {
-          title: 'Entra solo',
-          text: 'Lo conectas una vez y se mantiene al día. Knode solo lo lee.',
-          items: [
-            ['whatsapp', 'WhatsApp'],
-            ['gmail', 'Gmail'],
-            ['mail', 'Apple Mail'],
-            ['mail', 'Correo IMAP'],
-            ['imessage', 'Mensajes'],
-            ['telegram', 'Telegram'],
-            ['slack', 'Slack'],
-            ['calendar', 'Calendario'],
-            ['contacts', 'Contactos'],
-            ['photos', 'Fotos'],
-            ['voice', 'Notas de voz'],
-            ['meeting', 'Reuniones grabadas'],
-          ],
-          more: 'Y tus conversaciones con',
-          also: [
-            ['claude-code', 'Claude Code'],
-            ['codex', 'Codex'],
-            ['cursor', 'Cursor'],
-            ['gemini', 'Gemini CLI'],
-            ['github-copilot', 'Copilot CLI'],
-            ['windsurf', 'Windsurf'],
-            ['cline', 'Cline'],
-            ['roo-code', 'Roo Code'],
-            ['opencode', 'OpenCode'],
-            ['amp', 'Amp'],
-            [null, 'Aider'],
-          ],
+      pick: 'Ver las conexiones que',
+      every: 'Todas',
+      hint: 'Toca una para ver qué trae y a qué se une.',
+      ways: {
+        live: {
+          short: 'Entran solas',
+          text: 'Las conectas una vez y se mantienen al día. Knode solo las lee.',
+          card: 'Entra solo, únicamente para leer',
         },
-        {
-          title: 'Entra cuando lo traes',
-          text: 'Importa un archivo o una carpeta con lo que ya tienes.',
-          items: [
-            ['chatgpt', 'ChatGPT'],
-            ['claude', 'Claude'],
-            ['gemini', 'Gemini'],
-            ['obsidian', 'Obsidian'],
-            ['notion', 'Notion'],
-            ['notes', 'Notas de Apple'],
-            [null, 'Bear'],
-            ['evernote', 'Evernote'],
-            ['googlekeep', 'Google Keep'],
-            ['gmail', 'Gmail (Takeout)'],
-            [null, 'Readwise'],
-            ['kindle', 'Kindle'],
-            ['pdf', 'PDF'],
-            ['web', 'Páginas web'],
-            ['markdown', 'Carpetas Markdown'],
-            ['whatsapp', 'Copias de WhatsApp'],
-            ['telegram', 'Copias de Telegram'],
-            ['slack', 'Copias de Slack'],
-          ],
+        import: {
+          short: 'Las traes tú',
+          text: 'Importas un archivo o una carpeta con lo que ya tienes, cuando quieras.',
+          card: 'Lo importas cuando quieras',
         },
-        {
-          title: 'Lo leen y escriben en él',
-          text: 'Solo las IA que autorices y solo en los espacios que elijas.',
-          items: [
-            ['claude-code', 'Claude Code'],
-            ['claude', 'Claude Desktop'],
-            ['codex', 'Codex'],
-            ['cursor', 'Cursor'],
-            ['gemini', 'Gemini CLI'],
-            ['github-copilot', 'GitHub Copilot'],
-            ['vscode', 'VS Code'],
-            ['windsurf', 'Windsurf'],
-            ['cline', 'Cline'],
-            ['roo-code', 'Roo Code'],
-            ['opencode', 'OpenCode'],
-            ['amp', 'Amp'],
-            ['zed', 'Zed'],
-            ['mcp', 'Cualquier otra con MCP'],
-          ],
+        reads: {
+          short: 'Leen',
+          text: 'Leen tu archivo y escriben en él. Solo las que autorices y solo en los espacios que elijas.',
+          card: 'Lee y escribe, si lo autorizas',
         },
-      ],
+      },
+      becomes: 'En tu archivo, por ejemplo',
+      asks: 'Cuando le preguntas, por ejemplo',
       owners: 'Los nombres y logotipos son de sus dueños. Knode no está afiliado a ellos.',
     },
     access: {
@@ -500,25 +401,34 @@ export const home: Record<Lang, Copy> = {
       text: 'El trabajo por un lado y tu vida por otro. Un espacio cerrado es invisible: la IA no sabe que está ahí. Pruébalo.',
       pick: 'Elige una IA',
       spaces: [
-        { name: 'Trabajo', holds: 'El lanzamiento, el presupuesto, la reunión del lunes' },
-        { name: 'Personal', holds: 'La cena con Grace, el viaje a Lisboa' },
-        { name: 'Salud', holds: 'Citas y resultados de pruebas' },
+        {
+          name: 'Trabajo',
+          holds: 'El lanzamiento, el presupuesto',
+          week: 'Lunes: el lanzamiento, a las 10:00.',
+        },
+        {
+          name: 'Personal',
+          holds: 'Tus amigos, el viaje a Lisboa',
+          week: 'Viernes: cena con Grace. Lleva postre.',
+        },
+        {
+          name: 'Salud',
+          holds: 'Citas y resultados de pruebas',
+          week: 'Jueves: dentista, a las 17:00.',
+        },
       ],
       on: 'Lo lee',
       off: 'No lo ve',
-      question: '¿Qué le prometí a Grace para el viernes?',
-      answers: [
-        'El postre y una mesa para cuatro a las nueve.',
-        'Dos cosas: el postre y reservar mesa a las nueve.',
-        'Llevar el postre y reservar para cuatro, a las nueve.',
-      ],
-      none: 'No encuentro nada sobre Grace en lo que puedo leer.',
+      sees: 'Lo que ve *',
+      nothing: 'Nada. Tiene cerrados todos los espacios.',
+      question: '¿Qué tengo esta semana?',
+      none: 'No encuentro nada de esta semana en lo que puedo leer.',
       note: 'Ejemplo con datos inventados. Los permisos se aplican a través de Knode. Un programa que pueda abrir todos tus archivos podría abrir el archivo directamente.',
     },
     leaves: {
-      title: ['Qué se queda', 'y qué sale.'],
       stay: {
         title: 'Se queda',
+        text: 'En tu Mac, sin cuenta y sin servidores nuestros.',
         items: [
           'Tu memoria, en un archivo que es tuyo',
           'La búsqueda, por palabras y por significado',
@@ -527,7 +437,8 @@ export const home: Record<Lang, Copy> = {
         ],
       },
       go: {
-        title: 'Sale, porque tú lo permites',
+        title: 'Sale',
+        text: 'Porque tú lo permites.',
         items: [
           'Lo que lee una IA llega a la empresa que está detrás, igual que lo que le escribes',
           'Las conexiones que actives, como Gmail o Slack, hablan con sus propios servidores',
@@ -536,13 +447,12 @@ export const home: Record<Lang, Copy> = {
       },
     },
     app: {
-      title: ['Mira dentro', 'cuando quieras.'],
-      text: 'La app enseña lo que hay en el archivo. Léelo, corrígelo y deshaz lo que cambió una IA.',
-      alt: 'El mapa de la app de Knode: once notas unidas por sus enlaces, con una forma distinta para decisiones, ideas, proyectos y fuentes.',
+      text: 'En la app ves lo que hay en tu archivo. Léelo, corrígelo y deshaz lo que cambió una IA.',
+      alt: 'La app de Knode con una nota abierta, Cena con Grace, y sus enlaces a una llamada y a un mensaje.',
       note: 'Una pantalla real de la app, con notas inventadas.',
     },
     start: {
-      title: ['Lista en', 'tres pasos.'],
+      title: ['Lista en tres pasos.'],
       steps: [
         {
           title: 'Abre Knode',

@@ -14,8 +14,35 @@ const docs = JSON.parse(
 
 const dist = path.resolve(import.meta.dirname, '../dist')
 const ssr = path.resolve(import.meta.dirname, '../dist-ssr')
-const { render } = await import(path.join(ssr, 'entry-server.js'))
+const { render, parse } = await import(path.join(ssr, 'entry-server.js'))
 const template = readFileSync(path.join(dist, 'index.html'), 'utf8')
+
+// Each page has its own script and styles. The HTML asks for them at once, so nothing is painted
+// without its styles and the script does not wait for another one to name it.
+const manifestFile = path.join(dist, '.vite/manifest.json')
+const manifest = JSON.parse(readFileSync(manifestFile, 'utf8'))
+const views = { docs: 'Docs', handbook: 'Handbook', 'not-found': 'NotFound' }
+function assets(page) {
+  const { name } = parse(page)
+  const view = views[name] ?? name[0].toUpperCase() + name.slice(1)
+  const seen = new Set()
+  const css = new Set()
+  const walk = (key) => {
+    if (seen.has(key)) return
+    seen.add(key)
+    manifest[key].css?.forEach((file) => css.add(file))
+    manifest[key].imports?.forEach(walk)
+  }
+  walk(`src/pages/${view}Page.tsx`)
+  const files = [...seen].filter((key) => !manifest[key].isEntry).map((key) => manifest[key].file)
+  return [
+    ...[...css].map((file) => `<link rel="stylesheet" crossorigin href="/${file}" />`),
+    ...files.map((file) => `<link rel="modulepreload" crossorigin href="/${file}" />`),
+  ]
+    .filter((tag) => !template.includes(tag.match(/href="([^"]+)"/)[1]))
+    .map((tag) => `    ${tag}\n`)
+    .join('')
+}
 
 const pages = [
   { page: 'home', file: 'index.html', other: { es: '/es/' } },
@@ -99,10 +126,12 @@ const pages = [
 
 const site = 'https://knode.md'
 for (const { page, file, title, description, lang = 'en', other } of pages) {
-  let html = template.replace(
-    '<div id="root"><!--app--></div>',
-    `<div id="root" data-page="${page}">${render(page)}</div>`,
-  )
+  let html = template
+    .replace('  </head>', () => `${assets(page)}  </head>`)
+    .replace(
+      '<div id="root"><!--app--></div>',
+      `<div id="root" data-page="${page}">${await render(page)}</div>`,
+    )
   if (title) html = html.replace(/<title>.*?<\/title>/, `<title>${title}</title>`)
   if (description)
     html = html.replace(/(<meta\s+name="description"\s+content=")[^"]*/, `$1${description}`)
@@ -132,5 +161,6 @@ for (const { page, file, title, description, lang = 'en', other } of pages) {
   mkdirSync(path.dirname(path.join(dist, file)), { recursive: true })
   writeFileSync(path.join(dist, file), html)
 }
+rmSync(path.dirname(manifestFile), { recursive: true, force: true })
 rmSync(ssr, { recursive: true, force: true })
 console.log(`prerendered ${pages.length} pages`)

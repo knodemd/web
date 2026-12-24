@@ -7,7 +7,7 @@ const text = {
   en: {
     home: '/',
     label: 'Knode, home',
-    line: 'One memory for all your AIs, in a file that is yours.',
+    line: 'One memory for the AIs you allow, in a file that is yours.',
     by: 'A project by',
     columns: [
       {
@@ -43,7 +43,7 @@ const text = {
   es: {
     home: '/es/',
     label: 'Knode, inicio',
-    line: 'Una memoria para todas tus IA, en un archivo que es tuyo.',
+    line: 'Una memoria para las IA que autorices, en un archivo que es tuyo.',
     by: 'Un proyecto de',
     columns: [
       {

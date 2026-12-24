@@ -29,11 +29,11 @@
 /* Everything is on the violet side: deep grounds in the dark, tinted ones in the light, where the
    symbol and accents take a deeper indigo that can be read. */
 :root {
-  --bg: #120f28;
+  --bg: #17123a;
   --fg: #eceeff;
-  --muted: #aeabd6;
-  --line: #2f2a5e;
-  --panel: #1b1740;
+  --muted: #b7b4e4;
+  --line: #393278;
+  --panel: #231d57;
   --mark: #818cf8;
   --accent: #818cf8;
   --on-accent: #0b0b14;
@@ -41,11 +41,11 @@
 }
 @media (prefers-color-scheme: light) {
   :root {
-    --bg: #e0e4ff;
-    --fg: #17133a;
-    --muted: #4c4880;
-    --line: #bfc6f7;
-    --panel: #eef0ff;
+    --bg: #dbdfff;
+    --fg: #17123a;
+    --muted: #453f7d;
+    --line: #b3bbf5;
+    --panel: #eaecff;
     --mark: #4f46e5;
     --accent: #4338ca;
     --on-accent: #ffffff;
@@ -84,16 +84,57 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-/* An almost-solid ink surface keeps the navigation crisp without a frosted strip. A flat
-   1px line appears once content scrolls underneath. */
+/* The bar has the colour of what is under it: plain on most pages, and that of each section on the
+   home page. A line appears once content goes by. */
 .site-header {
-  background: color-mix(in srgb, var(--bg) 94%, transparent);
-  backdrop-filter: blur(6px);
+  background: var(--bg);
+  color: var(--fg);
   border-bottom: 1px solid transparent;
-  transition: border-color 300ms ease;
+  transition:
+    background-color 220ms ease,
+    border-color 220ms ease;
 }
-.site-header[data-scrolled] {
+.site-header[data-scrolled]:not([data-over]) {
   border-bottom-color: var(--line);
+}
+.site-header[data-over]:not([data-open]) {
+  --accent: currentColor;
+  --mark: currentColor;
+}
+.site-header[data-over='indigo']:not([data-open]) {
+  --bg: #818cf8;
+  --fg: #15112f;
+  --muted: #221b52;
+  --line: rgb(21 17 47 / 0.4);
+}
+.site-header[data-over='deep']:not([data-open]) {
+  --bg: #17123a;
+  --fg: #eceeff;
+  --muted: #c3c1ef;
+  --line: #4a4391;
+}
+.site-header[data-over='violet']:not([data-open]) {
+  --bg: #4338ca;
+  --fg: #fff;
+  --muted: #dcdcff;
+  --line: rgb(255 255 255 / 0.4);
+}
+.site-header[data-over='tint']:not([data-open]) {
+  --bg: #1e1948;
+  --mark: #818cf8;
+}
+@media (prefers-color-scheme: light) {
+  .site-header[data-over='tint']:not([data-open]) {
+    --bg: #c9cfff;
+    --mark: #4f46e5;
+  }
+}
+/* two sections side by side: the bar is cut where they are */
+.site-header[data-over='split']:not([data-open]) {
+  --bg: #17123a;
+  --fg: #eceeff;
+  --muted: #c3c1ef;
+  --line: #4a4391;
 }
 
 .site-bar {
@@ -214,6 +255,14 @@ body {
   }
 }
 
+.site-footer {
+  --fg: #eceeff;
+  --muted: #b7b4e4;
+  --mark: #818cf8;
+  --accent: #818cf8;
+  background: #17123a;
+  color: var(--fg);
+}
 .site-footer-top {
   display: grid;
   grid-template-columns: 2fr 1fr 1fr 1.2fr;
