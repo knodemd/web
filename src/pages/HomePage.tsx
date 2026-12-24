@@ -1,127 +1,80 @@
-import Button from '@/components/Button'
-import Cta from '@/components/Cta'
-import AppTour from '@/home/AppTour'
-import Demo from '@/home/Demo'
-import Gather from '@/home/Gather'
-import Switch from '@/home/Switch'
-import { useAccess } from '@/home/useAccess'
-import { AIS, home, type Lang } from '@/content/home'
+import Access from '@/home/Access'
+import Connect from '@/home/Connect'
+import End from '@/home/End'
+import Journey from '@/home/Journey'
+import Stepped from '@/home/Stepped'
+import { home, type Lang } from '@/content/home'
 import '@/home/home.css'
 
 export default function HomePage({ lang }: { lang: Lang }) {
   const t = home[lang]
-  const state = useAccess()
   return (
     <div className="home" data-lang={lang}>
-      <section className="first">
-        <div className="first-text">
-          <h1>
-            {t.hero.title.map((line) => (
-              <span key={line}>{line} </span>
-            ))}
-          </h1>
-          <p>{t.hero.lead}</p>
-          <div className="actions">
-            <Cta lang={lang} />
-            <Button href="https://github.com/knodemd/knode">{t.hero.code}</Button>
-          </div>
-          <small>{t.hero.needs}</small>
-        </div>
-        <div className="first-demo">
-          <div>
-            <Demo lang={lang} {...state} />
-            <p className="note">{t.demo.invented}</p>
-          </div>
-        </div>
-      </section>
+      <Journey lang={lang} />
+      <Connect lang={lang} />
+      <Access lang={lang} />
 
-      <Gather lang={lang} />
-
-      <section className="access" aria-labelledby="h-access">
-        <div className="wrap">
-          <h2 id="h-access">{t.access.title}</h2>
-          <p className="lead">{t.access.text}</p>
-          <table>
-            <thead>
-              <tr>
-                <td />
-                {t.access.spaces.map((s) => (
-                  <th key={s} scope="col">
-                    {s}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {AIS.map((ai, a) => (
-                <tr key={ai}>
-                  <th scope="row">{ai}</th>
-                  {t.access.spaces.map((space, s) => {
-                    const on = state.access[a]?.[s] ?? false
-                    return (
-                      <td key={space}>
-                        <div data-space={space}>
-                          <Switch
-                            on={on}
-                            label={`${ai}, ${space}`}
-                            onChange={() => state.toggle(a, s)}
-                          />
-                          <span>{on ? t.access.on : t.access.off}</span>
-                        </div>
-                      </td>
-                    )
-                  })}
-                </tr>
+      <section id="privacy" className="wrap leaves" aria-labelledby="h-privacy">
+        <Stepped id="h-privacy" lines={t.leaves.title} />
+        {[t.leaves.stay, t.leaves.go].map((side, i) => (
+          <div key={side.title} className={i ? 'goes' : 'stays'}>
+            <h3>{side.title}</h3>
+            <ul>
+              {side.items.map((item) => (
+                <li key={item}>{item}</li>
               ))}
-            </tbody>
-          </table>
-          <p className="note">{t.access.note}</p>
-        </div>
+            </ul>
+          </div>
+        ))}
       </section>
 
-      <section id="privacy" className="wrap block" aria-labelledby="h-privacy">
-        <h2 id="h-privacy">{t.leaves.title}</h2>
-        <div className="leaves">
-          {[t.leaves.stay, t.leaves.go].map((side, i) => (
-            <div key={side.title} className={i ? 'goes' : 'stays'}>
-              <h3>{side.title}</h3>
-              <ul>
-                {side.items.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="wrap block" aria-labelledby="h-app">
-        <h2 id="h-app">{t.app.title}</h2>
-        <p className="lead">{t.app.text}</p>
-        <AppTour lang={lang} />
-      </section>
-
-      <section className="wrap block" aria-labelledby="h-start">
-        <h2 id="h-start">{t.start.title}</h2>
-        <ol className="steps">
-          {t.start.steps.map((s) => (
+      <section className="wrap start" aria-labelledby="h-start">
+        <Stepped id="h-start" lines={t.start.title} />
+        <ol>
+          {t.start.steps.map((s, i) => (
             <li key={s.title}>
+              <span aria-hidden="true">{i + 1}</span>
               <h3>{s.title}</h3>
               <p>{s.text}</p>
             </li>
           ))}
         </ol>
         <p className="terminal">
-          {t.start.terminal} <code>knode connect claude-code</code>
+          <span>{t.start.terminal}</span>
+          <code>knode connect claude-code</code>
           <a className="underlined" href={lang === 'es' ? '/es/install' : '/install'}>
             {t.start.guide}
           </a>
         </p>
       </section>
 
-      <section className="wrap block open" aria-labelledby="h-open">
+      <section className="look" aria-labelledby="h-app">
         <div>
-          <h2 id="h-open">{t.open.title}</h2>
+          <Stepped id="h-app" lines={t.app.title} />
+          <p className="lead">{t.app.text}</p>
+        </div>
+        <figure>
+          <picture>
+            <source
+              media="(prefers-color-scheme: dark)"
+              srcSet={`/assets/app/${lang}-map-dark.webp`}
+            />
+            <img
+              src={`/assets/app/${lang}-map-light.webp`}
+              alt={t.app.alt}
+              width={2240}
+              height={1440}
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
+          <figcaption className="note">{t.app.note}</figcaption>
+        </figure>
+      </section>
+
+      <section className="wrap open" aria-labelledby="h-open">
+        <div>
+          <Stepped id="h-open" lines={t.open.title} />
           <p className="lead">{t.open.text}</p>
           <p className="links">
             {t.open.links.map((l) => (
@@ -131,7 +84,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
             ))}
           </p>
         </div>
-        <div>
+        <div className="soon">
           <h3>{t.open.soon}</h3>
           <ul>
             {t.open.items.map((x) => (
@@ -144,7 +97,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
         </div>
       </section>
 
-      <section id="faq" className="wrap block faq" aria-labelledby="h-faq">
+      <section id="faq" className="wrap faq" aria-labelledby="h-faq">
         <h2 id="h-faq">{t.faq.title}</h2>
         <div>
           {t.faq.items.map((f) => (
@@ -162,10 +115,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
         </div>
       </section>
 
-      <section className="end">
-        <h2>{t.end}</h2>
-        <Cta lang={lang} ink />
-      </section>
+      <End lang={lang} />
     </div>
   )
 }

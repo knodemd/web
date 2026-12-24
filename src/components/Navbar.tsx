@@ -8,6 +8,7 @@ const text = {
   en: {
     links: [
       ['How it works', '/#how'],
+      ['Connections', '/#connections'],
       ['Privacy', '/#privacy'],
       ['Questions', '/#faq'],
       ['Docs', '/docs'],
@@ -23,6 +24,7 @@ const text = {
   es: {
     links: [
       ['Cómo funciona', '/es/#how'],
+      ['Conexiones', '/es/#connections'],
       ['Privacidad', '/es/#privacy'],
       ['Preguntas', '/es/#faq'],
       ['Documentación', '/docs'],

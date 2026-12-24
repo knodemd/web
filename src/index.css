@@ -26,13 +26,14 @@
   src: url('/assets/fonts/GeistMono.woff2') format('woff2');
 }
 
-/* On paper the symbol and accents are ink: indigo is never small on paper. */
+/* Everything is on the violet side: deep grounds in the dark, tinted ones in the light, where the
+   symbol and accents take a deeper indigo that can be read. */
 :root {
-  --bg: #0b0b14;
-  --fg: #f3f2ee;
-  --muted: #a3a2ba;
-  --line: #24243b;
-  --panel: #11111c;
+  --bg: #120f28;
+  --fg: #eceeff;
+  --muted: #aeabd6;
+  --line: #2f2a5e;
+  --panel: #1b1740;
   --mark: #818cf8;
   --accent: #818cf8;
   --on-accent: #0b0b14;
@@ -40,14 +41,14 @@
 }
 @media (prefers-color-scheme: light) {
   :root {
-    --bg: #f3f2ee;
-    --fg: #0b0b14;
-    --muted: #5e5d73;
-    --line: #dad8e2;
-    --panel: #ffffff;
-    --mark: #0b0b14;
-    --accent: #0b0b14;
-    --on-accent: #f3f2ee;
+    --bg: #e0e4ff;
+    --fg: #17133a;
+    --muted: #4c4880;
+    --line: #bfc6f7;
+    --panel: #eef0ff;
+    --mark: #4f46e5;
+    --accent: #4338ca;
+    --on-accent: #ffffff;
     color-scheme: light;
   }
 }
@@ -107,7 +108,8 @@ body {
 }
 .site-links {
   display: flex;
-  gap: 32px;
+  gap: clamp(18px, 2.1vw, 32px);
+  white-space: nowrap;
 }
 .site-header nav a,
 .site-lang a {
@@ -186,12 +188,12 @@ body {
     color: var(--fg);
   }
 }
-@media (min-width: 901px) {
+@media (min-width: 1001px) {
   .site-panel {
     display: none;
   }
 }
-@media (max-width: 900px) {
+@media (max-width: 1000px) {
   .site-bar {
     grid-template-columns: 1fr auto;
   }

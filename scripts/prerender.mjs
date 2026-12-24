@@ -24,7 +24,7 @@ const pages = [
     file: 'es/index.html',
     lang: 'es',
     other: { en: '/' },
-    title: 'Knode: cambia de IA, no de memoria',
+    title: 'Knode: todo lo que sabes, en un archivo',
     description:
       'Knode reúne tus notas, conversaciones, correo y reuniones en una sola memoria, en tu Mac, y las IA que autorices pueden buscar en ella. Gratis y de código abierto.',
   },
