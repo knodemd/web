@@ -124,7 +124,10 @@ for (const { page, file, title, description, lang = 'en', other } of pages) {
       .replace(/(<meta property="og:url" content=")[^"]*/, `$1${url}`)
     if (title) html = html.replace(/(<meta\s+property="og:title"\s+content=")[^"]*/, `$1${title}`)
     if (title && description)
-      html = html.replace(/(<meta\s+property="og:description"\s+content=")[^"]*/, `$1${description}`)
+      html = html.replace(
+        /(<meta\s+property="og:description"\s+content=")[^"]*/,
+        `$1${description}`,
+      )
   }
   mkdirSync(path.dirname(path.join(dist, file)), { recursive: true })
   writeFileSync(path.join(dist, file), html)
