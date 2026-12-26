@@ -1,4 +1,5 @@
 import { icons } from '@/brand/icons'
+import { platforms } from '@/brand/platforms'
 
 // Logos are files (public/assets/logos), each with its own shape and colours. Apple's own apps and
 // plain things such as a PDF have no logo here: they get a Knode pictogram, and their name.
@@ -53,8 +54,27 @@ const logoIds = [
 ] as const
 
 /** A logo on its own small light cell, the same everywhere, so each keeps its colours. The name is
- *  always written next to it, or in the text around it. */
-export default function Mark({ id, lazy }: { id: MarkId; lazy?: boolean }) {
+ *  always written next to it, or in the text around it. `drawn` is the same logo on the Knode grid, in
+ *  one flat colour and without a cell, for where it is part of a drawing. */
+export default function Mark({ id, lazy, drawn }: { id: MarkId; lazy?: boolean; drawn?: boolean }) {
+  if (drawn) {
+    const own = id in pictograms
+    return (
+      <span className="mark mark-drawn" aria-hidden="true">
+        <svg viewBox={own ? '0 0 7 7' : '0 0 14 14'}>
+          <path
+            d={
+              own
+                ? pictograms[id as keyof typeof pictograms]
+                : platforms[id as keyof typeof platforms]
+            }
+            fill="currentColor"
+            fillRule="evenodd"
+          />
+        </svg>
+      </span>
+    )
+  }
   return (
     <span className="mark" aria-hidden="true">
       {id in pictograms ? (

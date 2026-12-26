@@ -21,14 +21,14 @@ export function Piece({ id, lang }: { id: PieceId; lang: Lang }) {
       ) : (
         <span className="pc-full pc-text">
           <span>
-            <Mark id={t.mark} />
+            <Mark id={t.mark} drawn />
             {t.from}
           </span>
           <b>{t.text}</b>
         </span>
       )}
       <span className="pc-mini">
-        <Mark id={t.mark} />
+        <Mark id={t.mark} drawn />
       </span>
     </span>
   )

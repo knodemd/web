@@ -94,7 +94,7 @@ export default function Journey({ lang }: { lang: Lang }) {
               data-block="in"
               style={place(x, i)}
             >
-              <Mark id={x.id} />
+              <Mark id={x.id} drawn />
             </span>
           ))}
           <div className="hero-file" data-block="file">
@@ -110,7 +110,7 @@ export default function Journey({ lang }: { lang: Lang }) {
               data-block="out"
               style={place(x, i)}
             >
-              <Mark id={x.id} />
+              <Mark id={x.id} drawn />
             </span>
           ))}
           {readers.map((x, i) => (
@@ -120,7 +120,7 @@ export default function Journey({ lang }: { lang: Lang }) {
               data-block="out"
               style={{ ...place(x, i), '--w': x.wide } as React.CSSProperties}
             >
-              <Mark id={x.id} />
+              <Mark id={x.id} drawn />
               <b>{x.name}</b>
             </span>
           ))}

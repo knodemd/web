@@ -120,7 +120,7 @@ export default function Graph({ lang }: { lang: Lang }) {
         <div className="reader-ais" aria-hidden="true">
           {t.reads.replies.map((r, i) => (
             <span key={r.ai} data-ai={i}>
-              <Mark id={r.mark} />
+              <Mark id={r.mark} drawn />
               {r.ai}
             </span>
           ))}
@@ -142,7 +142,7 @@ export default function Graph({ lang }: { lang: Lang }) {
           <em>{t.reads.found}</em>
           {(['message', 'call'] as const).map((id) => (
             <span key={id}>
-              <Mark id={t.pieces[id].mark} />
+              <Mark id={t.pieces[id].mark} drawn />
               {t.pieces[id].from}
             </span>
           ))}
