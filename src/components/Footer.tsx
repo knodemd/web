@@ -7,7 +7,6 @@ const GH = 'https://github.com/knodemd'
 const text = {
   en: {
     title: ['Say it', 'once.'],
-    line: 'One memory for the AIs you allow, in a file that is yours.',
     columns: [
       {
         title: 'Knode',
@@ -35,13 +34,18 @@ const text = {
           ['Code of conduct', `${GH}/.github/blob/main/CODE_OF_CONDUCT.md`],
         ],
       },
+      {
+        title: 'More',
+        links: [
+          ['Licences', '/licenses'],
+          ['oss@knode.md', 'mailto:oss@knode.md'],
+          ['Español', '/es/'],
+        ],
+      },
     ],
-    licenses: 'Licences',
-    english: '',
   },
   es: {
     title: ['Cuéntalo', 'una vez.'],
-    line: 'Una memoria para las IA que autorices, en un archivo que es tuyo.',
     columns: [
       {
         title: 'Knode',
@@ -69,9 +73,15 @@ const text = {
           ['Código de conducta', `${GH}/.github/blob/main/CODE_OF_CONDUCT.md`],
         ],
       },
+      {
+        title: 'Más',
+        links: [
+          ['Licencias', '/licenses'],
+          ['oss@knode.md', 'mailto:oss@knode.md'],
+          ['English', '/'],
+        ],
+      },
     ],
-    licenses: 'Licencias',
-    english: 'La documentación y las páginas del proyecto están en inglés.',
   },
 }
 
@@ -79,16 +89,15 @@ export default function Footer({ lang }: { lang: Lang }) {
   const t = text[lang]
   return (
     <footer className="site-footer" data-tone="deep">
-      <div className="site-footer-top">
-        <div className="site-footer-say">
-          <p className="site-footer-title">
-            {t.title.map((line) => (
-              <span key={line}>{line} </span>
-            ))}
-          </p>
-          <p>{t.line}</p>
-          <Cta lang={lang} />
-        </div>
+      <div className="site-footer-say">
+        <p className="site-footer-title">
+          {t.title.map((part) => (
+            <span key={part}>{part} </span>
+          ))}
+        </p>
+        <Cta lang={lang} />
+      </div>
+      <div className="site-footer-links">
         {t.columns.map((col) => (
           <nav key={col.title} aria-label={col.title}>
             <h2>{col.title}</h2>
@@ -103,15 +112,6 @@ export default function Footer({ lang }: { lang: Lang }) {
             </ul>
           </nav>
         ))}
-      </div>
-      <div className="site-footer-end">
-        <a href="/licenses" className="link-nav">
-          {t.licenses}
-        </a>
-        <a href="mailto:oss@knode.md" className="link-nav">
-          oss@knode.md
-        </a>
-        {t.english && <span>{t.english}</span>}
       </div>
       <FooterMark />
     </footer>

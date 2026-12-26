@@ -10,7 +10,7 @@ import '@/home/sections.css'
 import '@/home/ground.css'
 
 // iPhone, sync and teams, in the order of their texts. The set has no phone, so here is one.
-const soon = [
+const also = [
   'M2 0h3a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1v-5a1 1 0 0 1 1-1ZM2.500 1a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h2a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5Z',
   icons.cloud,
   icons.people,
@@ -32,7 +32,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
         {[t.leaves.stay, t.leaves.go].map((side, i) => (
           <section
             key={side.title}
-            className={`ground ${i ? 'goes' : 'stays'}`}
+            className={`ground edge ${i ? 'goes' : 'stays'}`}
             data-tone={i ? undefined : 'split'}
           >
             <h2>{side.title}</h2>
@@ -105,13 +105,13 @@ export default function HomePage({ lang }: { lang: Lang }) {
               ))}
             </p>
           </div>
-          <div className="soon">
-            <h3>{t.open.soon}</h3>
+          <div className="open-also">
+            <h3>{t.open.also}</h3>
             <ul>
               {t.open.items.map((x, i) => (
                 <li key={x.title}>
                   <svg viewBox="0 0 7 7" aria-hidden="true">
-                    <path d={soon[i]} fill="currentColor" fillRule="evenodd" />
+                    <path d={also[i]} fill="currentColor" fillRule="evenodd" />
                   </svg>
                   <b>{x.title}</b>
                   <span>{x.text}</span>

@@ -25,6 +25,19 @@ const files = [
     .sort(),
 ].filter((f) => existsSync(path.join(dir, f)))
 
+// The notes about what is not out yet are for whoever reads the repository before a release. This
+// site goes out with the release. A note may go on with something that is still true: that stays.
+function asReleased(md) {
+  return md
+    .replace(/^> Not released yet: arrives with v[\d.]+\. (?=The connectors)/gm, '> ')
+    .replace(/^> (?:Not released yet|Knode is in early development)[^\n]*\n(?:>[^\n]*\n)*\n?/gm, '')
+    .replace(
+      / Until the first release is published, it stops and says that no release\s+is out yet\./,
+      '',
+    )
+    .replace(/ The download is available once the first release is\s+published\./, '')
+}
+
 function rewrite(md) {
   return md.replace(/\]\(([^)\s]+)\)/g, (all, href) => {
     if (/^(https?:|mailto:|#)/.test(href)) return all
@@ -43,7 +56,7 @@ const pages = files.map((file) => {
   const heading = raw.match(/^#\s+(.+)$/m)?.[1] ?? file
   const [, number, title] = heading.match(/^(\d+)\s+-\s+(.+)$/) ?? [null, null, heading]
   // the README banner is for GitHub; the site has its own header
-  const body = rewrite(raw.replace(/^<img [^>]*>\s*/m, '').replace(/^#\s+.+\n+/m, ''))
+  const body = rewrite(asReleased(raw.replace(/^<img [^>]*>\s*/m, '').replace(/^#\s+.+\n+/m, '')))
   const summary =
     body
       .split('\n\n')

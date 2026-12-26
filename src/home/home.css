@@ -345,8 +345,10 @@
 .hero-home {
   --g: min(29px, calc(100vw / 60), calc(100svh / 37.5));
   position: relative;
-  height: calc(var(--g) * 34.5 + 72px);
-  min-height: calc(max(100svh, 34.5 * var(--g)));
+  /* the wall fills the screen; under it there is room for the edge of the next section */
+  --room: calc(var(--cells) * 5);
+  height: calc(var(--g) * 34.5 + 72px + var(--room));
+  min-height: calc(max(100svh, 34.5 * var(--g)) + var(--room));
   margin-top: -72px;
   padding-top: calc(72px + var(--g) * 1.6);
   background: var(--indigo);
@@ -666,7 +668,7 @@
     --g: calc(100vw / 25);
     height: auto;
     min-height: 0;
-    padding-block: calc(72px + 28px) 48px;
+    padding-block: calc(72px + 28px) calc(var(--room) + 24px);
   }
   .hero-home .wrap {
     gap: 18px;

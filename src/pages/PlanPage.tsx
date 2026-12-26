@@ -62,21 +62,33 @@ const versions: {
     v: 'v0.3',
     title: 'Map',
     text: 'Graph and canvas, importers, semantic search, editing together.',
-    now: true,
-    status: 'In progress',
+    status: 'Built',
   },
   {
     v: 'v0.4',
     title: 'Capture life',
     text: 'Chats, mail, meetings and messages arrive by themselves, on the device.',
+    status: 'Built',
   },
   {
     v: 'v0.5',
     title: 'Sync and iPhone',
     text: 'iCloud and Knode Cloud, end-to-end encrypted. The iPhone and iPad app.',
+    status: 'Built',
   },
-  { v: 'v0.6', title: 'Collaboration', text: 'Links, shared and team spaces, the web app.' },
-  { v: 'v1.0', title: 'Launch', text: 'Everything polished, the format 1.0 published.' },
+  {
+    v: 'v0.6',
+    title: 'Collaboration',
+    text: 'Links, shared and team spaces, the web app.',
+    status: 'Built',
+  },
+  {
+    v: 'v1.0',
+    title: 'Launch',
+    text: 'Everything polished, the format 1.0 published.',
+    now: true,
+    status: 'Now',
+  },
 ]
 
 const Label = ({ children }: { children: ReactNode }) => (

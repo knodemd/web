@@ -321,8 +321,8 @@ export const connections: { title: Text; items: Connection[] }[] = [
         'ChatGPT',
         ['import'],
         t(
-          'Your past conversations, from its export. It cannot read your file yet.',
-          'Tus conversaciones anteriores, desde su exportación. Todavía no puede leer tu archivo.',
+          'Your past conversations, from its export. With remote access it can search your file too.',
+          'Tus conversaciones anteriores, desde su exportación. Con el acceso remoto también busca en tu archivo.',
         ),
         ex.chat,
       ),

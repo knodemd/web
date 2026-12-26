@@ -17,15 +17,12 @@ export default function ChangelogPage() {
       </div>
       {releases.length === 0 ? (
         <div className="mt-12 max-w-[44em] rounded-[18px] border border-line bg-panel p-7">
-          <h2 className="m-0 font-line text-[16px] text-accent uppercase">
-            The first release is ahead.
-          </h2>
-          <p className="mb-0 text-muted">
-            Nothing has been released yet. Follow the{' '}
-            <a className="link-text" href="/plan">
-              roadmap
-            </a>{' '}
-            to see what is being built; published release notes will appear here.
+          <p className="m-0 text-muted">
+            Every version and its notes are on{' '}
+            <a className="link-text" href="https://github.com/knodemd/knode/releases">
+              GitHub
+            </a>
+            .
           </p>
         </div>
       ) : (

@@ -132,7 +132,7 @@ export default function Journey({ lang }: { lang: Lang }) {
         </div>
       </section>
 
-      <section id="how" className="memory ground" data-tone="deep" aria-labelledby="h-file">
+      <section id="how" className="memory ground edge" data-tone="deep" aria-labelledby="h-file">
         <div className="memory-stage">
           <div className="wrap memory-panes">
             <div className="pane-head head-file">

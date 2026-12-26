@@ -81,7 +81,7 @@ type Copy = {
     title: string[]
     text: string
     links: { label: string; href: string }[]
-    soon: string
+    also: string
     items: { title: string; text: string }[]
   }
   faq: { title: string; items: { q: string; a: string }[] }
@@ -260,7 +260,7 @@ export const home: Record<Lang, Copy> = {
         { label: 'Read the code', href: 'https://github.com/knodemd/knode' },
         { label: 'Read the .knode format', href: 'https://github.com/knodemd/format' },
       ],
-      soon: 'On the way',
+      also: 'Also included',
       items: [
         { title: 'iPhone and iPad', text: 'Read, search and save from your phone.' },
         {
@@ -279,7 +279,7 @@ export const home: Record<Lang, Copy> = {
         },
         {
           q: 'Does it work with ChatGPT?',
-          a: 'You can import your ChatGPT history today. ChatGPT itself cannot read Knode yet. Codex, also from OpenAI, can.',
+          a: 'Yes. Import your ChatGPT history, and turn on remote access so ChatGPT can search the spaces you choose while your Mac is on. Claude on the web and on your phone work the same way.',
         },
         {
           q: 'My AI already has memory. Why another?',
@@ -291,7 +291,7 @@ export const home: Record<Lang, Copy> = {
         },
         {
           q: 'Is the file encrypted on disk?',
-          a: 'Knode does not encrypt it yet. Your Mac’s own encryption, FileVault, protects it if you have it on.',
+          a: 'Your Mac encrypts it if you have FileVault on. Knode does not add its own encryption on disk. When you sync, everything is encrypted before it leaves.',
         },
         {
           q: 'How do you say it?',
@@ -472,7 +472,7 @@ export const home: Record<Lang, Copy> = {
         { label: 'Leer el código', href: 'https://github.com/knodemd/knode' },
         { label: 'Leer el formato .knode', href: 'https://github.com/knodemd/format' },
       ],
-      soon: 'En camino',
+      also: 'También incluye',
       items: [
         { title: 'iPhone y iPad', text: 'Lee, busca y guarda desde el móvil.' },
         {
@@ -491,7 +491,7 @@ export const home: Record<Lang, Copy> = {
         },
         {
           q: '¿Funciona con ChatGPT?',
-          a: 'Hoy puedes importar tu historial de ChatGPT. ChatGPT todavía no puede leer Knode. Codex, también de OpenAI, sí.',
+          a: 'Sí. Importa tu historial de ChatGPT y activa el acceso remoto para que ChatGPT busque en los espacios que elijas mientras tu Mac esté encendido. Claude en la web y en el móvil funciona igual.',
         },
         {
           q: 'Mi IA ya tiene memoria. ¿Para qué quiero otra?',
@@ -503,7 +503,7 @@ export const home: Record<Lang, Copy> = {
         },
         {
           q: '¿El archivo está cifrado en el disco?',
-          a: 'Knode todavía no lo cifra. Lo protege el cifrado de tu Mac, FileVault, si lo tienes activado.',
+          a: 'Lo cifra tu Mac si tienes FileVault activado. Knode no añade otro cifrado en el disco. Al sincronizar, todo sale ya cifrado.',
         },
         { q: '¿Cómo se pronuncia?', a: 'Como «noud». La k no suena.' },
       ],

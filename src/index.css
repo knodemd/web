@@ -238,12 +238,12 @@ body {
     color: var(--fg);
   }
 }
-@media (min-width: 1001px) {
+@media (min-width: 1081px) {
   .site-panel {
     display: none;
   }
 }
-@media (max-width: 1000px) {
+@media (max-width: 1080px) {
   .site-bar {
     grid-template-columns: 1fr auto;
     padding-left: 14px;
@@ -286,35 +286,39 @@ main:has(.home) + .site-footer::after {
   background: #17123a;
   mask: url('/assets/cells/edge.svg') 50% 0 / calc(28px * 48) 100%;
 }
-.site-footer-top {
-  display: grid;
-  grid-template-columns: 2.4fr 1fr 1fr 1.2fr;
-  gap: 56px 32px;
-  max-width: 1200px;
+.site-footer {
+  --wide: min(100% - 48px, 1720px);
+}
+/* everything keeps to the two sides of the logo */
+.site-footer-say {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px 48px;
+  width: var(--wide);
   margin-inline: auto;
-  padding: clamp(80px, 12vh, 120px) 24px clamp(56px, 9vh, 88px);
+  padding-top: clamp(88px, 14vh, 144px);
 }
 .site-footer-title {
   color: var(--fg);
-  font: 400 clamp(34px, 4.1vw, 60px) / 1.12 var(--font-block);
+  font: 400 clamp(30px, 4.1vw, 68px) / 1.12 var(--font-block);
   text-transform: uppercase;
 }
 .site-footer-title span {
-  display: block;
-  white-space: nowrap;
+  display: inline-block;
+  white-space: pre;
 }
-.site-footer-title span + span {
-  margin-left: 1.15em;
-}
-.site-footer-title + p {
-  max-width: 22em;
-  margin: 20px 0 28px;
-  font-size: 18px;
-  line-height: 1.5;
-  color: var(--muted);
+.site-footer-links {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  justify-content: space-between;
+  gap: 40px 32px;
+  width: var(--wide);
+  margin-inline: auto;
+  padding-block: clamp(56px, 9vh, 96px) clamp(48px, 8vh, 88px);
 }
 .site-footer h2 {
-  padding-top: 10px;
   font-size: 17px;
   font-weight: 600;
 }
@@ -323,27 +327,12 @@ main:has(.home) + .site-footer::after {
   gap: 12px;
   margin-top: 18px;
 }
-.site-footer-end {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 28px;
-  max-width: 1152px;
-  margin-inline: auto;
-  padding-top: 22px;
-  border-top: 1px solid var(--line);
-  font-size: 15px;
-  color: var(--muted);
-}
-.site-footer-end > :last-child:not(:first-child) {
-  margin-left: auto;
-}
 /* the logo runs from one side of the page to the other */
 .footer-mark {
   display: block;
-  width: calc(100% - 48px);
-  max-width: 1720px;
+  width: var(--wide);
   margin-inline: auto;
-  padding-block: clamp(40px, 6vh, 64px) max(28px, env(safe-area-inset-bottom));
+  padding-bottom: max(28px, env(safe-area-inset-bottom));
   overflow: visible;
 }
 .footer-piece {
@@ -359,22 +348,22 @@ main:has(.home) + .site-footer::after {
 }
 @media (prefers-reduced-motion: no-preference) {
   .footer-message {
-    --from: translate(-5px, -7px) rotate(-24deg);
+    --from: translate(-3px, -3px) rotate(-24deg);
   }
   .footer-photo {
-    --from: translate(1px, -9px) rotate(20deg);
+    --from: translate(1px, -4px) rotate(20deg);
   }
   .footer-call {
-    --from: translate(3px, -7px) rotate(-14deg);
+    --from: translate(3px, -3px) rotate(-14deg);
   }
   .footer-chat {
-    --from: translate(-6px, -5px) rotate(16deg);
+    --from: translate(-3px, -2px) rotate(16deg);
   }
   .footer-mail {
-    --from: translate(8px, -8px) rotate(18deg);
+    --from: translate(5px, -4px) rotate(18deg);
   }
   .footer-note {
-    --from: translate(10px, -5px) rotate(-20deg);
+    --from: translate(6px, -2px) rotate(-20deg);
   }
   @supports (animation-timeline: view()) {
     .site-footer {
@@ -395,18 +384,12 @@ main:has(.home) + .site-footer::after {
   }
 }
 @media (max-width: 900px) {
-  .site-footer-top {
+  .site-footer-title {
+    max-width: min-content;
+    font-size: calc((100vw - 48px) / 9);
+  }
+  .site-footer-links {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 40px 24px;
-  }
-  .site-footer-top > :first-child {
-    grid-column: 1 / -1;
-  }
-  .site-footer-end {
-    margin-inline: 24px;
-  }
-  .site-footer-end > :last-child:not(:first-child) {
-    margin-left: 0;
   }
   main:has(.home) + .site-footer::after {
     inset: calc(18px * -5 + 1px) 0 auto;

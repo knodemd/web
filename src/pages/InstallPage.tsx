@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import Button from '@/components/Button'
 import type { Lang } from '@/content/home'
 import { install } from '@/content/install'
-import { released, releases } from '@/content/releases'
+import { download } from '@/content/releases'
 import '@/home/home.css'
 import './install.css'
 
@@ -63,30 +63,15 @@ export default function InstallPage({ lang }: { lang: Lang }) {
       <section className="wrap install-first">
         <h1>{t.title}</h1>
         <p className="lead">{t.lead}</p>
-        {!released && (
-          <div role="status" className="waiting">
-            <div>
-              <b>{t.waiting.title}</b>
-              <p>{t.waiting.text}</p>
-            </div>
-            <Button href="https://github.com/knodemd/knode/releases" ink>
-              {t.waiting.link}
-            </Button>
-          </div>
-        )}
         <div className="ways">
           <div className="main-way">
             <h2>{t.app.title}</h2>
             <p>{t.app.text}</p>
             <Way title={t.app.brew}>{code('brew install --cask knodemd/tap/knode')}</Way>
             <Way title={t.app.or}>
-              {released ? (
-                <Button href={releases[0]!.url} primary>
-                  {t.app.get}
-                </Button>
-              ) : (
-                <p className="soon">{t.app.soon}</p>
-              )}
+              <Button href={download} primary>
+                {t.app.get}
+              </Button>
             </Way>
           </div>
           <div>

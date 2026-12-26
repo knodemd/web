@@ -5,8 +5,7 @@ export const install: Record<
   {
     title: string[]
     lead: string
-    waiting: { title: string; text: string; link: string }
-    app: { title: string; text: string; brew: string; or: string; get: string; soon: string }
+    app: { title: string; text: string; brew: string; or: string; get: string }
     cli: { title: string; text: string; brew: string; script: string; check: string }
     connect: {
       title: string
@@ -25,18 +24,12 @@ export const install: Record<
   en: {
     title: ['Install Knode'],
     lead: 'Most people only need the app. If you live in the terminal, the command does everything too.',
-    waiting: {
-      title: 'Not released yet',
-      text: 'The first version is being finished. Nothing on this page installs until it is out.',
-      link: 'Get notified on GitHub',
-    },
     app: {
       title: 'The Mac app',
       text: 'See your memory, connect your AIs and choose what comes in. It brings the knode command inside.',
       brew: 'With Homebrew',
       or: 'Or download it',
       get: 'Download for Mac',
-      soon: 'Available with the first release.',
     },
     cli: {
       title: 'Only the command',
@@ -75,18 +68,12 @@ export const install: Record<
   es: {
     title: ['Instala Knode'],
     lead: 'A la mayoría le basta con la app. Si vives en la terminal, el comando también lo hace todo.',
-    waiting: {
-      title: 'Todavía no ha salido',
-      text: 'Estamos terminando la primera versión. Nada de esta página se instala hasta que salga.',
-      link: 'Recibir un aviso en GitHub',
-    },
     app: {
       title: 'La app para Mac',
       text: 'Mira tu memoria, conecta tus IA y elige qué entra. Lleva dentro el comando knode.',
       brew: 'Con Homebrew',
       or: 'O descárgala',
       get: 'Descargar para Mac',
-      soon: 'Disponible con el primer lanzamiento.',
     },
     cli: {
       title: 'Solo el comando',

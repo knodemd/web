@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import type { Lang } from '@/content/home'
-import { released } from '@/content/releases'
 import Icon from './Icon'
 import { Logo } from './Logo'
 
@@ -107,7 +106,7 @@ export default function Navbar({ lang, other }: { lang: Lang; other: string }) {
         <div className="site-side">
           <span className="site-lang">{language}</span>
           <a href={t.install[1]} className="site-cta">
-            {released ? t.get : t.install[0]}
+            {t.get}
           </a>
           <button
             type="button"
