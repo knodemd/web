@@ -127,17 +127,6 @@ for (const { page: name, file, title, description } of pages) {
   mkdirSync(path.dirname(path.join(dist, file)), { recursive: true })
   writeFileSync(path.join(dist, file), html)
 }
-// The site was also in Spanish: its old addresses go to the same page in English.
-for (const [from, to] of [
-  ['es', '/'],
-  ['es/install', '/install'],
-]) {
-  mkdirSync(path.join(dist, from), { recursive: true })
-  writeFileSync(
-    path.join(dist, from, 'index.html'),
-    `<!doctype html><html lang="en"><meta charset="utf-8"><title>Knode</title><link rel="canonical" href="${site}${to}"><meta http-equiv="refresh" content="0; url=${to}"><a href="${to}">Knode</a></html>\n`,
-  )
-}
 rmSync(path.dirname(manifestFile), { recursive: true, force: true })
 rmSync(ssr, { recursive: true, force: true })
 console.log(`prerendered ${pages.length} pages`)
