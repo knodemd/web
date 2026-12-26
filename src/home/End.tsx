@@ -19,7 +19,7 @@ export default function End({ lang }: { lang: Lang }) {
     return () => io.disconnect()
   }, [])
   return (
-    <section className="end" data-tone="indigo" ref={ref}>
+    <section className="end ground edge" data-tone="indigo" ref={ref}>
       <div className="wrap">
         <div>
           <h2>{home[lang].end}</h2>

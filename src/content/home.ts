@@ -96,7 +96,7 @@ export const home: Record<Lang, Copy> = {
         'Knode keeps your notes, conversations, mail and meetings in one memory on your Mac, and the AIs you allow can search it. Free and open source.',
     },
     hero: {
-      title: ['Everything', 'you know,', 'in one file.'],
+      title: ['Everything you know,', 'in one file.'],
       lead: 'Your mail, chats, notes, meetings and AI conversations, together on your Mac. Claude, Codex, Cursor and the other AIs you allow can search them.',
       code: 'See the code',
       needs: 'Free and open source. macOS 26 or later, no account.',
@@ -309,7 +309,7 @@ export const home: Record<Lang, Copy> = {
         'Knode reúne tus notas, conversaciones, correo y reuniones en una sola memoria, en tu Mac, y las IA que autorices pueden buscar en ella. Gratis y de código abierto.',
     },
     hero: {
-      title: ['Todo lo que', 'sabes, en', 'un archivo.'],
+      title: ['Todo lo que sabes,', 'en un archivo.'],
       lead: 'Tu correo, chats, notas, reuniones y conversaciones con IA, juntos en tu Mac. Claude, Codex, Cursor y las demás IA que autorices pueden buscar en ellos.',
       code: 'Ver el código',
       needs: 'Gratis y de código abierto. macOS 26 o posterior, sin cuenta.',

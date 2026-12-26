@@ -1,7 +1,15 @@
 /* Everything after the scene. One radius for a block (28px, a cell and a bit), 16px for what is
    inside it, 10-12px for controls. */
 .home {
-  --gap: clamp(88px, 13vh, 144px);
+  --gap: clamp(112px, 18vh, 176px);
+}
+/* every section opens the same way: its title, and what it means on the right */
+.head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 25em);
+  justify-content: space-between;
+  align-items: end;
+  gap: 20px 48px;
 }
 /* a link to a section lands with its colour under the bar, not a strip of the one before */
 .home [id][data-tone],
@@ -87,18 +95,9 @@
 .connect {
   --pill: #e0e4ff;
   --on-pill: var(--ink);
-  background: var(--violet);
+  --of: var(--violet);
+  background: var(--of);
   padding-block: var(--gap);
-}
-.home .connect h2 {
-  font-size: clamp(30px, min(4.4vw, 10svh), 64px);
-}
-.connect-head {
-  display: grid;
-  grid-template-columns: auto minmax(16em, 22em);
-  justify-content: space-between;
-  align-items: end;
-  gap: 20px 48px;
 }
 .home .connect .lead {
   color: #dcdcff;
@@ -108,7 +107,7 @@
   grid-template-columns: minmax(0, 560px) minmax(0, 1fr);
   align-items: center;
   gap: 14px 32px;
-  margin-top: 52px;
+  margin-top: 56px;
 }
 .ways .pills {
   --n: 4;
@@ -347,7 +346,8 @@
 
 /* What each AI reads */
 .access {
-  background: var(--tint);
+  --of: var(--tint);
+  background: var(--of);
   padding-block: var(--gap);
 }
 .access .wrap {
@@ -355,18 +355,9 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 40px 64px;
 }
-.home .access h2 {
-  font-size: clamp(28px, 3.3vw, 44px);
-}
-.access h2 span {
-  display: block;
-  white-space: nowrap;
-}
-.access-yours .lead {
-  margin-top: 22px;
-}
-.access-yours .pills {
-  margin-top: 34px;
+.access .head {
+  grid-column: 1 / -1;
+  margin-bottom: 16px;
 }
 .access-yours li {
   display: grid;
@@ -508,17 +499,15 @@
   padding: var(--gap) 64px;
 }
 .stays {
-  background: var(--indigo);
+  --of: var(--indigo);
+  background: var(--of);
   color: var(--ink);
   padding-left: max(24px, calc((100vw - 1152px) / 2)) !important;
 }
 .goes {
-  background: var(--deep);
+  --of: var(--deep);
+  background: var(--of);
   padding-right: max(24px, calc((100vw - 1152px) / 2)) !important;
-}
-.home .sides h2 {
-  font-size: clamp(38px, 5.2vw, 76px);
-  white-space: nowrap;
 }
 .home .sides .lead {
   margin-top: 14px;
@@ -555,18 +544,18 @@
 
 /* Three steps, next to what they open */
 .start {
-  background: var(--tint);
+  --of: var(--tint);
+  background: var(--of);
   padding-block: var(--gap);
 }
 .start .wrap {
   display: grid;
-  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 0.66fr) minmax(0, 1fr);
   align-items: start;
-  gap: 48px 64px;
+  gap: 56px 64px;
 }
 .home .start h2 {
   grid-column: 1 / -1;
-  font-size: clamp(27px, 5.2vw, 72px);
   text-wrap: balance;
 }
 .start ol {
@@ -628,19 +617,18 @@
 
 /* Open, and what is still missing */
 .open {
-  background: var(--violet);
+  --of: var(--violet);
+  background: var(--of);
   padding-block: var(--gap);
 }
 .open .wrap {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-  gap: 56px 72px;
+  gap: 72px;
 }
-.home .open h2 {
-  font-size: clamp(28px, 3.6vw, 51px);
+.open .head {
+  align-items: start;
 }
 .home .open .lead {
-  margin-top: 28px;
   color: #dcdcff;
 }
 .links {
@@ -649,17 +637,21 @@
   gap: 12px 28px;
   margin-top: 26px !important;
 }
-.soon {
-  align-self: end;
-}
 .home .soon h3 {
-  margin-bottom: 14px;
+  margin-bottom: 20px;
+}
+.soon ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
 }
 .soon li {
   display: grid;
-  gap: 2px;
-  padding-block: 18px;
-  border-top: 1px solid var(--rule);
+  align-content: start;
+  gap: 6px;
+  padding: 26px 28px 30px;
+  border-radius: 28px;
+  background: rgb(23 18 58 / 0.34);
 }
 .soon b {
   font-size: 21px;
@@ -673,16 +665,14 @@
 }
 
 .faq {
-  background: var(--tint);
-  padding-block: var(--gap);
+  --of: var(--tint);
+  background: var(--of);
+  padding-block: 24px var(--gap);
 }
 .faq .wrap {
   display: grid;
-  grid-template-columns: 1fr 1.9fr;
+  grid-template-columns: 1fr 1.5fr;
   gap: 28px 64px;
-}
-.home .faq h2 {
-  font-size: clamp(28px, 3.4vw, 46px);
 }
 .faq details {
   border-bottom: 1px solid var(--rule);
@@ -798,13 +788,9 @@
 }
 @media (max-width: 900px) {
   .home {
-    --gap: 80px;
+    --gap: 104px;
   }
-  .home .connect h2,
-  .home .open h2 {
-    font-size: var(--title);
-  }
-  .connect-head,
+  .head,
   .ways,
   .connect-room,
   .access .wrap,
@@ -813,8 +799,15 @@
   .faq .wrap {
     grid-template-columns: minmax(0, 1fr);
   }
-  .connect-head {
+  .head {
     gap: 14px;
+  }
+  .soon ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .soon li {
+    padding: 20px 22px 22px;
+    border-radius: 22px;
   }
   .ways {
     margin-top: 28px;
@@ -951,15 +944,6 @@
   }
 }
 @media (max-width: 900px) {
-  .home .access h2 {
-    font-size: var(--title);
-  }
-  .access-yours .lead {
-    margin-top: 14px;
-  }
-  .access-yours .pills {
-    margin-top: 24px;
-  }
   .access-yours li {
     gap: 12px;
     min-height: 68px;
@@ -1013,10 +997,7 @@
     padding-left: 0;
   }
   .open .wrap {
-    gap: 48px;
-  }
-  .home .open .lead {
-    margin-top: 16px;
+    gap: 40px;
   }
   .faq summary {
     font-size: 18px;
@@ -1027,10 +1008,7 @@
     grid-template-columns: minmax(0, 1fr);
   }
   .sides section {
-    padding: 64px 24px !important;
-  }
-  .home .sides h2 {
-    font-size: 13vw;
+    padding: 104px 24px 88px !important;
   }
   .sides ul {
     gap: 14px;

@@ -7,6 +7,7 @@ import { home, type Lang } from '@/content/home'
 import '@/home/home.css'
 import '@/home/memory.css'
 import '@/home/sections.css'
+import '@/home/ground.css'
 
 const SIZES = '(max-width: 900px) calc(100vw - 48px), 620px'
 const shot = (lang: Lang, mode: string) =>
@@ -24,7 +25,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
         {[t.leaves.stay, t.leaves.go].map((side, i) => (
           <section
             key={side.title}
-            className={i ? 'goes' : 'stays'}
+            className={`ground edge ${i ? 'goes' : 'stays'}`}
             data-tone={i ? undefined : 'split'}
           >
             <h2>{side.title}</h2>
@@ -38,7 +39,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
         ))}
       </div>
 
-      <section className="start" data-tone="tint" aria-labelledby="h-start">
+      <section className="start ground edge" data-tone="tint" aria-labelledby="h-start">
         <div className="wrap">
           <h2 id="h-start">{t.start.title}</h2>
           <div>
@@ -84,34 +85,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
         </div>
       </section>
 
-      <section className="open" data-tone="violet" aria-labelledby="h-open">
-        <div className="wrap">
-          <div>
-            <Stepped id="h-open" lines={t.open.title} />
-            <p className="lead">{t.open.text}</p>
-            <p className="links">
-              {t.open.links.map((l) => (
-                <a key={l.href} className="underlined" href={l.href}>
-                  {l.label}
-                </a>
-              ))}
-            </p>
-          </div>
-          <div className="soon">
-            <h3>{t.open.soon}</h3>
-            <ul>
-              {t.open.items.map((x) => (
-                <li key={x.title}>
-                  <b>{x.title}</b>
-                  <span>{x.text}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <section id="faq" className="faq" data-tone="tint" aria-labelledby="h-faq">
+      <section id="faq" className="faq ground" data-tone="tint" aria-labelledby="h-faq">
         <div className="wrap">
           <h2 id="h-faq">{t.faq.title}</h2>
           <div>
@@ -127,6 +101,35 @@ export default function HomePage({ lang }: { lang: Lang }) {
                 <p>{f.a}</p>
               </details>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="open ground edge" data-tone="violet" aria-labelledby="h-open">
+        <div className="wrap">
+          <div className="head">
+            <Stepped id="h-open" lines={t.open.title} />
+            <div>
+              <p className="lead">{t.open.text}</p>
+              <p className="links">
+                {t.open.links.map((l) => (
+                  <a key={l.href} className="underlined" href={l.href}>
+                    {l.label}
+                  </a>
+                ))}
+              </p>
+            </div>
+          </div>
+          <div className="soon">
+            <h3>{t.open.soon}</h3>
+            <ul>
+              {t.open.items.map((x) => (
+                <li key={x.title}>
+                  <b>{x.title}</b>
+                  <span>{x.text}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>

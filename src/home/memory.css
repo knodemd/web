@@ -1,13 +1,14 @@
 /* The file: made of the pieces, then open, then read. The scene is the dark inside of it. */
 .memory,
 .memory-stage {
-  background: var(--deep);
+  --of: var(--deep);
+  background: var(--of);
 }
 .memory .wrap {
   max-width: clamp(1200px, 100svh * 1.42, 1480px);
 }
-.home .memory h2 {
-  font-size: min(3.9vw, 6.4svh, 56px);
+.memory-stage {
+  isolation: isolate;
 }
 .memory-panes {
   display: grid;
@@ -438,7 +439,7 @@
     width: 100%;
   }
   .js .graph {
-    --f: min(calc(100cqw / 115), calc((100svh - 148px - 2.24 * min(3.9vw, 6.4svh, 56px)) / 56));
+    --f: min(calc(100cqw / 115), calc((100svh - 148px - 2.24 * var(--title)) / 56));
   }
   /* one text leaves before the next one comes */
   .js .memory :is(.pane-head, .file-name) {

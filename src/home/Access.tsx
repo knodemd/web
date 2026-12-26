@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { AIS, home, startAccess, type Lang } from '@/content/home'
 import Mark, { type MarkId } from './Mark'
+import Stepped from './Stepped'
 import Switch from './Switch'
 
 const marks: MarkId[] = ['claude', 'codex', 'cursor']
@@ -22,15 +23,13 @@ export default function Access({ lang }: { lang: Lang }) {
   const open = mine.some(Boolean)
 
   return (
-    <section className="access" data-tone="tint" aria-labelledby="h-access">
+    <section className="access ground edge" data-tone="tint" aria-labelledby="h-access">
       <div className="wrap">
-        <div className="access-yours">
-          <h2 id="h-access">
-            {t.title.map((line) => (
-              <span key={line}>{line} </span>
-            ))}
-          </h2>
+        <div className="head">
+          <Stepped id="h-access" lines={t.title} />
           <p className="lead">{t.text}</p>
+        </div>
+        <div className="access-yours">
           <div className="pills" role="group" aria-label={t.pick}>
             <span className="pill" style={{ transform: `translateX(${ai * 100}%)` }} />
             {AIS.map((name, i) => (

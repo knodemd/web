@@ -9,17 +9,54 @@ import { Slot, Symbol } from './Piece'
 import { PIECES } from './shapes'
 import Statement from './Statement'
 import Stepped from './Stepped'
+import Streets from './Streets'
 import Travel from './Travel'
 
-// More of what comes in, and who reads it. The six pieces are in front of the first ones.
-const more: MarkId[] = ['slack', 'telegram', 'notion']
-const readers: [MarkId, string][] = [
-  ['claude', 'Claude'],
-  ['codex', 'Codex'],
-  ['cursor', 'Cursor'],
-  ['gemini', 'Gemini CLI'],
-  ['vscode', 'VS Code'],
+// More of what comes in, and who reads it, each in its place on the grid of the first screen: the
+// middle of the page is 0 across, and the top of the stage is 0 down. The second pair is for a
+// phone; what has none is only on wide screens.
+type Place = { id: MarkId; at: [number, number]; tall?: [number, number] }
+const more: Place[] = [
+  { id: 'slack', at: [-27, 30], tall: [9, 7] },
+  { id: 'telegram', at: [-22, 30], tall: [8, 13] },
+  { id: 'notion', at: [-17, 29], tall: [-7, 13] },
+  { id: 'evernote', at: [-12, 29], tall: [-12, 13] },
+  { id: 'voice', at: [-34, 12] },
+  { id: 'calendar', at: [-34, 18] },
+  { id: 'messages', at: [-34, 24] },
+  { id: 'kindle', at: [-32, 30] },
+  { id: 'googlekeep', at: [-39, 15] },
+  { id: 'pdf', at: [-39, 21] },
+  { id: 'web', at: [-39, 27] },
 ]
+const others: Place[] = [
+  { id: 'windsurf', at: [28, 12] },
+  { id: 'cline', at: [27, 17] },
+  { id: 'github-copilot', at: [17, 22] },
+  { id: 'opencode', at: [8, 28] },
+  { id: 'zed', at: [13, 28] },
+  { id: 'amp', at: [18, 28] },
+  { id: 'roo-code', at: [23, 28] },
+  { id: 'mcp', at: [28, 27] },
+  { id: 'chatgpt', at: [33, 14] },
+  { id: 'terminal', at: [32, 19] },
+  { id: 'claude-code', at: [33, 24] },
+]
+const readers: (Place & { name: string; wide: number })[] = [
+  { id: 'claude', name: 'Claude', wide: 9, at: [8, 18], tall: [-12, 30] },
+  { id: 'codex', name: 'Codex', wide: 8, at: [18, 17], tall: [-7, 30] },
+  { id: 'cursor', name: 'Cursor', wide: 8, at: [8, 23], tall: [-2, 30] },
+  { id: 'gemini', name: 'Gemini CLI', wide: 9, at: [18, 12], tall: [3, 30] },
+  { id: 'vscode', name: 'VS Code', wide: 9, at: [22, 22], tall: [8, 30] },
+]
+const place = ({ at, tall }: Place, i: number) =>
+  ({
+    '--x': at[0],
+    '--y': at[1],
+    ...(tall && { '--tx': tall[0], '--ty': tall[1] }),
+    // The nearer to the file, the sooner it lands.
+    '--i': Math.round(Math.abs(at[0]) / 4) + (i % 3),
+  }) as React.CSSProperties
 
 /** The first half of the page, told by the same six pieces: they arrive with the logo of where
  *  they come from, make up the file, link to each other, and an AI walks along the links. */
@@ -30,7 +67,8 @@ export default function Journey({ lang }: { lang: Lang }) {
     <div className="act" ref={act}>
       <Travel act={act} lang={lang} />
 
-      <section className="hero-home" data-tone="indigo">
+      <section className="hero-home ground" data-tone="indigo">
+        <Streets />
         <div className="wrap">
           <h1>
             {t.hero.title.map((line, i) => (
@@ -49,35 +87,41 @@ export default function Journey({ lang }: { lang: Lang }) {
           </div>
         </div>
         <div className="hero-stage" aria-hidden="true">
-          <svg className="hero-lines hero-wide" viewBox="-42 0 84 36">
-            <path d="M-34 5H-10M-36 17H-10M-34 28H-10" pathLength={1} />
-            <path d="M10 4.4H16M10 10.4H18M10 16.4H20M10 22.4H22M10 28.4H24" pathLength={1} />
-          </svg>
-          <svg className="hero-lines hero-tall" viewBox="-50 0 100 100">
-            <path d="M-30 10V44M0 33V44M30 10V44" pathLength={1} />
-            <path d="M-34 60V80M-17 60V80M0 60V80M17 60V80M34 60V80" pathLength={1} />
-          </svg>
-          {more.map((id, i) => (
+          {more.map((x, i) => (
             <span
-              key={id}
-              className={`tile tile-${id}`}
-              style={{ '--i': i } as React.CSSProperties}
+              key={x.id}
+              className={`tile ${x.tall ? '' : 'tile-wide'}`}
+              data-block="in"
+              style={place(x, i)}
             >
-              <Mark id={id} />
+              <Mark id={x.id} />
             </span>
           ))}
-          <div className="hero-file">
-            <Icon name="knode" className="" />
+          <div className="hero-file" data-block="file">
+            <span data-beat="">
+              <Icon name="knode" className="" />
+            </span>
             <span>{t.file.name}</span>
           </div>
-          {readers.map(([id, name], i) => (
+          {others.map((x, i) => (
             <span
-              key={id}
-              className="hero-ai"
-              style={{ '--i': i, '--n': i - 2 } as React.CSSProperties}
+              key={x.id}
+              className="tile tile-ai tile-wide"
+              data-block="out"
+              style={place(x, i)}
             >
-              <Mark id={id} />
-              <b>{name}</b>
+              <Mark id={x.id} />
+            </span>
+          ))}
+          {readers.map((x, i) => (
+            <span
+              key={x.id}
+              className="hero-ai"
+              data-block="out"
+              style={{ ...place(x, i), '--w': x.wide } as React.CSSProperties}
+            >
+              <Mark id={x.id} />
+              <b>{x.name}</b>
             </span>
           ))}
           <div className="hero-pieces">
@@ -88,7 +132,7 @@ export default function Journey({ lang }: { lang: Lang }) {
         </div>
       </section>
 
-      <section id="how" className="memory" data-tone="deep" aria-labelledby="h-file">
+      <section id="how" className="memory ground edge" data-tone="deep" aria-labelledby="h-file">
         <div className="memory-stage">
           <div className="wrap memory-panes">
             <div className="pane-head head-file">

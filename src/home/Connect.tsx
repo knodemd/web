@@ -62,13 +62,13 @@ export default function Connect({ lang }: { lang: Lang }) {
   return (
     <section
       id="connections"
-      className="connect"
+      className="connect ground edge"
       data-tone="violet"
       ref={ref}
       aria-labelledby="h-connect"
     >
       <div className="wrap">
-        <div className="connect-head">
+        <div className="head">
           <Stepped id="h-connect" lines={t.title} />
           <p className="lead">{t.text}</p>
         </div>

@@ -53,6 +53,7 @@ export function Slot({
       className={`slot slot-${id}`}
       data-slot={id}
       data-at={at}
+      data-block={at === 0 ? 'in' : undefined}
       style={{ '--i': PIECES.indexOf(id), ...style } as CSSProperties}
     >
       <Piece id={id} lang={lang} />
