@@ -46,14 +46,23 @@ export default function Navbar({ lang }: { lang: Lang }) {
   useEffect(() => {
     let parts: { top: number; bottom: number; tone: string }[] = []
     let frame = 0
+    let half = 0
+    let ends = ['', '']
+    const root = document.documentElement
     const look = () => {
       frame = 0
       setScrolled(scrollY > 8)
       const y = scrollY + 36
       setTone(parts.find((p) => p.top <= y && y < p.bottom)?.tone)
+      // Pulled past its end, the page goes on in the colour it ends with.
+      root.style.backgroundColor = ends[half > 0 && scrollY > half ? 1 : 0]!
     }
     const measure = () => {
-      parts = [...document.querySelectorAll<HTMLElement>('[data-tone]')].map((el) => {
+      const toned = [...document.querySelectorAll<HTMLElement>('[data-tone]')]
+      const colour = (el?: HTMLElement) => (el ? getComputedStyle(el).backgroundColor : '')
+      half = (root.scrollHeight - innerHeight) / 2
+      ends = [toned.length > 1 ? colour(toned[0]) : '', colour(toned[toned.length - 1])]
+      parts = toned.map((el) => {
         const r = el.getBoundingClientRect()
         return { top: r.top + scrollY, bottom: r.bottom + scrollY, tone: el.dataset.tone! }
       })
@@ -68,6 +77,7 @@ export default function Navbar({ lang }: { lang: Lang }) {
     return () => {
       size.disconnect()
       cancelAnimationFrame(frame)
+      root.style.backgroundColor = ''
       window.removeEventListener('scroll', onScroll)
     }
   }, [])

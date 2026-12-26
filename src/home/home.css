@@ -346,7 +346,7 @@
   --fill: var(--indigo);
   color: var(--ink);
 }
-.act[data-reads]:not([data-kept]) .go:not(.go-message, .go-call) .pc,
+.act[data-reads] .go:not(.go-message, .go-call, [data-away]) .pc,
 .graph .slot:not(.slot-message, .slot-call) .pc {
   --fill: var(--rest);
   color: #c7ccff;
