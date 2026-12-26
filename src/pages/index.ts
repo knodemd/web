@@ -1,5 +1,4 @@
 import type { ComponentType } from 'react'
-import type { Lang } from '@/content/home'
 
 // A handbook page is 'handbook' plus its slug: 'handbook', 'handbook/roadmap', 'handbook/decisions/0003-licences'.
 // A docs page is 'docs' plus its slug: 'docs', 'docs/install'.
@@ -16,7 +15,7 @@ export type Page =
   | `docs${string}`
 
 /** What a page is made of: the words of a page never travel with another one. */
-export type View = { default: ComponentType<{ lang: Lang; slug: string }> }
+export type View = { default: ComponentType<{ slug: string }> }
 
 export const load = {
   handbook: () => import('./HandbookPage'),
@@ -31,11 +30,10 @@ export const load = {
   'not-found': () => import('./NotFoundPage'),
 } satisfies Record<string, () => Promise<unknown>>
 
-/** The page, its language (the site is in English; the texts of the home page and of the install
- *  page are also written in Spanish) and what comes after its name: 'docs/install' is 'install' of 'docs'. */
+/** The page, and what comes after its name: 'docs/install' is 'install' of 'docs'. */
 export function parse(page: Page) {
   const [name, ...rest] = page.split('/')
-  return { name: name as keyof typeof load, lang: 'en' as Lang, slug: rest.join('/') }
+  return { name: name as keyof typeof load, slug: rest.join('/') }
 }
 
 export const view = async (page: Page) => ((await load[parse(page).name]()) as View).default

@@ -1,7 +1,7 @@
 import { useEffect, useRef, type RefObject } from 'react'
-import type { Lang, PieceId } from '@/content/home'
+import type { PieceId } from '@/content/home'
 import { Piece } from './Piece'
-import { MOVES, READS, clamp } from './scroll'
+import { MOVES, READS, clamp, screenOf } from './scroll'
 import { PIECES } from './shapes'
 
 // The six pieces that cross the first half of the page. Every place they rest is a slot in the
@@ -26,7 +26,7 @@ type Place = { x: number; y: number; scale: number; turn: number; mini: number }
 
 /** Reads the layout once: the slots of each piece, and when it goes from one to the next. */
 function survey(act: HTMLElement, still: number) {
-  const view = document.documentElement.clientHeight
+  const view = screenOf(act)
   const box = act.getBoundingClientRect()
   const left = box.left
   const docTop = (el: Element) => el.getBoundingClientRect().top + scrollY
@@ -113,7 +113,7 @@ function placeAt(
 const css = (p: Place) =>
   `translate(${p.x.toFixed(2)}px, ${p.y.toFixed(2)}px) translate(-50%, -50%) rotate(${p.turn.toFixed(3)}deg) scale(${p.scale.toFixed(4)})`
 
-export default function Travel({ act, lang }: { act: RefObject<HTMLElement | null>; lang: Lang }) {
+export default function Travel({ act }: { act: RefObject<HTMLElement | null> }) {
   const layer = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -316,7 +316,7 @@ export default function Travel({ act, lang }: { act: RefObject<HTMLElement | nul
           >
             <div className="go-snap">
               <div className="go-lean">
-                <Piece id={id} lang={lang} />
+                <Piece id={id} />
               </div>
             </div>
           </div>

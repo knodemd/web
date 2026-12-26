@@ -1,73 +1,61 @@
-import Markdown from 'react-markdown'
-import remarkGfm from 'remark-gfm'
+import Button from '@/components/Button'
+import { PageHead } from '@/components/Page'
+import { Prose } from '@/components/Reading'
 import { releases } from '@/content/releases'
+import { versions } from '@/content/versions'
+
+const FULL = 'https://github.com/knodemd/knode/blob/main/CHANGELOG.md'
+const day = (date: string) =>
+  new Date(date).toLocaleDateString('en-GB', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+    timeZone: 'UTC',
+  })
 
 export default function ChangelogPage() {
   return (
-    <section className="mx-auto max-w-[1200px] px-6 pt-[clamp(40px,8vw,96px)]">
-      <div className="hero">
-        <p className="m-0 mb-6 font-line text-[15px] text-accent uppercase">Changelog</p>
-        <h1 className="m-0 font-block text-[clamp(32px,8vw,80px)] leading-[1.06] font-normal uppercase">
-          What changed.
-        </h1>
-        <p className="mt-8 max-w-[34em] text-[19px] text-muted">
-          Release notes from Knode, newest first. The app, the command and your agents share the
-          same version.
-        </p>
-      </div>
-      {releases.length === 0 ? (
-        <div className="mt-12 max-w-[44em] rounded-[18px] border border-line bg-panel p-7">
-          <p className="m-0 text-muted">
-            Every version and its notes are on{' '}
-            <a className="link-text" href="https://github.com/knodemd/knode/releases">
-              GitHub
-            </a>
-            .
-          </p>
+    <div className="page">
+      <PageHead title={["What's", 'new.']} icon="history">
+        <p>Newest first. The Mac app, the iPhone app and the command share one version number.</p>
+        <div className="page-actions">
+          <Button href={FULL} ink>
+            See every change
+          </Button>
         </div>
-      ) : (
-        <div className="mt-12 max-w-[44em]">
-          {releases.map((release) => (
-            <article key={release.tag} id={release.tag} className="border-t border-line py-10">
-              <div className="mb-6 flex flex-wrap items-center gap-x-4 gap-y-2">
-                <h2 className="m-0 font-block text-[28px] font-normal uppercase">
-                  <a href={release.url} className="link-text">
-                    {release.name}
-                  </a>
+      </PageHead>
+      <div className="page-body">
+        <div className="page-wrap versions">
+          {releases.map((r) => (
+            <article key={r.tag} id={r.tag}>
+              <div className="version-name">
+                <h2>
+                  <a href={r.url}>{r.name}</a>
                 </h2>
-                {release.prerelease && (
-                  <span className="font-line text-[12px] text-accent">PRE-RELEASE</span>
-                )}
-                <time dateTime={release.date} className="text-sm text-muted">
-                  {new Date(release.date).toLocaleDateString('en-GB', {
-                    year: 'numeric',
-                    month: 'long',
-                    day: 'numeric',
-                    timeZone: 'UTC',
-                  })}
-                </time>
+                <time dateTime={r.date}>{day(r.date)}</time>
+                {r.prerelease && <p>Preview</p>}
               </div>
-              <div className="prose">
-                {release.body ? (
-                  <Markdown
-                    remarkPlugins={[remarkGfm]}
-                    components={{
-                      // Release screenshots may be hosted externally; never load them automatically.
-                      img: ({ alt }) => <span>{alt}</span>,
-                    }}
-                  >
-                    {release.body}
-                  </Markdown>
-                ) : (
-                  <p>
-                    <a href={release.url}>Read this release on GitHub.</a>
-                  </p>
-                )}
+              <Prose>{r.body || `[Read this release on GitHub](${r.url})`}</Prose>
+            </article>
+          ))}
+          {versions.map((v) => (
+            <article key={v.v} id={`v${v.v}`}>
+              <div className="version-name">
+                <h2>{v.v}</h2>
+              </div>
+              <div className="block">
+                <h3>{v.title}</h3>
+                <p>{v.line}</p>
+                <ul className="ticks">
+                  {v.news.map((n) => (
+                    <li key={n}>{n}</li>
+                  ))}
+                </ul>
               </div>
             </article>
           ))}
         </div>
-      )}
-    </section>
+      </div>
+    </div>
   )
 }

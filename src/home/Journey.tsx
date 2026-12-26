@@ -2,7 +2,7 @@ import { Fragment, useRef } from 'react'
 import Button from '@/components/Button'
 import Cta from '@/components/Cta'
 import Icon from '@/components/Icon'
-import { home, type Lang } from '@/content/home'
+import { home } from '@/content/home'
 import Graph from './Graph'
 import Mark, { type MarkId } from './Mark'
 import { Slot, Symbol } from './Piece'
@@ -60,12 +60,12 @@ const place = ({ at, tall }: Place, i: number) =>
 
 /** The first half of the page, told by the same six pieces: they arrive with the logo of where
  *  they come from, make up the file, link to each other, and an AI walks along the links. */
-export default function Journey({ lang }: { lang: Lang }) {
-  const t = home[lang]
+export default function Journey() {
+  const t = home
   const act = useRef<HTMLDivElement>(null)
   return (
     <div className="act" ref={act}>
-      <Travel act={act} lang={lang} />
+      <Travel act={act} />
 
       <section className="hero-home ground" data-tone="indigo">
         <Streets />
@@ -80,7 +80,7 @@ export default function Journey({ lang }: { lang: Lang }) {
           <div className="hero-text">
             <p>{t.hero.lead}</p>
             <div className="actions">
-              <Cta lang={lang} ink />
+              <Cta ink />
               <Button href="https://github.com/knodemd/knode">{t.hero.code}</Button>
             </div>
             <small>{t.hero.needs}</small>
@@ -126,7 +126,7 @@ export default function Journey({ lang }: { lang: Lang }) {
           ))}
           <div className="hero-pieces">
             {PIECES.map((id) => (
-              <Slot key={id} id={id} lang={lang} at={0} />
+              <Slot key={id} id={id} at={0} />
             ))}
           </div>
         </div>
@@ -140,7 +140,7 @@ export default function Journey({ lang }: { lang: Lang }) {
               <p className="lead">{t.file.text}</p>
             </div>
             <div className="together" aria-hidden="true">
-              <Symbol lang={lang} at={1} />
+              <Symbol at={1} />
               <p className="file-name">
                 <Icon name="file" className="size-4" />
                 {t.file.name}
@@ -155,7 +155,7 @@ export default function Journey({ lang }: { lang: Lang }) {
               <p className="lead">{t.reads.text}</p>
             </div>
             <div className="graph-room">
-              <Graph lang={lang} />
+              <Graph />
             </div>
           </div>
         </div>
@@ -175,7 +175,7 @@ export default function Journey({ lang }: { lang: Lang }) {
             <Fragment key={i}>
               <span className="inline-piece">
                 <span aria-hidden="true">
-                  <Slot id={x.piece} lang={lang} at={3} />
+                  <Slot id={x.piece} at={3} />
                 </span>
                 {x.after && <span data-word="">{x.after}</span>}
               </span>{' '}

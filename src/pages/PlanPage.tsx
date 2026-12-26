@@ -1,360 +1,203 @@
-import type { ReactNode } from 'react'
+import type { IconName } from '@/brand/icons'
 import Button from '@/components/Button'
 import Icon from '@/components/Icon'
-import type { IconName } from '@/brand/icons'
+import { PageHead, Part } from '@/components/Page'
+import { next, versions } from '@/content/versions'
+import Mark, { type MarkId } from '@/home/Mark'
 
 const GH = 'https://github.com/knodemd'
-const PROJECT = 'https://github.com/orgs/knodemd/projects/1/'
-const MAP = 'https://raw.githubusercontent.com/knodemd/.github/main/profile'
 
 const pillars: { icon: IconName; title: string; text: string }[] = [
   {
     icon: 'connect',
-    title: 'One memory for every agent',
-    text: 'Claude Code, Codex, Gemini and Claude Desktop read and write the same memory through MCP.',
+    title: 'One memory for all your AIs',
+    text: 'What you tell one, the others you allow can find. Switch AI and it all stays.',
   },
   {
-    icon: 'chat',
-    title: 'Notes and conversations',
-    text: 'Your notes and everything that comes out of each conversation, connected as nodes and links.',
+    icon: 'link',
+    title: 'Everything in one place',
+    text: 'Notes, mail, chats, meetings and conversations, linked to each other.',
   },
   {
     icon: 'private',
-    title: 'Spaces with permissions',
-    text: 'Work and personal apart. Each agent only sees what you let it.',
+    title: 'You decide who reads what',
+    text: 'Work and personal apart. An AI never knows a closed space exists.',
   },
   {
     icon: 'file',
-    title: 'Local and open',
-    text: 'Your files, on your Mac, in an open format. Every node is Markdown. No AI inside the app: the agent is the AI.',
+    title: 'A file that is yours',
+    text: 'On your Mac, in an open format, with every note in Markdown.',
   },
 ]
 
-const sources: { icon: IconName; title: string; where: string }[] = [
-  { icon: 'terminal', title: 'Claude Code', where: '~/.claude/projects' },
-  { icon: 'terminal', title: 'Codex', where: '~/.codex/sessions' },
-  { icon: 'terminal', title: 'Gemini, Cursor, Copilot…', where: 'their own folders' },
-  { icon: 'connect', title: 'Any agent', where: 'through MCP' },
-  { icon: 'import', title: 'Chat exports', where: 'Claude, ChatGPT, Gemini' },
-  { icon: 'note', title: 'Notes', where: 'Obsidian, Apple Notes, Bear, Notion' },
+const ais: [MarkId, string][] = [
+  ['claude', 'Claude'],
+  ['codex', 'Codex'],
+  ['cursor', 'Cursor'],
+  ['mcp', 'Any AI with MCP'],
+]
+const spaces = ['Work.knode', 'Personal.knode', 'Health.knode']
+
+const inside: [string, string][] = [
+  ['manifest.json', 'Its name, its id and the version of the format'],
+  ['knode.db', 'Notes, links, history, permissions and search, in SQLite'],
+  ['blobs/', 'Photos, recordings and other files'],
+  ['sync/', 'Edits, so that several can write at once'],
 ]
 
-const versions: {
-  v: string
-  title: string
-  text: string
-  now?: boolean
-  status?: string
-}[] = [
+const promises: { title: string; text: string }[] = [
   {
-    v: 'v0.1',
-    title: 'You use it',
-    text: 'The format, the core, Knode Service, MCP, capture from Claude Code and Codex, a first Mac app.',
-    status: 'Built',
+    title: 'You can leave whenever you want',
+    text: 'Your notes export to Markdown, and the format is public so other programs can read it.',
   },
   {
-    v: 'v0.2',
-    title: 'Spaces',
-    text: 'Several spaces, permissions per agent, every agent, a live Markdown folder.',
-    status: 'Built',
+    title: 'You see what changed',
+    text: 'Each change keeps the name of who made it, and can be undone.',
   },
   {
-    v: 'v0.3',
-    title: 'Map',
-    text: 'Graph and canvas, importers, semantic search, editing together.',
-    status: 'Built',
-  },
-  {
-    v: 'v0.4',
-    title: 'Capture life',
-    text: 'Chats, mail, meetings and messages arrive by themselves, on the device.',
-    status: 'Built',
-  },
-  {
-    v: 'v0.5',
-    title: 'Sync and iPhone',
-    text: 'iCloud and Knode Cloud, end-to-end encrypted. The iPhone and iPad app.',
-    status: 'Built',
-  },
-  {
-    v: 'v0.6',
-    title: 'Collaboration',
-    text: 'Links, shared and team spaces, the web app.',
-    status: 'Built',
-  },
-  {
-    v: 'v1.0',
-    title: 'Launch',
-    text: 'Everything polished, the format 1.0 published.',
-    now: true,
-    status: 'Now',
+    title: 'You and your AIs, at once',
+    text: 'Write in the same note as Claude or Codex: the edits merge.',
   },
 ]
 
-const Label = ({ children }: { children: ReactNode }) => (
-  <h2 className="m-0 mb-8 font-line text-[15px] leading-none font-normal text-muted uppercase">
-    {children}
-  </h2>
-)
-const section = 'mx-auto max-w-[1200px] px-6 pt-[clamp(64px,9vw,112px)]'
-const card = 'rounded-[18px] border border-line bg-panel p-6'
+const repositories: [string, string][] = [
+  ['knode', 'The core, the Mac app, the iPhone app and the command'],
+  ['format', 'The .knode format, with examples'],
+  ['docs', 'How to use it'],
+  ['handbook', 'How it is made, and why'],
+  ['web', 'This site'],
+  ['brand', 'The logo, the letters and the icons'],
+]
 
 export default function PlanPage() {
   return (
-    <>
-      <section className="hero mx-auto max-w-[1200px] px-6 pt-[clamp(40px,8vw,96px)]">
-        <p className="m-0 mb-6 font-line text-[15px] leading-[1.2] tracking-[.02em] text-accent uppercase">
-          The plan
+    <div className="page">
+      <PageHead title={['One memory,', 'every AI.']} icon="map">
+        <p>
+          Each AI you use remembers its own part, or nothing. Knode gives all of them the same
+          memory: yours, in a file on your Mac. This is how it works and where it is going.
         </p>
-        <h1 className="m-0 font-block text-[clamp(32px,8vw,92px)] leading-[1.06] font-normal uppercase text-balance">
-          Your second brain
-          <br />
-          <span className="highlight">for AI.</span>
-        </h1>
-        <p className="mt-8 mb-0 max-w-[34em] text-[clamp(18px,2vw,21px)] text-muted">
-          A local memory that is yours, that every AI agent you use can read and add to, and that
-          you see and organise in a native app. This is how we are building it, in public.
-        </p>
-        <div className="mt-10 flex flex-wrap gap-3">
-          <Button href={PROJECT} primary>
-            <Icon name="map" />
-            Follow the roadmap
+        <div className="page-actions">
+          <Button href="/install" ink>
+            Install Knode
           </Button>
-          <Button href="/install">
-            <Icon name="import" />
-            How to install
-          </Button>
-          <Button href="/handbook">
-            <Icon name="note" />
-            Read the handbook
-          </Button>
+          <Button href="#h-next">What comes next</Button>
         </div>
-      </section>
+      </PageHead>
+      <div className="page-body">
+        <div className="page-wrap">
+          <Part id="h-what" title="The idea">
+            <ul className="cards cards-two">
+              {pillars.map((p) => (
+                <li key={p.title} className="block">
+                  <Icon name={p.icon} className="block-icon" />
+                  <h3>{p.title}</h3>
+                  <p>{p.text}</p>
+                </li>
+              ))}
+            </ul>
+          </Part>
 
-      <section className={section} aria-labelledby="h-what">
-        <Label>
-          <span id="h-what">What it is</span>
-        </Label>
-        <ul className="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(min(100%,240px),1fr))] gap-4 p-0">
-          {pillars.map((p) => (
-            <li key={p.title} className={card}>
-              <span className="text-accent">
-                <Icon name={p.icon} className="size-7" />
-              </span>
-              <h3 className="mt-5 mb-2 font-block text-[19px] leading-[1.15] font-normal uppercase">
-                {p.title}
-              </h3>
-              <p className="m-0 text-[15px] text-muted">{p.text}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section className={section} aria-labelledby="h-how">
-        <Label>
-          <span id="h-how">How it works</span>
-        </Label>
-        <div className="grid items-center gap-4 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1.2fr)_auto_minmax(0,1fr)]">
-          <div className="grid gap-2">
-            {['Claude Code', 'Codex', 'Gemini, Cursor…', 'Claude Desktop'].map((a) => (
-              <div
-                key={a}
-                className="flex items-center gap-2.5 rounded-xl border border-line bg-panel px-4 py-3 text-[15px]"
-              >
-                <span className="text-accent">
-                  <Icon name="terminal" />
-                </span>
-                {a}
-              </div>
-            ))}
-          </div>
-          <span className="flow justify-self-center font-line text-[12px] text-accent uppercase">
-            MCP
-          </span>
-          <div className="grid gap-3 rounded-[18px] border border-indigo bg-panel p-6">
-            <span className="text-accent">
-              <Icon name="knode" className="size-7" />
-            </span>
-            <b className="font-block text-[19px] font-normal uppercase">Knode Service</b>
-            <p className="m-0 text-[15px] text-muted">
-              In the menu bar. A Rust core, the only process that opens your spaces, and the one
-              that enforces permissions. The Mac app talks to it too.
-            </p>
-          </div>
-          <span className="flow justify-self-center font-line text-[12px] text-accent uppercase">
-            Opens
-          </span>
-          <div className="grid gap-2">
-            {['work.knode', 'personal.knode', 'knode.knode'].map((s) => (
-              <div
-                key={s}
-                className="flex items-center gap-3 rounded-xl border border-line bg-panel px-4 py-3 font-mono text-[14px]"
-              >
-                <img src="/assets/brand/knode-document.svg" alt="" className="h-5 w-auto" />
-                {s}
-              </div>
-            ))}
-          </div>
-        </div>
-        <p className="mt-6 mb-0 flex flex-wrap gap-x-8 gap-y-2 text-[15px] text-muted">
-          <span className="inline-flex items-center gap-2">
-            <span className="text-accent">
-              <Icon name="cloud" />
-            </span>
-            Sync through iCloud or Knode Cloud, end-to-end encrypted
-          </span>
-          <span className="inline-flex items-center gap-2">
-            <span className="text-accent">
-              <Icon name="node" />
-            </span>
-            The same core in the iPhone and web apps
-          </span>
-        </p>
-      </section>
-
-      <section className={section} aria-labelledby="h-file">
-        <Label>
-          <span id="h-file">The .knode file</span>
-        </Label>
-        <div className="grid items-start gap-8 md:grid-cols-2">
-          <div className="flex min-w-0 items-start gap-6">
-            <img
-              src="/assets/brand/knode-document.svg"
-              alt=""
-              className="hidden h-24 w-auto shrink-0 sm:block"
-            />
-            <pre className="m-0 min-w-0 flex-1 overflow-x-auto rounded-[18px] border border-line bg-panel p-5 font-mono text-[13.5px] leading-relaxed">{`work.knode/
-├── manifest.json   version, id, name
-├── knode.db        SQLite: nodes, links,
-│                   provenance, history,
-│                   permissions, search
-├── blobs/          attachments by hash
-└── sync/           Loro changes`}</pre>
-          </div>
-          <ul className="m-0 grid list-none gap-4 p-0 text-[15px] text-muted">
-            <li className="flex gap-3">
-              <span className="mt-1 text-accent">
-                <Icon name="file" />
-              </span>
-              <span>
-                <b className="font-semibold text-fg">A package,</b> like a Music library: one file
-                in the Finder, a folder inside.
-              </span>
-            </li>
-            <li className="flex gap-3">
-              <span className="mt-1 text-accent">
-                <Icon name="search" />
-              </span>
-              <span>
-                <b className="font-semibold text-fg">Search three ways,</b> locally: by words, by
-                meaning, and both at once for agents.
-              </span>
-            </li>
-            <li className="flex gap-3">
-              <span className="mt-1 text-accent">
-                <Icon name="history" />
-              </span>
-              <span>
-                <b className="font-semibold text-fg">Everyone at once:</b> you, Claude and Codex
-                write together, and nothing is lost.
-              </span>
-            </li>
-            <li className="flex gap-3">
-              <span className="mt-1 text-accent">
-                <Icon name="import" />
-              </span>
-              <span>
-                <b className="font-semibold text-fg">Every node is Markdown,</b> and a space can
-                also live as a folder of .md files for Obsidian, git and anything else.
-              </span>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <section className={section} aria-labelledby="h-capture">
-        <Label>
-          <span id="h-capture">Capture</span>
-        </Label>
-        <p className="m-0 mb-6 max-w-[44em] text-[17px] text-muted">
-          Every conversation is kept on its own. Turn it off per project, and choose which folders
-          feed each space.
-        </p>
-        <ul className="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(min(100%,220px),1fr))] gap-3 p-0">
-          {sources.map((s) => (
-            <li
-              key={s.title}
-              className="flex items-center gap-3 rounded-xl border border-line bg-panel px-4 py-3"
-            >
-              <span className="text-accent">
-                <Icon name={s.icon} />
-              </span>
-              <span className="grid">
-                <b className="text-[15px] font-semibold">{s.title}</b>
-                <small className="font-mono text-[12px] text-muted">{s.where}</small>
-              </span>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section className={section} aria-labelledby="h-repos">
-        <Label>
-          <span id="h-repos">Repositories</span>
-        </Label>
-        {/* The SVG carries its own title for GitHub: crop it, the section label already names it */}
-        <a href={GH} className="block overflow-hidden">
-          <picture>
-            <source media="(prefers-color-scheme: dark)" srcSet={`${MAP}/map-dark.svg`} />
-            <img
-              src={`${MAP}/map-light.svg`}
-              alt="The Knode repositories and how they depend on each other"
-              className="mt-[-6.83%] w-full"
-            />
-          </picture>
-        </a>
-      </section>
-
-      <section className={section} aria-labelledby="h-roadmap">
-        <Label>
-          <span id="h-roadmap">Roadmap</span>
-        </Label>
-        <ol className="m-0 grid list-none grid-cols-1 gap-3 p-0 min-[480px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-6">
-          {versions.map((v) => (
-            <li
-              key={v.v}
-              className={`grid content-start gap-2 rounded-[14px] border bg-panel p-5 ${v.now ? 'border-indigo' : 'border-line'}`}
-            >
-              <span className="font-block text-[22px] leading-none text-accent">{v.v}</span>
-              {v.status && (
-                <span className="inline-flex items-center gap-2 font-line text-[12px] leading-none text-muted uppercase">
-                  {v.now && <span className="now-dot" aria-hidden="true" />}
-                  {v.status}
-                </span>
-              )}
-              <b className="font-semibold">{v.title}</b>
-              <p className="m-0 text-[14px] text-muted">{v.text}</p>
-            </li>
-          ))}
-        </ol>
-        <p className="mt-6 mb-0 flex flex-wrap gap-x-6 gap-y-2 text-[15px] text-muted">
-          <a href={PROJECT} className="link-text inline-flex items-center gap-2">
-            <Icon name="map" />
-            Every issue, by version
-          </a>
-          <a href="/handbook/roadmap" className="link-text inline-flex items-center gap-2">
-            <Icon name="note" />
-            What each version contains
-          </a>
-          <a
-            href="/handbook/decisions/0005-architecture"
-            className="link-text inline-flex items-center gap-2"
+          <Part
+            id="h-how"
+            title="How it works"
+            text="Your AIs ask Knode, and Knode only gives each one what you allow."
           >
-            <Icon name="file" />
-            Why it is built this way
-          </a>
-        </p>
-      </section>
-    </>
+            <div className="flow">
+              <ul>
+                {ais.map(([mark, name]) => (
+                  <li key={name}>
+                    <Mark id={mark} drawn />
+                    {name}
+                  </li>
+                ))}
+              </ul>
+              <div className="flow-knode">
+                <Icon name="knode" className="" />
+                <h3>Knode</h3>
+                <p>It lives in the menu bar, finds the notes and applies your permissions.</p>
+              </div>
+              <ul>
+                {spaces.map((s) => (
+                  <li key={s}>
+                    <Icon name="file" className="size-5" />
+                    {s}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Part>
+
+          <Part id="h-file" title="Inside the file">
+            <div className="pair">
+              <div className="block block-deep">
+                <h3>Work.knode</h3>
+                <dl className="tree">
+                  {inside.map(([name, text]) => (
+                    <div key={name}>
+                      <dt>
+                        <code>{name}</code>
+                      </dt>
+                      <dd>{text}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <p>
+                  <a href="/docs/format">Read the format</a>
+                </p>
+              </div>
+              <ul className="stacked">
+                {promises.map((p) => (
+                  <li key={p.title} className="block">
+                    <h3>{p.title}</h3>
+                    <p>{p.text}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Part>
+
+          <Part id="h-next" title="Where it is going">
+            <ol className="road">
+              {versions
+                .slice()
+                .reverse()
+                .map((v) => (
+                  <li key={v.v} className="block">
+                    <b>{v.v}</b>
+                    <h3>{v.title}</h3>
+                    <p>{v.line}</p>
+                  </li>
+                ))}
+            </ol>
+            <ul className="cards cards-two road-next">
+              {next.map((n) => (
+                <li key={n.title} className="block block-violet">
+                  <h3>{n.title}</h3>
+                  <p>{n.text}</p>
+                </li>
+              ))}
+            </ul>
+            <p className="page-links">
+              <a href="/changelog">Everything that is in each version</a>
+              <a href={`${GH}/knode/issues`}>What is being worked on</a>
+            </p>
+          </Part>
+
+          <Part id="h-code" title="All of it is public">
+            <ul className="rows">
+              {repositories.map(([name, text]) => (
+                <li key={name}>
+                  <a href={`${GH}/${name}`}>
+                    <b>{name}</b>
+                    <span>{text}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </Part>
+        </div>
+      </div>
+    </div>
   )
 }

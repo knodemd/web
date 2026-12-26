@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { connections, kinds, type Connection, type Way } from '@/content/connections'
-import { home, type Lang } from '@/content/home'
+import { home } from '@/content/home'
 import Mark from './Mark'
 import Stepped from './Stepped'
 
@@ -10,8 +10,8 @@ const WAYS: Way[] = ['live', 'import', 'reads']
 
 /** Every connection as a tile you can touch. The card beside them is a page of the file: it says
  *  what that connection brings and what it gets joined to, and the tiles it is joined to light up. */
-export default function Connect({ lang }: { lang: Lang }) {
-  const t = home[lang].connect
+export default function Connect() {
+  const t = home.connect
   const ref = useRef<HTMLElement>(null)
   const card = useRef<HTMLDivElement>(null)
   const [id, setId] = useState('whatsapp')
@@ -102,8 +102,8 @@ export default function Connect({ lang }: { lang: Lang }) {
         <div className="connect-room">
           <div>
             {connections.map((g) => (
-              <div key={g.title.en} className="tiles">
-                <h3>{g.title[lang]}</h3>
+              <div key={g.title} className="tiles">
+                <h3>{g.title}</h3>
                 <ul>
                   {g.items.map((x, i) => (
                     <li key={x.id} data-wide={x.wide} style={{ '--i': i } as React.CSSProperties}>
@@ -118,10 +118,10 @@ export default function Connect({ lang }: { lang: Lang }) {
                           <Mark id={x.mark} drawn />
                         ) : (
                           <span className="mark mark-letter" aria-hidden="true">
-                            {x.name.en[0]}
+                            {x.name[0]}
                           </span>
                         )}
-                        <span>{x.name[lang]}</span>
+                        <span>{x.name}</span>
                       </button>
                     </li>
                   ))}
@@ -130,7 +130,7 @@ export default function Connect({ lang }: { lang: Lang }) {
             ))}
           </div>
           <div className="card" ref={card} aria-live="polite">
-            <Card key={id} now={now} lang={lang} />
+            <Card key={id} now={now} />
           </div>
         </div>
         <p className="note">{t.owners}</p>
@@ -144,19 +144,19 @@ const Logo = ({ of: x }: { of: Connection }) =>
     <Mark id={x.mark} drawn />
   ) : (
     <span className="mark mark-letter" aria-hidden="true">
-      {x.name.en[0]}
+      {x.name[0]}
     </span>
   )
 
-function Card({ now, lang }: { now: Connection; lang: Lang }) {
-  const t = home[lang].connect
+function Card({ now }: { now: Connection }) {
+  const t = home.connect
   const asks = now.ways.length === 1 && now.ways[0] === 'reads'
   return (
     <>
       <div className="card-head">
         <Logo of={now} />
         <div>
-          <h3>{now.name[lang]}</h3>
+          <h3>{now.name}</h3>
           <ul>
             {now.ways.map((w) => (
               <li key={w}>{t.ways[w].card}</li>
@@ -164,20 +164,20 @@ function Card({ now, lang }: { now: Connection; lang: Lang }) {
           </ul>
         </div>
       </div>
-      <p className="card-brings">{now.brings[lang]}</p>
+      <p className="card-brings">{now.brings}</p>
       <div className="card-node">
         <p>{asks ? t.asks : t.becomes}</p>
         <b>
           <Logo of={now} />
-          {now.example.title[lang]}
+          {now.example.title}
         </b>
         <ul>
           {now.example.links.map(([kind, title, source], i) => (
-            <li key={title.en} style={{ '--i': i } as React.CSSProperties}>
-              <span>{kinds[kind][lang]}</span>
+            <li key={title} style={{ '--i': i } as React.CSSProperties}>
+              <span>{kinds[kind]}</span>
               <b>
                 {source ? <Logo of={byId(source)} /> : <i aria-hidden="true" />}
-                {title[lang]}
+                {title}
               </b>
             </li>
           ))}

@@ -14,35 +14,28 @@ const docs = JSON.parse(
 
 const dist = path.resolve(import.meta.dirname, '../dist')
 const ssr = path.resolve(import.meta.dirname, '../dist-ssr')
-const { render, parse } = await import(path.join(ssr, 'entry-server.js'))
+const { render } = await import(path.join(ssr, 'entry-server.js'))
 const template = readFileSync(path.join(dist, 'index.html'), 'utf8')
 
-// Each page has its own script and styles. The HTML asks for them at once, so nothing is painted
-// without its styles and the script does not wait for another one to name it.
+// The home page has the script Vite put in the template; every other page has only the one that works
+// its bar and its buttons, with its own styles.
 const manifestFile = path.join(dist, '.vite/manifest.json')
 const manifest = JSON.parse(readFileSync(manifestFile, 'utf8'))
-const views = { docs: 'Docs', handbook: 'Handbook', 'not-found': 'NotFound' }
-function assets(page) {
-  const { name } = parse(page)
-  const view = views[name] ?? name[0].toUpperCase() + name.slice(1)
-  const seen = new Set()
-  const css = new Set()
-  const walk = (key) => {
-    if (seen.has(key)) return
-    seen.add(key)
-    manifest[key].css?.forEach((file) => css.add(file))
-    manifest[key].imports?.forEach(walk)
-  }
-  walk(`src/pages/${view}Page.tsx`)
-  const files = [...seen].filter((key) => !manifest[key].isEntry).map((key) => manifest[key].file)
-  return [
-    ...[...css].map((file) => `<link rel="stylesheet" crossorigin href="/${file}" />`),
-    ...files.map((file) => `<link rel="modulepreload" crossorigin href="/${file}" />`),
-  ]
-    .filter((tag) => !template.includes(tag.match(/href="([^"]+)"/)[1]))
-    .map((tag) => `    ${tag}\n`)
-    .join('')
-}
+const entry = manifest['src/static.ts']
+const shared = entry.imports.map((key) => manifest[key])
+const styles = [...shared, entry].flatMap((chunk) => chunk.css ?? [])
+const page = template
+  .replace(
+    /\s*<(?:script type="module"|link rel="(?:modulepreload|stylesheet)")[^>]*\/assets\/[^>]*>(?:<\/script>)?/g,
+    '',
+  )
+  .replace(
+    '  </head>',
+    () =>
+      styles.map((file) => `    <link rel="stylesheet" href="/${file}" />\n`).join('') +
+      shared.map((chunk) => `    <link rel="modulepreload" href="/${chunk.file}" />\n`).join('') +
+      `    <script type="module" src="/${entry.file}"></script>\n  </head>`,
+  )
 
 const pages = [
   { page: 'home', file: 'index.html' },
@@ -51,7 +44,7 @@ const pages = [
     file: 'changelog/index.html',
     title: 'Changelog - Knode',
     description:
-      'Release notes for Knode, newest first: the app, command line and shared memory for your agents.',
+      'What is new in each version of Knode, newest first: the apps and the knode command.',
   },
   {
     page: 'brand',
@@ -64,20 +57,21 @@ const pages = [
     file: 'developers/index.html',
     title: 'Developers - Knode',
     description:
-      'The .knode format, a library to read it, a CLI and an MCP server. Designed in public.',
+      'The .knode format, the command line, the MCP server and the source code of Knode.',
   },
   {
     page: 'install',
     file: 'install/index.html',
     title: 'Install - Knode',
-    description: 'Install the Knode app for Mac or the knode command, and connect your AIs.',
+    description:
+      'Download Knode for Mac, free, and connect your AIs. Also with Homebrew and on Linux.',
   },
   {
     page: 'plan',
     file: 'plan/index.html',
-    title: 'The plan - Knode',
+    title: 'How Knode works and what comes next',
     description:
-      'Your second brain for AI: what Knode is, how it works, the .knode file, sync, the repositories and the roadmap.',
+      'How Knode works, what is inside a .knode file, what is ready and what comes next.',
   },
   {
     page: 'licenses',
@@ -90,13 +84,17 @@ const pages = [
     page: p.slug ? `handbook/${p.slug}` : 'handbook',
     file: p.slug ? `handbook/${p.slug}/index.html` : 'handbook/index.html',
     title: p.slug ? `${p.title} - Knode Handbook` : 'Handbook - Knode',
-    description: p.summary || 'How Knode works and how we build it in public.',
+    description: p.slug
+      ? p.summary
+      : 'What Knode is, how it is made and why each decision was taken.',
   })),
   ...docs.pages.map((p) => ({
     page: p.slug ? `docs/${p.slug}` : 'docs',
     file: p.slug ? `docs/${p.slug}/index.html` : 'docs/index.html',
     title: p.slug ? `${p.title} - Knode Docs` : 'Docs - Knode',
-    description: p.summary || 'How to install and use Knode.',
+    description: p.slug
+      ? p.summary
+      : 'How to install Knode, connect your AIs and bring in your notes.',
   })),
   {
     page: 'not-found',
@@ -107,18 +105,14 @@ const pages = [
 ]
 
 const site = 'https://knode.md'
-for (const { page, file, title, description } of pages) {
-  let html = template
-    .replace('  </head>', () => `${assets(page)}  </head>`)
-    .replace(
-      '<div id="root"><!--app--></div>',
-      `<div id="root" data-page="${page}">${await render(page)}</div>`,
-    )
+for (const { page: name, file, title, description } of pages) {
+  const app = await render(name)
+  let html = (name === 'home' ? template : page).replace('<!--app-->', () => app)
   if (title) html = html.replace(/<title>.*?<\/title>/, `<title>${title}</title>`)
   if (description)
     html = html.replace(/(<meta\s+name="description"\s+content=")[^"]*/, `$1${description}`)
   const url = site + '/' + file.replace(/index\.html$/, '')
-  if (page === 'not-found') html = html.replace(/\s*<link rel="canonical"[^>]*>/, '')
+  if (name === 'not-found') html = html.replace(/\s*<link rel="canonical"[^>]*>/, '')
   else {
     html = html
       .replace(/(<link rel="canonical" href=")[^"]*(" \/>)/, `$1${url}$2`)

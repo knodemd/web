@@ -383,9 +383,6 @@
   font-size: calc(var(--g) * 3.05);
   line-height: 1.09;
 }
-[data-lang='es'] .hero-home h1 {
-  font-size: calc(var(--g) * 3.3);
-}
 .hero-home h1 span {
   display: block;
   width: max-content;
@@ -406,7 +403,7 @@
   gap: 12px;
   margin: calc(var(--g) * 0.8) 0 calc(var(--g) * 0.45);
 }
-.hero-home .actions a + a {
+.hero-home .actions > a {
   border-color: color-mix(in srgb, var(--ink) 55%, transparent);
   color: var(--ink);
 }
@@ -615,9 +612,6 @@
   .hero-home h1 span {
     animation: write 620ms steps(16) calc(60ms + var(--i) * 260ms) backwards;
   }
-  .hero-text {
-    animation: come 500ms ease 420ms both;
-  }
   .hero-file {
     animation: block-in 620ms var(--spring) 120ms both;
   }
@@ -651,20 +645,15 @@
     opacity: 1;
   }
 }
-@keyframes come {
-  from {
-    opacity: 0;
-  }
-}
 /* Phone, and tablets held upright: the same scenes, standing up */
 @media (min-width: 375px) and (max-width: 480px) {
   .hero-home .actions {
     flex-wrap: nowrap;
     gap: 8px;
   }
-  .hero-home .actions a {
-    padding-inline: 3vw;
-    font-size: 3.55vw;
+  .hero-home .actions :is(a, .send) {
+    padding-inline: 3.4vw;
+    font-size: min(16px, 3.9vw);
     white-space: nowrap;
   }
 }
@@ -672,9 +661,6 @@
   .home {
     --indent: 0.7em;
     --title: calc((100vw - 48px) / 12.8);
-  }
-  [data-lang='es'].home {
-    --title: calc((100vw - 48px) / 13.3);
   }
   .home h2,
   .home .memory h2 {
@@ -696,9 +682,6 @@
   }
   .hero-home h1 {
     font-size: calc((100vw - 48px) / 9.4);
-  }
-  [data-lang='es'] .hero-home h1 {
-    font-size: calc((100vw - 40px) / 11);
   }
   .hero-home h1 span {
     width: auto;

@@ -51,6 +51,14 @@ function rewrite(md, file) {
   })
 }
 
+// As many whole sentences as fit in the description of a page; if the first is longer, whole words.
+function short(text, most = 160) {
+  if (text.length <= most) return text
+  const cut = text.slice(0, most)
+  const end = cut.lastIndexOf('. ')
+  return end > 40 ? cut.slice(0, end + 1) : `${cut.slice(0, cut.lastIndexOf(' '))}…`
+}
+
 const pages = files.map((file) => {
   const raw = readFileSync(path.join(dir, file), 'utf8')
   const heading = raw.match(/^#\s+(.+)$/m)?.[1] ?? file
@@ -66,9 +74,9 @@ const pages = files.map((file) => {
       ?.replace(/[*`[\]]/g, '')
       .replace(/\(\/?[^)]*\)/g, '')
       .replace(/\s+/g, ' ')
-      .trim()
-      .slice(0, 160) ?? ''
-  return { slug: slugFor(file), file, kind, number, title, summary, body }
+      .replace(/ ([,.])/g, '$1')
+      .trim() ?? ''
+  return { slug: slugFor(file), file, kind, number, title, summary: short(summary), body }
 })
 
 mkdirSync(path.join(root, 'src/content'), { recursive: true })

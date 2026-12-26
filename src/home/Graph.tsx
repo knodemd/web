@@ -1,8 +1,8 @@
 import { useCallback, useRef } from 'react'
-import { home, type Lang } from '@/content/home'
+import { home } from '@/content/home'
 import Mark from './Mark'
 import { Slot } from './Piece'
-import { clamp, useScene } from './scroll'
+import { clamp, screenOf, useScene } from './scroll'
 import { PIECES } from './shapes'
 
 // The inside of the file. Everything stands on three columns; thin lines join it, each plugged into
@@ -99,8 +99,8 @@ const times: Record<string, readonly [number, number]> = {
   note: [0.8, 0.9],
 }
 
-export default function Graph({ lang }: { lang: Lang }) {
-  const t = home[lang]
+export default function Graph() {
+  const t = home
   const ref = useRef<HTMLDivElement>(null)
   const measure = useCallback((el: HTMLElement) => {
     const scene = el.closest<HTMLElement>('.memory')!
@@ -108,6 +108,7 @@ export default function Graph({ lang }: { lang: Lang }) {
     const svg = [...el.querySelectorAll<SVGSVGElement>('.graph-lines')].find(
       (s) => getComputedStyle(s).display !== 'none',
     )!
+    const view = screenOf(scene)
     const paths = [...svg.querySelectorAll<SVGPathElement>('path[data-line]')].map((p) => ({
       p,
       time: times[p.dataset.line!]!,
@@ -121,7 +122,7 @@ export default function Graph({ lang }: { lang: Lang }) {
     }))
     const eased = (v: number) => v * v * (3 - 2 * v)
     return (y: number) => {
-      const q = (y - top) / innerHeight
+      const q = (y - top) / view
       for (const { p, time } of paths) {
         const done = eased(clamp((q - time[0]) / (time[1] - time[0])))
         p.style.strokeDashoffset = String(1 - done)
@@ -180,7 +181,7 @@ export default function Graph({ lang }: { lang: Lang }) {
       </div>
       <div aria-hidden="true">
         {PIECES.map((id) => (
-          <Slot key={id} id={id} lang={lang} at={2} />
+          <Slot key={id} id={id} at={2} />
         ))}
       </div>
       <div className="reader">

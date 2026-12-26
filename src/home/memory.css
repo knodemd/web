@@ -229,9 +229,6 @@
   height: 2.2em;
   border-radius: 0.6em;
 }
-.reader-ais .mark {
-  background: #f1f2ff;
-}
 .reader-q {
   justify-self: end;
   max-width: 88%;
@@ -386,7 +383,8 @@
 }
 
 /* The scene */
-@media (prefers-reduced-motion: no-preference) and (min-height: 600px) {
+@media (prefers-reduced-motion: no-preference) and (min-height: 600px),
+  (prefers-reduced-motion: no-preference) and (max-width: 500px) and (min-height: 500px) {
   .js .memory {
     height: 275svh;
   }
@@ -642,7 +640,8 @@
 
 /* The same scene standing up: the text on top, the file under it, and the AI as a sheet that comes
    from the bottom while the file moves up to make room. */
-@media (max-width: 900px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
+@media (max-width: 900px) and (min-height: 600px) and (prefers-reduced-motion: no-preference),
+  (max-width: 500px) and (min-height: 500px) and (prefers-reduced-motion: no-preference) {
   .js .home {
     --lead: 80px;
   }

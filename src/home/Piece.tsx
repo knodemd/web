@@ -1,13 +1,13 @@
 import type { CSSProperties } from 'react'
-import { home, type Lang, type PieceId } from '@/content/home'
+import { home, type PieceId } from '@/content/home'
 import Mark from './Mark'
 import { PIECES, shapes } from './shapes'
 
 /** One thing you know, with the logo of where it comes from. Its font size is one cell, so
  *  everything in it is measured in cells. */
-export function Piece({ id, lang }: { id: PieceId; lang: Lang }) {
+export function Piece({ id }: { id: PieceId }) {
   const s = shapes[id]
-  const t = home[lang].pieces[id]
+  const t = home.pieces[id]
   return (
     <span className={`pc pc-${id}`} style={{ width: `${s.w}em`, height: `${s.h}em` }}>
       <svg viewBox={`0 0 ${s.w} ${s.h}`} className="pc-shape">
@@ -38,12 +38,10 @@ export function Piece({ id, lang }: { id: PieceId; lang: Lang }) {
  *  JavaScript; once the pieces travel, it is only the place they travel to. */
 export function Slot({
   id,
-  lang,
   at,
   style,
 }: {
   id: PieceId
-  lang: Lang
   /** The station on the way: 0 is the first screen. */
   at: number
   style?: CSSProperties
@@ -56,20 +54,19 @@ export function Slot({
       data-block={at === 0 ? 'in' : undefined}
       style={{ '--i': PIECES.indexOf(id), ...style } as CSSProperties}
     >
-      <Piece id={id} lang={lang} />
+      <Piece id={id} />
     </span>
   )
 }
 
 /** The six in their places in the symbol. */
-export function Symbol({ lang, at }: { lang: Lang; at: number }) {
+export function Symbol({ at }: { at: number }) {
   return (
     <div className="symbol">
       {PIECES.map((id) => (
         <Slot
           key={id}
           id={id}
-          lang={lang}
           at={at}
           style={{ left: `${shapes[id].x}em`, top: `${shapes[id].y}em` }}
         />

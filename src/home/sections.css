@@ -335,6 +335,9 @@
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
   gap: 40px 56px;
 }
+.access-room {
+  display: contents;
+}
 .board {
   --cols: minmax(0, 1.55fr) repeat(3, minmax(0, 1fr));
 }
@@ -695,12 +698,26 @@
   line-height: 1.5;
   color: var(--muted);
 }
+.start-get {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 20px;
+  margin-top: 36px;
+  padding-left: 62px;
+}
+.start-get small {
+  flex: 1 1 14em;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--muted);
+}
 .terminal {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 10px 16px;
-  margin-top: 36px !important;
+  margin-top: 24px !important;
   padding-left: 62px;
 }
 .terminal code {
@@ -708,7 +725,10 @@
   border-radius: 10px;
   background: var(--deep);
   color: #eceeff;
-  font: 500 15px/1.4 var(--font-mono);
+  font:
+    500 15px/1.4 ui-monospace,
+    Menlo,
+    monospace;
 }
 .start figure {
   margin: 0;
@@ -954,9 +974,14 @@
   .ways .stack p {
     align-self: start;
   }
+  .ways .pills {
+    --n: 4;
+  }
   .ways .pills button {
-    padding: 0 4px;
-    font-size: min(15px, 3.8vw);
+    padding: 0 2px;
+    font-size: min(15px, 3.55vw);
+    letter-spacing: -0.02em;
+    white-space: nowrap;
   }
   .connect-room {
     margin-top: 12px;
@@ -1106,30 +1131,46 @@
   .access .wrap {
     gap: 22px;
   }
+  /* As the card of the connections, it stays at the foot of the screen, so a touch on the board is
+     answered in sight. What is open is already on the board: here is only what changes, the answer. */
+  .access-room {
+    display: grid;
+    gap: 22px;
+  }
   .access-sees {
-    --row: 50px;
+    position: sticky;
+    bottom: max(10px, env(safe-area-inset-bottom));
+    z-index: 5;
+    grid-template-rows: auto;
     margin-inline: -8px;
-    padding: 18px;
+    padding: 14px;
     border-radius: 24px;
   }
-  .sees-spaces {
-    margin-top: 16px;
-  }
-  .sees-spaces li {
-    height: calc(var(--row) - 6px);
-    padding-inline: 16px;
-    border-radius: 13px;
-  }
-  .sees-q {
-    margin-top: 14px !important;
+  .access-sees h3 > span {
+    gap: 10px;
     font-size: 17px;
   }
+  .access-sees h3 .mark {
+    width: 30px;
+    height: 30px;
+  }
+  .sees-spaces {
+    display: none;
+  }
+  .sees-q {
+    margin-top: 6px !important;
+    padding: 8px 14px;
+    border-radius: 14px;
+    font-size: 16px;
+  }
   .sees-a {
-    --row: 32px;
+    --row: 27px;
+    height: calc(var(--row) * 3 + 22px);
+    margin-top: 8px;
     font-size: min(16px, 4vw);
   }
   .sees-a li {
-    inset-inline: 16px;
+    inset: 11px 16px auto;
   }
   .start .wrap {
     gap: 36px;
@@ -1140,7 +1181,8 @@
   .start li > span {
     font-size: 44px;
   }
-  .terminal {
+  .terminal,
+  .start-get {
     padding-left: 0;
   }
   .faq summary {
@@ -1157,5 +1199,26 @@
   .sides ul {
     gap: 14px;
     margin-top: 26px;
+  }
+}
+/* a phone on its side has no height to spare: what answers goes next to what is touched */
+@media (min-width: 600px) and (max-width: 900px) and (max-height: 500px) {
+  .connect-room,
+  .access-room {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 16px;
+  }
+  .tiles ul {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .tiles li[data-wide='3'] {
+    grid-column: auto;
+  }
+  .card,
+  .access-sees {
+    top: 78px;
+    bottom: auto;
+    margin: 0;
   }
 }

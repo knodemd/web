@@ -1,46 +1,42 @@
-import type { Lang } from '@/content/home'
 import type { MarkId } from '@/home/Mark'
 
 // Everything Knode connects to, once each, with all the ways it does: some come in on their own,
 // some when you bring them, some read the file, and several do two of the three.
 export type Way = 'live' | 'import' | 'reads'
-type Text = Record<Lang, string>
 type Kind = keyof typeof kinds
-type Example = { title: Text; links: [Kind, Text, string?][] }
+type Example = { title: string; links: [Kind, string, string?][] }
 
 export type Connection = {
   id: string
   /** Two of them have no logo in our set: their name is written instead. */
   mark: MarkId | null
-  name: Text
+  name: string
   ways: Way[]
-  brings: Text
+  brings: string
   example: Example
   /** How many places it takes, so each group ends in a full row. */
   wide?: 2 | 3
 }
 
-const t = (en: string, es = en): Text => ({ en, es })
-
 /** The kinds of link of the .knode format, as they read from this end. */
 export const kinds = {
-  answers: t('answers', 'responde a'),
-  answered: t('answered by', 'respondida en'),
-  part: t('part of', 'parte de'),
-  mentioned: t('mentioned in', 'aparece en'),
-  derived: t('derived from', 'sale de'),
-  related: t('related to', 'relacionada con'),
-  finds: t('finds', 'encuentra'),
+  answers: 'answers',
+  answered: 'answered by',
+  part: 'part of',
+  mentioned: 'mentioned in',
+  derived: 'derived from',
+  related: 'related to',
+  finds: 'finds',
 } as const
 
-const trip = t('Trip to Lisbon', 'Viaje a Lisboa')
-const app = t('Workshop app', 'App del taller')
-const call = t('Call with Grace', 'Llamada con Grace')
-const hotel = t('Who books the hotel?', '¿Quién reserva el hotel?')
-const tram = t('Tram 28, sardines', 'Tranvía 28, sardinas')
-const flight = t('Your flight, 14 March', 'Tu vuelo, 14 de marzo')
-const days = t('Three days in Lisbon', 'Tres días en Lisboa')
-const april = t('We start in April', 'Empezamos en abril')
+const trip = 'Trip to Lisbon'
+const app = 'Workshop app'
+const call = 'Call with Grace'
+const hotel = 'Who books the hotel?'
+const tram = 'Tram 28, sardines'
+const flight = 'Your flight, 14 March'
+const days = 'Three days in Lisbon'
+const april = 'We start in April'
 
 // The third part of a link is the connection the other end came from, so the page can show it.
 const ex = {
@@ -52,7 +48,7 @@ const ex = {
     ],
   },
   tip: {
-    title: t('Take tram 28 early', 'Coged pronto el tranvía 28'),
+    title: 'Take tram 28 early',
     links: [
       ['related', tram, 'obsidian'],
       ['part', trip],
@@ -61,40 +57,40 @@ const ex = {
   team: {
     title: april,
     links: [
-      ['mentioned', t('Whiteboard: 3 phases', 'Pizarra: 3 fases'), 'photos'],
+      ['mentioned', 'Whiteboard: 3 phases', 'photos'],
       ['part', app],
     ],
   },
   mail: {
     title: flight,
     links: [
-      ['related', t('Fly to Lisbon', 'Volar a Lisboa'), 'calendar'],
+      ['related', 'Fly to Lisbon', 'calendar'],
       ['part', trip],
     ],
   },
   event: {
-    title: t('Fly to Lisbon', 'Volar a Lisboa'),
+    title: 'Fly to Lisbon',
     links: [
       ['related', flight, 'gmail'],
       ['part', trip],
     ],
   },
   person: {
-    title: t('Grace'),
+    title: 'Grace',
     links: [
       ['mentioned', hotel, 'whatsapp'],
       ['mentioned', call, 'meetings'],
     ],
   },
   photo: {
-    title: t('Whiteboard: 3 phases', 'Pizarra: 3 fases'),
+    title: 'Whiteboard: 3 phases',
     links: [
       ['related', april, 'slack'],
       ['part', app],
     ],
   },
   voice: {
-    title: t('Sintra on Saturday', 'El sábado, a Sintra'),
+    title: 'Sintra on Saturday',
     links: [
       ['related', days, 'claude'],
       ['part', trip],
@@ -108,9 +104,9 @@ const ex = {
     ],
   },
   code: {
-    title: t('We chose SQLite', 'Elegimos SQLite'),
+    title: 'We chose SQLite',
     links: [
-      ['derived', t('How to store the notes', 'Cómo guardar las notas'), 'chatgpt'],
+      ['derived', 'How to store the notes', 'chatgpt'],
       ['part', app],
     ],
   },
@@ -129,14 +125,14 @@ const ex = {
     ],
   },
   reading: {
-    title: t('The tiles of Alfama', 'Los azulejos de Alfama'),
+    title: 'The tiles of Alfama',
     links: [
       ['related', tram, 'obsidian'],
       ['part', trip],
     ],
   },
   ask: {
-    title: t('What is left to do for Lisbon?', '¿Qué falta para lo de Lisboa?'),
+    title: 'What is left to do for Lisbon?',
     links: [
       ['finds', hotel, 'whatsapp'],
       ['finds', call, 'meetings'],
@@ -147,15 +143,15 @@ const ex = {
 const c = (
   id: string,
   mark: MarkId | null,
-  name: Text | string,
+  name: string,
   ways: Way[],
-  brings: Text,
+  brings: string,
   example: Example,
   wide?: 2 | 3,
 ): Connection => ({
   id,
   mark,
-  name: typeof name === 'string' ? t(name) : name,
+  name,
   ways,
   brings,
   example,
@@ -168,28 +164,22 @@ const agent = (id: MarkId, name: string) =>
     id,
     name,
     ['live', 'reads'],
-    t(
-      `Your conversations with ${name}, and it can search all the rest.`,
-      `Tus conversaciones con ${name}, que además puede buscar en todo lo demás.`,
-    ),
+    `Your chats with ${name}. It can also search what you allow.`,
     ex.code,
   )
-const reader = (id: MarkId, name: Text | string, brings: Text, wide?: 2 | 3) =>
+const reader = (id: MarkId, name: string, brings: string, wide?: 2 | 3) =>
   c(id, id, name, ['reads'], brings, ex.ask, wide)
 
-export const connections: { title: Text; items: Connection[] }[] = [
+export const connections: { title: string; items: Connection[] }[] = [
   {
-    title: t('Your people and your days', 'Tu gente y tu día a día'),
+    title: 'Your people and your days',
     items: [
       c(
         'whatsapp',
         'whatsapp',
         'WhatsApp',
         ['live', 'import'],
-        t(
-          'The chats you choose, from WhatsApp for Mac or from an export.',
-          'Los chats que elijas, desde WhatsApp para Mac o desde una copia.',
-        ),
+        'Your chats, from WhatsApp for Mac or an export, except the ones you leave out.',
         ex.message,
       ),
       c(
@@ -197,29 +187,16 @@ export const connections: { title: Text; items: Connection[] }[] = [
         'gmail',
         'Gmail',
         ['live', 'import'],
-        t(
-          'Your mail, with who wrote it and when. Older mail, from a Takeout copy.',
-          'Tu correo, con quién lo escribió y cuándo. El antiguo, desde una copia de Takeout.',
-        ),
+        'Your mail, with who wrote it and when. Older mail, from a Takeout copy.',
         ex.mail,
       ),
-      c(
-        'imessage',
-        'imessage',
-        t('Messages', 'Mensajes'),
-        ['live'],
-        t('Your iMessage conversations.', 'Tus conversaciones de iMessage.'),
-        ex.tip,
-      ),
+      c('imessage', 'imessage', 'Messages', ['live'], 'Your iMessage chats.', ex.tip),
       c(
         'telegram',
         'telegram',
         'Telegram',
         ['live', 'import'],
-        t(
-          'The chats you choose, live or from an export.',
-          'Los chats que elijas, al día o desde una copia.',
-        ),
+        'Your chats, except the ones you leave out.',
         ex.tip,
       ),
       c(
@@ -227,81 +204,55 @@ export const connections: { title: Text; items: Connection[] }[] = [
         'slack',
         'Slack',
         ['live', 'import'],
-        t(
-          'The channels and conversations you choose, live or from an export.',
-          'Los canales y conversaciones que elijas, al día o desde una copia.',
-        ),
+        'Your channels and messages, except the ones you leave out.',
         ex.team,
       ),
-      c(
-        'calendar',
-        'calendar',
-        t('Calendar', 'Calendario'),
-        ['live'],
-        t('Your events and who is coming.', 'Tus citas y quién va a cada una.'),
-        ex.event,
-      ),
+      c('calendar', 'calendar', 'Calendar', ['live'], 'Your events and who is coming.', ex.event),
       c(
         'meetings',
         'meeting',
-        t('Meetings', 'Reuniones'),
+        'Meetings',
         ['live'],
-        t(
-          'The ones you choose to record, transcribed on your Mac.',
-          'Las que decidas grabar, transcritas en tu Mac.',
-        ),
+        'The ones you choose to record, transcribed on your Mac.',
         ex.meeting,
       ),
       c(
         'contacts',
         'contacts',
-        t('Contacts', 'Contactos'),
+        'Contacts',
         ['live'],
-        t(
-          'The people behind your messages and mail.',
-          'Las personas que hay detrás de tus mensajes y correos.',
-        ),
+        'Names instead of numbers in your messages.',
         ex.person,
       ),
       c(
         'photos',
         'photos',
-        t('Photos', 'Fotos'),
+        'Photos',
         ['live'],
-        t(
-          'Your photos, and the text that can be read in them.',
-          'Tus fotos y el texto que se lee en ellas.',
-        ),
+        'The albums you choose, and the text in the photos.',
         ex.photo,
       ),
       c(
         'voice',
         'voice',
-        t('Voice Memos', 'Notas de voz'),
+        'Voice Memos',
         ['live'],
-        t('What you recorded, transcribed on your Mac.', 'Lo que grabaste, transcrito en tu Mac.'),
+        'What you recorded, transcribed on your Mac.',
         ex.voice,
       ),
-      c(
-        'mail',
-        'mail',
-        'Apple Mail',
-        ['live'],
-        t('The mail you already have in the app.', 'El correo que ya tienes en la app.'),
-        ex.mail,
-      ),
+      c('mail', 'mail', 'Apple Mail', ['live'], 'Every account you already have in Mail.', ex.mail),
       c(
         'imap',
         'mail',
-        t('IMAP mail', 'Correo IMAP'),
+        'IMAP mail',
         ['live'],
-        t('Any other mail account that speaks IMAP.', 'Cualquier otra cuenta de correo con IMAP.'),
+        'Any other mail account, such as iCloud Mail.',
         ex.mail,
       ),
     ],
   },
   {
-    title: t('Your AIs', 'Tus IA'),
+    title: 'Your AIs',
     items: [
       agent('claude-code', 'Claude Code'),
       c(
@@ -309,10 +260,7 @@ export const connections: { title: Text; items: Connection[] }[] = [
         'claude',
         'Claude',
         ['import', 'reads'],
-        t(
-          'Claude Desktop can search your file. Past conversations come in from Claude’s export.',
-          'Claude Desktop puede buscar en tu archivo. Las conversaciones anteriores entran con la exportación de Claude.',
-        ),
+        'Claude Desktop can search what you allow. Past chats come in from Claude’s export.',
         ex.chat,
       ),
       c(
@@ -320,10 +268,7 @@ export const connections: { title: Text; items: Connection[] }[] = [
         'chatgpt',
         'ChatGPT',
         ['import'],
-        t(
-          'Your past conversations, from its export. With remote access it can search your file too.',
-          'Tus conversaciones anteriores, desde su exportación. Con el acceso remoto también busca en tu archivo.',
-        ),
+        'Your past chats, from its export. With remote access, it can also search what you allow.',
         ex.chat,
       ),
       agent('codex', 'Codex'),
@@ -333,142 +278,73 @@ export const connections: { title: Text; items: Connection[] }[] = [
         'gemini',
         'Gemini CLI',
         ['live', 'import', 'reads'],
-        t(
-          'Your conversations with Gemini CLI, which can search the rest. The ones in the Gemini app come in from its export.',
-          'Tus conversaciones con Gemini CLI, que puede buscar en el resto. Las de la app de Gemini entran con su exportación.',
-        ),
+        'Your chats with Gemini CLI. It can also search what you allow. Chats in the Gemini app come in from its export.',
         ex.code,
       ),
-      agent('github-copilot', 'GitHub Copilot'),
-      agent('windsurf', 'Windsurf'),
+      c(
+        'github-copilot',
+        'github-copilot',
+        'GitHub Copilot',
+        ['live', 'reads'],
+        'Your chats with Copilot CLI. In VS Code, it can search what you allow.',
+        ex.code,
+      ),
+      reader('windsurf', 'Windsurf', 'It can search and write where you allow.'),
       agent('cline', 'Cline'),
       agent('roo-code', 'Roo Code'),
       agent('opencode', 'OpenCode'),
       agent('amp', 'Amp'),
-      reader(
-        'vscode',
-        'VS Code',
-        t(
-          'Its chat can search your file and write in it.',
-          'Su chat puede buscar en tu archivo y escribir en él.',
-        ),
-      ),
-      reader(
-        'zed',
-        'Zed',
-        t(
-          'Its assistant can search your file and write in it.',
-          'Su asistente puede buscar en tu archivo y escribir en él.',
-        ),
-      ),
-      c(
-        'aider',
-        null,
-        'Aider',
-        ['live'],
-        t('Your conversations with Aider.', 'Tus conversaciones con Aider.'),
-        ex.code,
-      ),
+      reader('vscode', 'VS Code', 'Its chat can search and write where you allow.'),
+      reader('zed', 'Zed', 'Its assistant can search and write where you allow.'),
+      c('aider', null, 'Aider', ['live'], 'Your chats with Aider.', ex.code),
       reader(
         'mcp',
-        t('Others with MCP', 'Otras con MCP'),
-        t(
-          'MCP is the open standard AIs use to reach other tools. If yours speaks it, it can use Knode.',
-          'MCP es el estándar abierto con el que las IA usan otras herramientas. Si la tuya lo entiende, puede usar Knode.',
-        ),
+        'Others with MCP',
+        'MCP is an open way for AIs to use other tools. If your AI has it, it can use Knode.',
         3,
       ),
     ],
   },
   {
-    title: t('Your notes and documents', 'Tus notas y documentos'),
+    title: 'Your notes and documents',
     items: [
       c(
         'obsidian',
         'obsidian',
         'Obsidian',
         ['import'],
-        t('Your notes, with their links and folders.', 'Tus notas, con sus enlaces y carpetas.'),
+        'Your notes, with their links and folders.',
         ex.note,
       ),
-      c(
-        'notion',
-        'notion',
-        'Notion',
-        ['import'],
-        t('Your pages, from its export.', 'Tus páginas, desde su exportación.'),
-        ex.note,
-      ),
+      c('notion', 'notion', 'Notion', ['import'], 'Your pages, from its export.', ex.note),
       c(
         'notes',
         'notes',
-        t('Apple Notes', 'Notas de Apple'),
+        'Apple Notes',
         ['import'],
-        t('The notes you already have on your Mac.', 'Las notas que ya tienes en tu Mac.'),
+        'The notes you already have on your Mac.',
         ex.note,
       ),
-      c(
-        'evernote',
-        'evernote',
-        'Evernote',
-        ['import'],
-        t('Your notes, from its export.', 'Tus notas, desde su exportación.'),
-        ex.note,
-      ),
-      c(
-        'keep',
-        'googlekeep',
-        'Google Keep',
-        ['import'],
-        t('Your notes, from its export.', 'Tus notas, desde su exportación.'),
-        ex.note,
-      ),
-      c(
-        'bear',
-        null,
-        'Bear',
-        ['import'],
-        t('Your notes, from its export.', 'Tus notas, desde su exportación.'),
-        ex.note,
-      ),
+      c('evernote', 'evernote', 'Evernote', ['import'], 'Your notes, from its export.', ex.note),
+      c('keep', 'googlekeep', 'Google Keep', ['import'], 'Your notes, from its export.', ex.note),
+      c('bear', null, 'Bear', ['import'], 'The notes in Bear on your Mac.', ex.note),
       c(
         'kindle',
         'kindle',
         'Kindle',
         ['import'],
-        t('What you highlighted in your books.', 'Lo que subrayaste en tus libros.'),
+        'What you highlighted in your books.',
         ex.reading,
       ),
-      c(
-        'readwise',
-        null,
-        'Readwise',
-        ['import'],
-        t('Your highlights, from its export.', 'Tus subrayados, desde su exportación.'),
-        ex.reading,
-      ),
-      c(
-        'pdf',
-        'pdf',
-        'PDF',
-        ['import'],
-        t('The text of your documents.', 'El texto de tus documentos.'),
-        ex.reading,
-      ),
-      c(
-        'web',
-        'web',
-        t('Web pages', 'Páginas web'),
-        ['import'],
-        t('The pages you want to keep.', 'Las páginas que quieras guardar.'),
-        ex.reading,
-      ),
+      c('readwise', null, 'Readwise', ['import'], 'Your highlights, from its export.', ex.reading),
+      c('pdf', 'pdf', 'PDF', ['import'], 'The text of your documents.', ex.reading),
+      c('web', 'web', 'Web pages', ['import'], 'The pages you want to keep.', ex.reading),
       c(
         'markdown',
         'markdown',
-        t('Markdown folders', 'Carpetas Markdown'),
+        'Markdown folders',
         ['import'],
-        t('A folder of notes, with its links.', 'Una carpeta de notas, con sus enlaces.'),
+        'A folder of notes, with its links.',
         ex.note,
         2,
       ),

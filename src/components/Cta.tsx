@@ -1,16 +1,18 @@
-import type { Lang } from '@/content/home'
 import Button from './Button'
 
-const text = {
-  en: { get: 'Download for Mac', install: '/install' },
-  es: { get: 'Descargar para Mac', install: '/es/install' },
-}
-
-export default function Cta({ lang, ink }: { lang: Lang; ink?: boolean }) {
-  const t = text[lang]
+/** What the page asks for. A phone cannot install the app, so there it sends the page to the Mac. */
+export default function Cta({ ink }: { ink?: boolean }) {
   return (
-    <Button href={t.install} primary ink={ink}>
-      {t.get}
-    </Button>
+    <>
+      <span className="on-computer">
+        <Button href="/install" primary ink={ink}>
+          Download for Mac
+        </Button>
+      </span>
+      <button type="button" className={`send on-phone ${ink ? 'send-ink' : ''}`} data-send="">
+        <span>Send to my Mac</span>
+        <span>Link copied</span>
+      </button>
+    </>
   )
 }

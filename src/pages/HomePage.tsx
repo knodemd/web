@@ -1,9 +1,10 @@
+import Cta from '@/components/Cta'
 import { icons } from '@/brand/icons'
 import Access from '@/home/Access'
 import Connect from '@/home/Connect'
 import Journey from '@/home/Journey'
 import Stepped from '@/home/Stepped'
-import { home, type Lang } from '@/content/home'
+import { home } from '@/content/home'
 import '@/home/home.css'
 import '@/home/memory.css'
 import '@/home/sections.css'
@@ -16,17 +17,17 @@ const also = [
   icons.people,
 ]
 
-const SIZES = '(max-width: 900px) calc(100vw - 48px), 620px'
-const shot = (lang: Lang, mode: string) =>
-  `/assets/app/${lang}-note-${mode}-1280.webp 1280w, /assets/app/${lang}-note-${mode}.webp 2240w`
+const SIZES = '620px'
+const shot = (mode: string) =>
+  `/assets/app/en-note-${mode}-1280.webp 1280w, /assets/app/en-note-${mode}.webp 2240w`
 
-export default function HomePage({ lang }: { lang: Lang }) {
-  const t = home[lang]
+export default function HomePage() {
+  const t = home
   return (
-    <div className="home" data-lang={lang}>
-      <Journey lang={lang} />
-      <Connect lang={lang} />
-      <Access lang={lang} />
+    <div className="home">
+      <Journey />
+      <Connect />
+      <Access />
 
       <div id="privacy" className="sides">
         {[t.leaves.stay, t.leaves.go].map((side, i) => (
@@ -59,24 +60,37 @@ export default function HomePage({ lang }: { lang: Lang }) {
                 </li>
               ))}
             </ol>
+            <div className="start-get">
+              <Cta />
+              <small>{t.hero.needs}</small>
+            </div>
             <p className="terminal">
               <span>{t.start.terminal}</span>
               <code>knode connect claude-code</code>
-              <a className="underlined" href={lang === 'es' ? '/es/install' : '/install'}>
+              <a className="underlined" href="/install">
                 {t.start.guide}
               </a>
             </p>
           </div>
           <figure>
             <picture>
+              {/* on a phone only the note, at a size that can be read */}
               <source
-                media="(prefers-color-scheme: dark)"
-                srcSet={shot(lang, 'dark')}
-                sizes={SIZES}
+                media="(max-width: 900px) and (prefers-color-scheme: dark)"
+                srcSet="/assets/app/en-note-dark-phone.webp"
+                width={860}
+                height={790}
               />
+              <source
+                media="(max-width: 900px)"
+                srcSet="/assets/app/en-note-light-phone.webp"
+                width={860}
+                height={790}
+              />
+              <source media="(prefers-color-scheme: dark)" srcSet={shot('dark')} sizes={SIZES} />
               <img
-                src={`/assets/app/${lang}-note-light.webp`}
-                srcSet={shot(lang, 'light')}
+                src={`/assets/app/en-note-light.webp`}
+                srcSet={shot('light')}
                 sizes={SIZES}
                 alt={t.app.alt}
                 width={2240}

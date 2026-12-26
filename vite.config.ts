@@ -14,5 +14,6 @@ export default defineConfig({
   build: {
     // read, and then removed, by scripts/prerender.mjs
     manifest: true,
+    rollupOptions: { input: { main: 'index.html', static: 'src/static.ts' } },
   },
 })
