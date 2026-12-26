@@ -115,7 +115,7 @@ export default function Connect({ lang }: { lang: Lang }) {
                         onClick={(e) => choose(x.id, e.currentTarget)}
                       >
                         {x.mark ? (
-                          <Mark id={x.mark} lazy />
+                          <Mark id={x.mark} drawn />
                         ) : (
                           <span className="mark mark-letter" aria-hidden="true">
                             {x.name.en[0]}
@@ -141,7 +141,7 @@ export default function Connect({ lang }: { lang: Lang }) {
 
 const Logo = ({ of: x }: { of: Connection }) =>
   x.mark ? (
-    <Mark id={x.mark} />
+    <Mark id={x.mark} drawn />
   ) : (
     <span className="mark mark-letter" aria-hidden="true">
       {x.name.en[0]}

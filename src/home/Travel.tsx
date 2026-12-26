@@ -1,7 +1,7 @@
 import { useEffect, useRef, type RefObject } from 'react'
 import type { Lang, PieceId } from '@/content/home'
 import { Piece } from './Piece'
-import { MOVES, clamp } from './scroll'
+import { MOVES, READS, clamp } from './scroll'
 import { PIECES } from './shapes'
 
 // The six pieces that cross the first half of the page. Every place they rest is a slot in the
@@ -64,8 +64,8 @@ function survey(act: HTMLElement, still: number) {
       rests,
       base: Math.max(...rests.map((r) => r.cell)),
       moves: [
-        { a: view * 0.04 + late, b: pin + view * 0.1 + late, spin: 12 * side },
-        { a: pin + view * 0.5 + late, b: pin + view * 0.88 + late, spin: 5 * side },
+        { a: view * 0.04 + late, b: pin + view * 0.04 + late, spin: 12 * side },
+        { a: pin + view * 0.32 + late * 0.5, b: pin + view * 0.56 + late * 0.5, spin: 5 * side },
         { a: word - view * 0.42, b: word, spin: 10 * side },
       ],
     })
@@ -139,6 +139,7 @@ export default function Travel({ act, lang }: { act: RefObject<HTMLElement | nul
     // The scroll as the journeys follow it, and the time of the last frame.
     let soft = 0
     let then = 0
+    let answer = 0
 
     // What is not a place but a moment: the pieces click together, the file
     // opens, an AI reads it, and another one.
@@ -154,12 +155,17 @@ export default function Travel({ act, lang }: { act: RefObject<HTMLElement | nul
       set('near', q > -0.5)
       // The title waits until the pieces have fallen past it.
       set('named', q > 0.04)
-      set('joined', q > 0.2)
-      set('open', q > 0.52)
-      set('project', q > 0.86)
-      set('reads', q > 1.72)
-      set('answered', q > 2.34)
-      set('swapped', q > 2.72)
+      set('joined', q > 0.16)
+      set('open', q > 0.34)
+      set('project', q > 0.54)
+      set('reads', q > READS)
+      set('swapped', q > 1.42)
+      // The answer comes when the light has run along the links, however fast the page goes by.
+      if (!('reads' in root.dataset)) {
+        clearTimeout(answer)
+        answer = 0
+        delete root.dataset.answered
+      } else if (!answer) answer = window.setTimeout(() => (root.dataset.answered = ''), 1240)
       set('kept', scrollY > plan.leaves)
     }
 
@@ -289,6 +295,7 @@ export default function Travel({ act, lang }: { act: RefObject<HTMLElement | nul
       size.disconnect()
       cancelAnimationFrame(frame)
       cancelAnimationFrame(leaning)
+      clearTimeout(answer)
       query.removeEventListener('change', build)
       removeEventListener('scroll', onScroll)
       removeEventListener('pointermove', onMove)

@@ -87,8 +87,8 @@
   width: 100%;
   overflow: visible;
   fill: none;
-  stroke: var(--file-line);
-  stroke-width: 0.36;
+  stroke: var(--rest);
+  stroke-width: 3.2;
   stroke-linejoin: round;
   stroke-linecap: round;
 }
@@ -96,60 +96,44 @@
   stroke-dasharray: 1 1;
 }
 .graph-lines .walk {
-  stroke: #fff;
-  stroke-width: 0.62;
+  stroke: #e0e7ff;
 }
 .graph-tall {
   display: none;
-}
-.walker {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 2.2em;
-  height: 2.2em;
-  border-radius: 0.65em;
-  background: #fff;
-  opacity: 0;
-  z-index: 4;
 }
 .kind {
   position: absolute;
   left: calc(var(--x) * var(--f));
   top: calc(var(--y) * var(--f));
   translate: -50% -50%;
-  padding: 0.2em 0.5em;
-  border-radius: 0.5em;
-  background: var(--file);
-  font-size: max(14px, 1.6em);
+  padding: 0.3em 0.7em;
+  border-radius: 0.7em;
+  background: var(--rest);
+  font-size: max(14px, 1.5em);
   line-height: 1.2;
   font-weight: 500;
   white-space: nowrap;
-  color: #d5d8ff;
+  color: #dfe2ff;
 }
 .kind-answers {
-  --x: 9;
-  --y: 32;
+  --x: 8;
+  --y: 31.4;
 }
 .kind-call {
-  --x: 45;
-  --y: 40.6;
+  --x: 46;
+  --y: 40;
 }
 .kind-mail {
-  --x: 67.5;
-  --y: 11.5;
-}
-.kind-photo {
-  --x: 44.5;
-  --y: 19.7;
-}
-.kind-note {
-  --x: 68.2;
-  --y: 47.5;
+  --x: 69;
+  --y: 8.5;
 }
 .kind-chat {
-  --x: 72.7;
-  --y: 31;
+  --x: 73;
+  --y: 28.5;
+}
+.kind-note {
+  --x: 85.3;
+  --y: 36.9;
 }
 .project {
   position: absolute;
@@ -192,24 +176,24 @@
   --c: 3.1;
 }
 .graph .slot-mail {
-  --x: 92.5;
-  --y: 12;
-  --c: 3;
+  --x: 94.5;
+  --y: 10.6;
+  --c: 2.6;
 }
 .graph .slot-photo {
-  --x: 44.5;
-  --y: 10;
-  --c: 3.1;
+  --x: 46;
+  --y: 9.4;
+  --c: 2.9;
 }
 .graph .slot-note {
-  --x: 93.2;
-  --y: 46.3;
-  --c: 2.8;
+  --x: 95.2;
+  --y: 46.6;
+  --c: 2.5;
 }
 .graph .slot-chat {
-  --x: 93.6;
-  --y: 28.6;
-  --c: 2.5;
+  --x: 94;
+  --y: 26.6;
+  --c: 2.3;
 }
 
 /* The AI that reads. Standing still it comes under the drawing; in the scene it slides over the
@@ -338,26 +322,18 @@
   }
   .graph-tall {
     display: block;
-    stroke-width: 0.32;
-  }
-  .graph-lines .walk {
-    stroke-width: 0.5;
-  }
-  .walker {
-    width: 1.6em;
-    height: 1.6em;
-    border-radius: 0.5em;
+    stroke-width: 1.7;
   }
   .kind {
     font-size: max(12.5px, 1.4em);
-    padding: 0.1em 0.35em;
+    padding: 0.2em 0.5em;
   }
   .kind-answers {
-    --x: 5.9;
-    --y: 17.4;
+    --x: 5.4;
+    --y: 17.2;
   }
   .kind-call {
-    --x: 21.8;
+    --x: 22;
     --y: 18.6;
   }
   .kind:is(.kind-photo, .kind-chat, .kind-note, .kind-mail) {
@@ -411,7 +387,7 @@
 /* The scene */
 @media (prefers-reduced-motion: no-preference) and (min-height: 600px) {
   .js .memory {
-    height: 410svh;
+    height: 275svh;
   }
   .js .memory-stage {
     position: sticky;
@@ -471,9 +447,24 @@
       transform 560ms var(--spring);
   }
   .js .graph-name,
-  .js .kind,
-  .js .walker {
-    transition: opacity 180ms ease;
+  .js .kind {
+    transition:
+      opacity 180ms ease,
+      background-color 200ms ease,
+      color 200ms ease;
+  }
+  /* the file closes in on what the answer needs, and leaves its own side to the AI */
+  @media (min-width: 901px) {
+    .js .graph-file {
+      clip-path: inset(0 round 3em);
+      transition:
+        opacity 200ms ease,
+        transform 560ms var(--spring),
+        clip-path 560ms var(--ease);
+    }
+    .js .act[data-reads] .graph-file {
+      clip-path: inset(0 calc(45.6em - (115em - 100cqw) / 2) 0 0 round 3em);
+    }
   }
   .js .act:not([data-open]) .graph-file {
     opacity: 0;
@@ -487,14 +478,10 @@
     opacity: 0;
     transform: scale(0.86) rotate(-3deg);
   }
-  .js .walker[data-on] {
-    opacity: 1;
-  }
   .js .graph-lines path {
     transition: stroke-opacity 200ms ease;
   }
-  .js .act[data-reads] .kind:is(.kind-mail, .kind-chat, .kind-note),
-  .js .act[data-reads] .kind-photo {
+  .js .act[data-reads] .kind:is(.kind-mail, .kind-chat, .kind-note) {
     opacity: 0;
   }
   .js
@@ -502,6 +489,34 @@
     .graph-lines
     path:is([data-line='mail'], [data-line='chat'], [data-line='note']) {
     stroke-opacity: 0;
+  }
+
+  /* the light runs from the AI to the answer in one go, whatever the scroll does */
+  .js .graph-lines .walk {
+    stroke-dashoffset: 1;
+    opacity: 0;
+    transition:
+      stroke-dashoffset 160ms ease,
+      opacity 160ms ease;
+  }
+  .js .act[data-reads] .walk {
+    stroke-dashoffset: 0;
+    opacity: 1;
+    transition: stroke-dashoffset 260ms ease-in-out 260ms;
+  }
+  .js .act[data-reads] .walk-call {
+    transition: stroke-dashoffset 380ms ease-in-out 500ms;
+  }
+  .js .act[data-reads] .walk-answers {
+    transition: stroke-dashoffset 340ms ease-in-out 900ms;
+  }
+  .js .act[data-reads] .kind:is(.kind-call, .kind-answers) {
+    background: #e0e7ff;
+    color: var(--ink);
+    transition-delay: 660ms;
+  }
+  .js .act[data-reads] .kind-answers {
+    transition-delay: 1040ms;
   }
 
   /* what the question does not touch steps back, and the AI comes in over it */
@@ -527,7 +542,6 @@
     margin: 0;
     padding: 2.4em;
     border-radius: 3em;
-    box-shadow: 0 0 0 1.1em var(--deep);
     font-size: var(--f);
     transition:
       transform 560ms var(--ease),

@@ -45,24 +45,7 @@ function assets(page) {
 }
 
 const pages = [
-  { page: 'home', file: 'index.html', other: { es: '/es/' } },
-  {
-    page: 'es',
-    file: 'es/index.html',
-    lang: 'es',
-    other: { en: '/' },
-    title: 'Knode: todo lo que sabes, en un archivo',
-    description:
-      'Knode reúne tus notas, conversaciones, correo y reuniones en una sola memoria, en tu Mac, y las IA que autorices pueden buscar en ella. Gratis y de código abierto.',
-  },
-  {
-    page: 'es/install',
-    file: 'es/install/index.html',
-    lang: 'es',
-    other: { en: '/install' },
-    title: 'Instalar - Knode',
-    description: 'Instala la app de Knode para Mac o el comando knode, y conecta tus IA.',
-  },
+  { page: 'home', file: 'index.html' },
   {
     page: 'changelog',
     file: 'changelog/index.html',
@@ -86,7 +69,6 @@ const pages = [
   {
     page: 'install',
     file: 'install/index.html',
-    other: { es: '/es/install' },
     title: 'Install - Knode',
     description: 'Install the Knode app for Mac or the knode command, and connect your AIs.',
   },
@@ -125,7 +107,7 @@ const pages = [
 ]
 
 const site = 'https://knode.md'
-for (const { page, file, title, description, lang = 'en', other } of pages) {
+for (const { page, file, title, description } of pages) {
   let html = template
     .replace('  </head>', () => `${assets(page)}  </head>`)
     .replace(
@@ -136,20 +118,10 @@ for (const { page, file, title, description, lang = 'en', other } of pages) {
   if (description)
     html = html.replace(/(<meta\s+name="description"\s+content=")[^"]*/, `$1${description}`)
   const url = site + '/' + file.replace(/index\.html$/, '')
-  html = html.replace('<html lang="en">', `<html lang="${lang}">`)
-  if (lang === 'es') html = html.replace('/og-image.png', '/og-image-es.png')
   if (page === 'not-found') html = html.replace(/\s*<link rel="canonical"[^>]*>/, '')
   else {
-    const links = other
-      ? [
-          [lang, url],
-          ...Object.entries(other).map(([l, p]) => [l, site + p.replace(/([^/])$/, '$1/')]),
-        ]
-          .map(([l, u]) => `\n    <link rel="alternate" hreflang="${l}" href="${u}" />`)
-          .join('')
-      : ''
     html = html
-      .replace(/(<link rel="canonical" href=")[^"]*(" \/>)/, `$1${url}$2${links}`)
+      .replace(/(<link rel="canonical" href=")[^"]*(" \/>)/, `$1${url}$2`)
       .replace(/(<meta property="og:url" content=")[^"]*/, `$1${url}`)
     if (title) html = html.replace(/(<meta\s+property="og:title"\s+content=")[^"]*/, `$1${title}`)
     if (title && description)
@@ -160,6 +132,17 @@ for (const { page, file, title, description, lang = 'en', other } of pages) {
   }
   mkdirSync(path.dirname(path.join(dist, file)), { recursive: true })
   writeFileSync(path.join(dist, file), html)
+}
+// The site was also in Spanish: its old addresses go to the same page in English.
+for (const [from, to] of [
+  ['es', '/'],
+  ['es/install', '/install'],
+]) {
+  mkdirSync(path.join(dist, from), { recursive: true })
+  writeFileSync(
+    path.join(dist, from, 'index.html'),
+    `<!doctype html><html lang="en"><meta charset="utf-8"><title>Knode</title><link rel="canonical" href="${site}${to}"><meta http-equiv="refresh" content="0; url=${to}"><a href="${to}">Knode</a></html>\n`,
+  )
 }
 rmSync(path.dirname(manifestFile), { recursive: true, force: true })
 rmSync(ssr, { recursive: true, force: true })

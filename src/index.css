@@ -160,8 +160,7 @@ body {
   gap: clamp(18px, 2.1vw, 32px);
   white-space: nowrap;
 }
-.site-header nav a,
-.site-lang a {
+.site-header nav a {
   font-size: 16px;
   font-weight: 500;
   color: var(--muted);
@@ -233,8 +232,7 @@ body {
   border-top: 0;
 }
 @media (hover: hover) and (pointer: fine) {
-  .site-header nav a:hover,
-  .site-lang a:hover {
+  .site-header nav a:hover {
     color: var(--fg);
   }
 }
@@ -248,8 +246,7 @@ body {
     grid-template-columns: 1fr auto;
     padding-left: 14px;
   }
-  .site-links,
-  .site-lang {
+  .site-links {
     display: none;
   }
   .site-side {
@@ -289,34 +286,68 @@ main:has(.home) + .site-footer::after {
 .site-footer {
   --wide: min(100% - 48px, 1720px);
 }
-/* everything keeps to the two sides of the logo */
-.site-footer-say {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 28px 48px;
+/* the quiet grid of the home page goes on under it */
+.site-footer::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: rgb(255 255 255 / 0.1);
+  mask: url('/assets/cells/field.svg') 50% 0 / calc(28px * 36) calc(28px * 24);
+}
+.site-footer > * {
+  position: relative;
+}
+/* blocks on the two sides of the logo: what to do, and where to go */
+.site-footer-blocks {
+  display: grid;
+  grid-template-columns: minmax(0, 2.1fr) repeat(2, minmax(0, 1fr));
+  gap: 12px;
   width: var(--wide);
   margin-inline: auto;
-  padding-top: clamp(88px, 14vh, 144px);
+  padding-block: clamp(64px, 10vh, 104px) clamp(32px, 5vh, 56px);
+}
+.site-footer-say,
+.site-footer nav {
+  border-radius: 28px;
+}
+.site-footer-say {
+  --fg: #15112f;
+  --line: rgb(21 17 47 / 0.55);
+  grid-row: span 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 48px;
+  padding: clamp(28px, 3vw, 48px);
+  background: #818cf8;
+  color: var(--fg);
 }
 .site-footer-title {
-  color: var(--fg);
-  font: 400 clamp(30px, 4.1vw, 68px) / 1.12 var(--font-block);
+  font: 400 clamp(40px, 6.1vw, 104px) / 1.08 var(--font-block);
   text-transform: uppercase;
 }
 .site-footer-title span {
-  display: inline-block;
-  white-space: pre;
+  display: block;
+  width: max-content;
 }
-.site-footer-links {
-  display: grid;
-  grid-template-columns: repeat(4, auto);
-  justify-content: space-between;
-  gap: 40px 32px;
-  width: var(--wide);
-  margin-inline: auto;
-  padding-block: clamp(56px, 9vh, 96px) clamp(48px, 8vh, 88px);
+.site-footer-title span + span {
+  margin-left: 1.15em;
+}
+.site-footer-say > div > p {
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.site-footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+.site-footer nav {
+  padding: 26px 28px 22px;
+  background: #251f60;
 }
 .site-footer h2 {
   font-size: 17px;
@@ -324,8 +355,11 @@ main:has(.home) + .site-footer::after {
 }
 .site-footer ul {
   display: grid;
-  gap: 12px;
-  margin-top: 18px;
+  margin-top: 10px;
+}
+.site-footer li a {
+  display: block;
+  padding-block: 5px;
 }
 /* the logo runs from one side of the page to the other */
 .footer-mark {
@@ -334,6 +368,9 @@ main:has(.home) + .site-footer::after {
   margin-inline: auto;
   padding-bottom: max(28px, env(safe-area-inset-bottom));
   overflow: visible;
+}
+.footer-logo {
+  fill: #17123a;
 }
 .footer-piece {
   fill: var(--mark);
@@ -384,12 +421,22 @@ main:has(.home) + .site-footer::after {
   }
 }
 @media (max-width: 900px) {
-  .site-footer-title {
-    max-width: min-content;
-    font-size: calc((100vw - 48px) / 9);
-  }
-  .site-footer-links {
+  .site-footer-blocks {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .site-footer-say {
+    grid-column: 1 / -1;
+  }
+  .site-footer-title {
+    font-size: min(calc((100vw - 104px) / 8.2), 84px);
+  }
+  .site-footer nav {
+    padding: 20px 20px 16px;
+    border-radius: 22px;
+  }
+  .site-footer li a {
+    padding-block: 7px;
   }
   main:has(.home) + .site-footer::after {
     inset: calc(18px * -5 + 1px) 0 auto;

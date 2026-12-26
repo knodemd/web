@@ -53,44 +53,6 @@
   transform: scale(0.97);
 }
 
-.k-switch {
-  position: relative;
-  flex: none;
-  width: 56px;
-  height: 32px;
-  border-radius: 10px;
-  background: color-mix(in srgb, var(--fg) 42%, transparent);
-  cursor: pointer;
-  transition:
-    background-color 200ms ease,
-    transform 160ms var(--ease);
-}
-.k-switch::after {
-  content: '';
-  position: absolute;
-  inset: -8px;
-}
-.k-switch span {
-  position: absolute;
-  top: 4px;
-  left: 4px;
-  width: 24px;
-  height: 24px;
-  border-radius: 7px;
-  background: #fff;
-  transition: transform 420ms var(--spring);
-}
-.k-switch[aria-checked='true'] {
-  background: var(--accent);
-}
-.k-switch[aria-checked='true'] span {
-  background: var(--on-accent);
-  transform: translateX(24px);
-}
-.k-switch:active {
-  transform: scale(0.96);
-}
-
 /* Every connection */
 .connect {
   --pill: #e0e4ff;
@@ -143,7 +105,7 @@
   grid-column: span 3;
 }
 .tiles button {
-  --cell: transparent;
+  --drawn: #4338ca;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -175,13 +137,13 @@
   border-radius: 15px;
   transition: background-color 180ms ease;
 }
-.tiles .mark :is(img, svg) {
-  width: 50px;
-  height: 50px;
+.home .tiles .mark svg {
+  width: 44px;
+  height: 44px;
 }
-.tiles .mark .mark-own {
-  width: 40px;
-  height: 40px;
+.home .tiles .mark .mark-own {
+  width: 38px;
+  height: 38px;
 }
 .mark-letter {
   font: 400 2em/1 var(--font-block);
@@ -196,14 +158,16 @@
   background: var(--indigo);
   opacity: 1;
 }
-.tiles button[data-joined] .mark,
-.tiles button[aria-pressed='true'] .mark {
-  background: #f1f2ff;
+.tiles button[data-joined] {
+  --drawn: var(--ink);
 }
-.tiles button:is([data-joined], [aria-pressed='true']) .mark :is(img, svg) {
-  scale: 0.78;
+.tiles .mark-letter,
+.card .mark-letter {
+  background: none;
+  color: var(--drawn);
 }
 .tiles button[aria-pressed='true'] {
+  --drawn: #aab3fb;
   background: var(--deep);
   color: #fff;
   opacity: 1;
@@ -225,6 +189,7 @@
 }
 
 .card {
+  --drawn: #aab3fb;
   position: sticky;
   top: 96px;
   min-height: 530px;
@@ -237,13 +202,19 @@
   align-items: center;
   gap: 18px;
 }
-.card-head .mark {
+.home .card-head .mark {
+  background: var(--rest);
+  color: #e0e7ff;
   position: relative;
   z-index: 2;
   width: 76px;
   height: 76px;
   border-radius: 20px;
   transform-origin: 0 0;
+}
+.home .card-head .mark svg {
+  width: 64%;
+  height: 64%;
 }
 .card-head .mark-letter {
   font-size: 48px;
@@ -296,6 +267,7 @@
   font-size: 22px;
 }
 .card-node > b {
+  --drawn: var(--ink);
   margin-top: 10px;
   background: var(--indigo);
   color: var(--ink);
@@ -359,32 +331,150 @@
   grid-column: 1 / -1;
   margin-bottom: 16px;
 }
-.access-yours li {
+.access .wrap {
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 40px 56px;
+}
+.board {
+  --cols: minmax(0, 1.55fr) repeat(3, minmax(0, 1fr));
+}
+.board-top,
+.board li {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto auto;
-  align-items: center;
-  gap: 16px;
-  min-height: 82px;
-  border-bottom: 1px solid var(--rule);
+  grid-template-columns: var(--cols);
+  gap: 8px;
 }
-.access-yours ul {
-  margin-top: 10px;
+.board-top {
+  height: 40px;
+  text-align: center;
+  font-size: 17px;
 }
-.access-yours li:last-child {
-  border-bottom: 0;
-}
-.access-yours li div {
-  display: grid;
-  gap: 1px;
-  line-height: 1.35;
-}
-.access-yours li b {
-  font-size: 20px;
+.board-top b {
   font-weight: 600;
-  letter-spacing: -0.015em;
 }
-.access-yours li div span,
-.access-yours li > span {
+.board-top b:first-child {
+  grid-column: 2;
+}
+.board ul {
+  display: grid;
+  gap: 8px;
+}
+.board li {
+  position: relative;
+  border-radius: 16px;
+}
+.board button {
+  height: 56px;
+  cursor: pointer;
+}
+.board li > button:first-child {
+  --drawn: var(--mark);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 14px 0 10px;
+  border-radius: 16px;
+  font-size: 18px;
+  letter-spacing: -0.015em;
+  line-height: 1.1;
+  text-align: left;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease;
+}
+.board li > button:first-child b {
+  font-weight: 600;
+}
+.board .mark {
+  width: 38px;
+  height: 38px;
+}
+.board li[data-on] > button:first-child {
+  --drawn: #aab3fb;
+  background: var(--deep);
+  color: #fff;
+}
+.cell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--fg) 9%, transparent);
+  color: var(--on-open);
+  transition:
+    background-color 180ms ease,
+    border-radius 220ms var(--ease),
+    transform 160ms var(--ease);
+}
+.access {
+  --open: #4338ca;
+  --on-open: #fff;
+}
+@media (prefers-color-scheme: dark) {
+  .access {
+    --open: var(--indigo);
+    --on-open: var(--ink);
+  }
+  .board li[data-on] > button:first-child {
+    background: #0f0b2b;
+  }
+}
+.cell[aria-checked='true'] {
+  background: var(--open);
+}
+/* two open spaces side by side are one piece */
+.cell[data-before] {
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+.cell[data-after] {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+.cell::after {
+  content: '';
+  position: absolute;
+  inset: 0 -9px 0 auto;
+  width: 10px;
+  background: var(--open);
+  opacity: 0;
+  pointer-events: none;
+}
+.cell[data-after]::after {
+  opacity: 1;
+}
+.cell svg {
+  width: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+  transform: scale(0.6);
+  transition:
+    opacity 140ms ease,
+    transform 360ms var(--spring);
+}
+.cell[aria-checked='true'] svg {
+  opacity: 1;
+  transform: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .cell[aria-checked='false']:hover {
+    background: color-mix(in srgb, var(--fg) 18%, transparent);
+  }
+  .board li:not([data-on]) > button:first-child:hover {
+    background: color-mix(in srgb, var(--fg) 9%, transparent);
+  }
+}
+.board > p {
+  --drawn: var(--mark);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  padding-left: 10px;
   font-size: 16px;
   color: var(--muted);
 }
@@ -428,6 +518,8 @@
 .sees-spaces li {
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 16px;
   height: calc(var(--row) - 8px);
   padding-inline: 22px;
   border-radius: 16px;
@@ -436,6 +528,14 @@
   font: 400 clamp(20px, 2vw, 28px) / 1 var(--font-block);
   text-transform: uppercase;
   transform: translate(-48px, calc(var(--at) * var(--row))) rotate(-2deg);
+}
+.sees-spaces b {
+  font-weight: 400;
+}
+.sees-spaces li > span {
+  font: 500 15px/1.2 var(--font-sans);
+  text-align: right;
+  text-transform: none;
 }
 .sees-spaces li.sees-none {
   background: none;
@@ -955,27 +1055,43 @@
     height: 38px;
     border-radius: 10px;
   }
-  .tiles .mark :is(img, svg) {
-    width: 35px;
-    height: 35px;
+  .home .tiles .mark svg {
+    width: 31px;
+    height: 31px;
   }
-  .tiles .mark .mark-own {
-    width: 29px;
-    height: 29px;
+  .home .tiles .mark .mark-own {
+    width: 27px;
+    height: 27px;
   }
 }
 @media (max-width: 900px) {
-  .access-yours li {
-    gap: 12px;
-    min-height: 68px;
-    padding-block: 9px;
+  .board {
+    --cols: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr));
   }
-  .access-yours li b {
-    font-size: 18px;
+  .board-top,
+  .board li,
+  .board ul {
+    gap: 6px;
   }
-  .access-yours li div span,
-  .access-yours li > span {
+  .board-top {
+    height: 32px;
     font-size: 15px;
+  }
+  .board button {
+    height: 50px;
+  }
+  .board li > button:first-child {
+    gap: 7px;
+    padding: 0 6px;
+    font-size: 15px;
+  }
+  .board .mark {
+    width: 28px;
+    height: 28px;
+  }
+  .cell::after {
+    inset-inline-end: -7px;
+    width: 8px;
   }
   .access .wrap {
     gap: 22px;

@@ -18,7 +18,6 @@ const text = {
     get: 'Download',
     menu: 'Menu',
     main: 'Main',
-    other: 'Español',
   },
   es: {
     links: [
@@ -34,11 +33,10 @@ const text = {
     get: 'Descargar',
     menu: 'Menú',
     main: 'Principal',
-    other: 'English',
   },
 }
 
-export default function Navbar({ lang, other }: { lang: Lang; other: string }) {
+export default function Navbar({ lang }: { lang: Lang }) {
   const t = text[lang]
   // A quiet surface at the top; a little more definition as content moves underneath.
   const [scrolled, setScrolled] = useState(false)
@@ -80,11 +78,6 @@ export default function Navbar({ lang, other }: { lang: Lang; other: string }) {
     return () => window.removeEventListener('keydown', onKey)
   }, [open])
 
-  const language = (
-    <a href={other} hrefLang={lang === 'es' ? 'en' : 'es'} lang={lang === 'es' ? 'en' : 'es'}>
-      {t.other}
-    </a>
-  )
   return (
     <header
       className="site-header sticky top-0 z-50"
@@ -104,7 +97,6 @@ export default function Navbar({ lang, other }: { lang: Lang; other: string }) {
           ))}
         </nav>
         <div className="site-side">
-          <span className="site-lang">{language}</span>
           <a href={t.install[1]} className="site-cta">
             {t.get}
           </a>
@@ -126,7 +118,6 @@ export default function Navbar({ lang, other }: { lang: Lang; other: string }) {
           </a>
         ))}
         <a href={t.install[1]}>{t.install[0]}</a>
-        {language}
         <a href="https://github.com/knodemd">
           <Icon name="github" className="size-4" />
           GitHub

@@ -6,13 +6,16 @@ export type Lang = 'en' | 'es'
 // What you know, as six pieces. The same six cross the first half of the home page.
 export type PieceId = 'message' | 'photo' | 'call' | 'chat' | 'mail' | 'note'
 
-// The AIs and spaces of the example. Cursor starts without Personal, so there is a closed space
-// to see before anyone touches it.
-export const AIS = ['Claude', 'Codex', 'Cursor'] as const
-export const startAccess: boolean[][] = [
-  [true, true, false],
-  [true, true, false],
-  [true, false, false],
+// The AIs and spaces of the example: what each one may read of Work, Personal and Health.
+export const AIS: { name: string; mark: MarkId; reads: boolean[] }[] = [
+  { name: 'Claude', mark: 'claude', reads: [true, true, false] },
+  { name: 'ChatGPT', mark: 'chatgpt', reads: [false, true, true] },
+  { name: 'Codex', mark: 'codex', reads: [true, true, false] },
+  { name: 'Cursor', mark: 'cursor', reads: [true, false, false] },
+  { name: 'Gemini CLI', mark: 'gemini', reads: [true, true, true] },
+  { name: 'GitHub Copilot', mark: 'github-copilot', reads: [true, false, false] },
+  { name: 'Windsurf', mark: 'windsurf', reads: [true, false, false] },
+  { name: 'VS Code', mark: 'vscode', reads: [false, false, false] },
 ]
 
 type Copy = {
@@ -28,6 +31,7 @@ type Copy = {
     about: string
     answers: string
     part: string
+    derived: string
   }
   reads: {
     title: string[]
@@ -52,10 +56,8 @@ type Copy = {
   access: {
     title: string[]
     text: string
-    pick: string
+    others: string
     spaces: { name: string; holds: string; week: string }[]
-    on: string
-    off: string
     sees: string
     nothing: string
     question: string
@@ -120,6 +122,7 @@ export const home: Record<Lang, Copy> = {
       about: 'Project',
       answers: 'answers',
       part: 'part of',
+      derived: 'derived from',
     },
     reads: {
       title: ['Your AI follows', 'the links.'],
@@ -184,8 +187,8 @@ export const home: Record<Lang, Copy> = {
     },
     access: {
       title: ['You decide', 'who reads what.'],
-      text: 'Keep work on one side and your own life on the other. A closed space is invisible: the AI does not know it is there. Try it.',
-      pick: 'Choose an AI',
+      text: 'Every AI gets its own permissions, space by space. A closed space is invisible to it: it does not know it is there. Try it.',
+      others: 'And any other AI that speaks MCP.',
       spaces: [
         {
           name: 'Work',
@@ -194,17 +197,15 @@ export const home: Record<Lang, Copy> = {
         },
         {
           name: 'Personal',
-          holds: 'Your friends, the trip to Lisbon',
+          holds: 'Friends, the trip',
           week: 'Friday: Grace’s dinner. Bring dessert.',
         },
         {
           name: 'Health',
-          holds: 'Appointments and test results',
+          holds: 'Test results',
           week: 'Thursday: the dentist, at five.',
         },
       ],
-      on: 'Reads',
-      off: 'Can’t see it',
       sees: 'What * can see',
       nothing: 'Nothing. Every space is closed to it.',
       question: 'What do I have this week?',
@@ -332,6 +333,7 @@ export const home: Record<Lang, Copy> = {
       about: 'Proyecto',
       answers: 'responde a',
       part: 'parte de',
+      derived: 'sale de',
     },
     reads: {
       title: ['Tu IA sigue', 'los enlaces.'],
@@ -397,7 +399,7 @@ export const home: Record<Lang, Copy> = {
     access: {
       title: ['Tú decides', 'quién lee qué.'],
       text: 'El trabajo por un lado y tu vida por otro. Un espacio cerrado es invisible: la IA no sabe que está ahí. Pruébalo.',
-      pick: 'Elige una IA',
+      others: 'Y cualquier otra IA que entienda MCP.',
       spaces: [
         {
           name: 'Trabajo',
@@ -415,8 +417,6 @@ export const home: Record<Lang, Copy> = {
           week: 'Jueves: dentista, a las 17:00.',
         },
       ],
-      on: 'Lo lee',
-      off: 'No lo ve',
       sees: 'Lo que ve *',
       nothing: 'Nada. Tiene cerrados todos los espacios.',
       question: '¿Qué tengo esta semana?',

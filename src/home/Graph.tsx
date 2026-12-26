@@ -5,37 +5,60 @@ import { Slot } from './Piece'
 import { clamp, useScene } from './scroll'
 import { PIECES } from './shapes'
 
-// The inside of the file. Lines are drawn by the scroll, one after another; then an AI walks
-// along three of them. Times are in screens since the scene started to hold still.
+// The inside of the file. Links are channels as thick as a street of the first screen: the scroll
+// lays them, one after another. When the AI comes in, light runs along the ones that lead to the
+// answer, and what they join becomes one piece.
+type Point = [number, number]
 const wide = {
-  answers: 'M9 41V22.6',
-  call: 'M31.8 46H45V35',
-  mail: 'M77.4 11.5H58V23',
-  photo: 'M44.5 16.300V23',
-  note: 'M79.2 47.500H57V35',
-  chat: 'M81.2 31H64',
+  answers: 'M8 44V19',
+  call: bend([30, 46], [46, 46], [46, 33]),
+  photo: 'M46 14V25',
+  mail: bend([84, 8.5], [57, 8.5], [57, 25]),
+  chat: 'M86 28.5H60',
+  note: 'M85.300 43V30',
 }
 const tall = {
-  answers: 'M4.4 21.600V13.4',
-  call: 'M19.9 24H21.8V13',
-  photo: 'M30 15.800V13',
-  mail: 'M6 32V29.800H21.8V13',
-  chat: 'M17 32V29.800H21.8V13',
-  note: 'M28 32V29.800H21.8V13',
+  answers: 'M4.500 22V12',
+  call: bend([18, 24], [22, 24], [22, 12]),
+  photo: 'M29.700 17V12',
+  mail: bend([6, 34], [6, 29.4], [22, 29.4], [22, 12]),
+  chat: bend([17, 34], [17, 29.4], [22, 29.4], [22, 12]),
+  note: bend([28, 34], [28, 29.4], [22, 29.4], [22, 12]),
 }
-const walkWide = { in: 'M71 29H64', call: 'M45 35V46H31.8', answers: 'M9 41V22.6' }
-const walkTall = { in: 'M25.8 28.5V13', call: 'M21.8 13V24H19.9', answers: 'M4.4 21.600V13.4' }
+const walkWide = {
+  in: 'M75 28.5H60',
+  call: bend([46, 33], [46, 46], [30, 46]),
+  answers: 'M8 44V19',
+}
+const walkTall = {
+  in: 'M22 30V12',
+  call: bend([22, 12], [22, 24], [18, 24]),
+  answers: 'M4.500 22V12',
+}
+
+/** A line through the points, with round corners. */
+function bend(...p: Point[]) {
+  const R = 2.4
+  let d = `M${p[0]!.join(' ')}`
+  for (let i = 1; i < p.length - 1; i++) {
+    const [a, b, c] = [p[i - 1]!, p[i]!, p[i + 1]!]
+    const to = (q: Point) => {
+      const l = Math.hypot(q[0] - b[0], q[1] - b[1])
+      const r = Math.min(R, l / 2)
+      return `${b[0] + ((q[0] - b[0]) / l) * r} ${b[1] + ((q[1] - b[1]) / l) * r}`
+    }
+    d += `L${to(a)}Q${b.join(' ')} ${to(c)}`
+  }
+  return `${d}L${p[p.length - 1]!.join(' ')}`
+}
 
 const times: Record<string, readonly [number, number]> = {
-  answers: [1.0, 1.16],
-  call: [1.1, 1.26],
-  mail: [1.18, 1.34],
-  photo: [1.26, 1.38],
-  note: [1.32, 1.46],
-  chat: [1.38, 1.5],
-  'walk-in': [1.9, 1.98],
-  'walk-call': [1.98, 2.18],
-  'walk-answers': [2.2, 2.36],
+  answers: [0.64, 0.76],
+  call: [0.67, 0.79],
+  photo: [0.7, 0.8],
+  mail: [0.72, 0.84],
+  chat: [0.75, 0.86],
+  note: [0.8, 0.9],
 }
 
 export default function Graph({ lang }: { lang: Lang }) {
@@ -47,34 +70,23 @@ export default function Graph({ lang }: { lang: Lang }) {
     const svg = [...el.querySelectorAll<SVGSVGElement>('.graph-lines')].find(
       (s) => getComputedStyle(s).display !== 'none',
     )!
-    const cell = parseFloat(getComputedStyle(svg).fontSize)
-    const paths = [...svg.querySelectorAll<SVGPathElement>('path')].map((p) => ({
+    const paths = [...svg.querySelectorAll<SVGPathElement>('path[data-line]')].map((p) => ({
       p,
       time: times[p.dataset.line!]!,
-      name: p.dataset.line!,
-      size: p.getTotalLength(),
     }))
     const labels = [...el.querySelectorAll<HTMLElement>('[data-label]')].map((l) => ({
       l,
-      from: times[l.dataset.label!]![0] + 0.1,
+      from: times[l.dataset.label!]![0] + 0.06,
     }))
-    const walker = el.querySelector<HTMLElement>('.walker')!
     const eased = (v: number) => v * v * (3 - 2 * v)
     return (y: number) => {
       const q = (y - top) / innerHeight
-      let walking = false
-      for (const { p, time, name, size } of paths) {
+      for (const { p, time } of paths) {
         const done = eased(clamp((q - time[0]) / (time[1] - time[0])))
         p.style.strokeDashoffset = String(1 - done)
         p.style.opacity = done > 0 ? '1' : '0'
-        if (name.startsWith('walk') && q >= time[0]) {
-          walking = true
-          const at = p.getPointAtLength(done * size)
-          walker.style.transform = `translate(${at.x * cell}px, ${at.y * cell}px) translate(-50%, -50%)`
-        }
       }
       for (const { l, from } of labels) l.toggleAttribute('data-off', q < from)
-      walker.toggleAttribute('data-on', walking)
     }
   }, [])
   useScene(ref, measure)
@@ -97,14 +109,13 @@ export default function Graph({ lang }: { lang: Lang }) {
             <path key={k} data-line={k} d={d} pathLength={1} />
           ))}
           {Object.entries(v.walk).map(([k, d]) => (
-            <path key={`walk-${k}`} className="walk" data-line={`walk-${k}`} d={d} pathLength={1} />
+            <path key={`walk-${k}`} className={`walk walk-${k}`} d={d} pathLength={1} />
           ))}
         </svg>
       ))}
-      <span className="walker" aria-hidden="true" />
-      {(['answers', 'call', 'mail', 'photo', 'note', 'chat'] as const).map((k) => (
+      {(['answers', 'call', 'mail', 'chat', 'note'] as const).map((k) => (
         <span key={k} className={`kind kind-${k}`} data-label={k} aria-hidden="true">
-          {k === 'answers' ? t.links.answers : t.links.part}
+          {k === 'answers' ? t.links.answers : k === 'note' ? t.links.derived : t.links.part}
         </span>
       ))}
       <div className="project">

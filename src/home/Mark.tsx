@@ -3,7 +3,7 @@ import { platforms } from '@/brand/platforms'
 
 // Logos are files (public/assets/logos), each with its own shape and colours. Apple's own apps and
 // plain things such as a PDF have no logo here: they get a Knode pictogram, and their name.
-const pictograms = {
+export const pictograms = {
   mail: icons.mail,
   messages: icons.chat,
   contacts:
@@ -61,7 +61,7 @@ export default function Mark({ id, lazy, drawn }: { id: MarkId; lazy?: boolean; 
     const own = id in pictograms
     return (
       <span className="mark mark-drawn" aria-hidden="true">
-        <svg viewBox={own ? '0 0 7 7' : '0 0 14 14'}>
+        <svg viewBox={own ? '0 0 7 7' : '0 0 14 14'} className={own ? 'mark-own' : undefined}>
           <path
             d={
               own

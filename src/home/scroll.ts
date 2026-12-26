@@ -4,6 +4,9 @@ import { useEffect, type RefObject } from 'react'
  *  movement. home.css asks the same question. */
 export const MOVES = '(prefers-reduced-motion: no-preference) and (min-height: 600px)'
 
+/** When the AI starts to read, in screens since the scene of the file started to hold still. */
+export const READS = 1.02
+
 /** Calls `measure` when the layout changes and the function it returns once per frame of scroll,
  *  only while scenes may move. */
 export function useScene(

@@ -1,4 +1,5 @@
 import type { Lang } from '@/content/home'
+import Button from './Button'
 import Cta from './Cta'
 import FooterMark from './FooterMark'
 
@@ -7,6 +8,8 @@ const GH = 'https://github.com/knodemd'
 const text = {
   en: {
     title: ['Say it', 'once.'],
+    line: 'Every AI you allow remembers it.',
+    code: 'See the code',
     columns: [
       {
         title: 'Knode',
@@ -39,13 +42,14 @@ const text = {
         links: [
           ['Licences', '/licenses'],
           ['oss@knode.md', 'mailto:oss@knode.md'],
-          ['Español', '/es/'],
         ],
       },
     ],
   },
   es: {
     title: ['Cuéntalo', 'una vez.'],
+    line: 'Y lo recordarán todas las IA que autorices.',
+    code: 'Ver el código',
     columns: [
       {
         title: 'Knode',
@@ -78,7 +82,6 @@ const text = {
         links: [
           ['Licencias', '/licenses'],
           ['oss@knode.md', 'mailto:oss@knode.md'],
-          ['English', '/'],
         ],
       },
     ],
@@ -89,15 +92,21 @@ export default function Footer({ lang }: { lang: Lang }) {
   const t = text[lang]
   return (
     <footer className="site-footer" data-tone="deep">
-      <div className="site-footer-say">
-        <p className="site-footer-title">
-          {t.title.map((part) => (
-            <span key={part}>{part} </span>
-          ))}
-        </p>
-        <Cta lang={lang} />
-      </div>
-      <div className="site-footer-links">
+      <div className="site-footer-blocks">
+        <div className="site-footer-say">
+          <p className="site-footer-title">
+            {t.title.map((part) => (
+              <span key={part}>{part} </span>
+            ))}
+          </p>
+          <div>
+            <p>{t.line}</p>
+            <div className="site-footer-actions">
+              <Cta lang={lang} ink />
+              <Button href={`${GH}/knode`}>{t.code}</Button>
+            </div>
+          </div>
+        </div>
         {t.columns.map((col) => (
           <nav key={col.title} aria-label={col.title}>
             <h2>{col.title}</h2>

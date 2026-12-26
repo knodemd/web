@@ -3,14 +3,6 @@ import Layout from '@/components/Layout'
 import type { Lang } from '@/content/home'
 import { parse, type Page } from '@/pages'
 
-/** The pages with a translation, and where it is. */
-const translated: Partial<Record<Page, string>> = {
-  home: '/es/',
-  es: '/',
-  install: '/es/install',
-  'es/install': '/install',
-}
-
 export default function App({
   page,
   View,
@@ -20,7 +12,7 @@ export default function App({
 }) {
   const { lang, slug } = parse(page)
   return (
-    <Layout lang={lang} other={translated[page] ?? '/es/'}>
+    <Layout lang={lang}>
       <View lang={lang} slug={slug} />
     </Layout>
   )

@@ -1,22 +1,20 @@
 import { useState } from 'react'
-import { AIS, home, startAccess, type Lang } from '@/content/home'
-import Mark, { type MarkId } from './Mark'
+import { AIS, home, type Lang } from '@/content/home'
+import Mark from './Mark'
 import Stepped from './Stepped'
-import Switch from './Switch'
 
-const marks: MarkId[] = ['claude', 'codex', 'cursor']
-
-/** Your spaces on one side, what the AI gets on the other. Closing a space takes it out of the
- *  second one without a trace, and its part of the answer goes with it. */
+/** A board: an AI in each row, a space in each column. Open spaces that are side by side join into
+ *  one piece. The card next to it is what the AI of the chosen row gets: closing a space takes it
+ *  out without a trace, and its part of the answer goes with it. */
 export default function Access({ lang }: { lang: Lang }) {
   const t = home[lang].access
   const [ai, setAi] = useState(0)
-  const [access, setAccess] = useState(startAccess)
+  const [access, setAccess] = useState(() => AIS.map((x) => x.reads))
   const mine = access[ai]!
-  const toggle = (space: number) =>
-    setAccess((now) =>
-      now.map((row, a) => (a === ai ? row.map((v, s) => (s === space ? !v : v)) : row)),
-    )
+  const toggle = (row: number, space: number) => {
+    setAi(row)
+    setAccess((now) => now.map((r, a) => (a === row ? r.map((v, s) => (s === space ? !v : v)) : r)))
+  }
   // An open space takes the next free place; a closed one leaves from where it was.
   const place = (i: number) => mine.slice(0, i).filter(Boolean).length
   const rest = (i: number) => ({ '--at': place(i) }) as React.CSSProperties
@@ -29,38 +27,53 @@ export default function Access({ lang }: { lang: Lang }) {
           <Stepped id="h-access" lines={t.title} />
           <p className="lead">{t.text}</p>
         </div>
-        <div className="access-yours">
-          <div className="pills" role="group" aria-label={t.pick}>
-            <span className="pill" style={{ transform: `translateX(${ai * 100}%)` }} />
-            {AIS.map((name, i) => (
-              <button key={name} type="button" aria-pressed={i === ai} onClick={() => setAi(i)}>
-                {name}
-              </button>
+        <div className="board">
+          <div className="board-top" aria-hidden="true">
+            {t.spaces.map((space) => (
+              <b key={space.name}>{space.name}</b>
             ))}
           </div>
           <ul>
-            {t.spaces.map((space, i) => (
-              <li key={space.name} data-on={mine[i] || undefined}>
-                <div>
-                  <b>{space.name}</b>
-                  <span>{space.holds}</span>
-                </div>
-                <span aria-hidden="true">{mine[i] ? t.on : t.off}</span>
-                <Switch
-                  on={mine[i]!}
-                  label={`${AIS[ai]}, ${space.name}`}
-                  onChange={() => toggle(i)}
-                />
+            {AIS.map((x, row) => (
+              <li key={x.name} data-on={row === ai || undefined}>
+                <button type="button" aria-pressed={row === ai} onClick={() => setAi(row)}>
+                  <Mark id={x.mark} drawn />
+                  <b>{x.name}</b>
+                </button>
+                {t.spaces.map((space, i) => {
+                  const on = access[row]![i]!
+                  return (
+                    <button
+                      key={space.name}
+                      type="button"
+                      role="switch"
+                      aria-checked={on}
+                      aria-label={`${x.name}, ${space.name}`}
+                      className="cell"
+                      data-before={(on && access[row]![i - 1]) || undefined}
+                      data-after={(on && access[row]![i + 1]) || undefined}
+                      onClick={() => toggle(row, i)}
+                    >
+                      <svg viewBox="0 0 14 14" aria-hidden="true">
+                        <path d="M3 7.400l2.700 2.700L11 4.600" />
+                      </svg>
+                    </button>
+                  )
+                })}
               </li>
             ))}
           </ul>
+          <p>
+            <Mark id="mcp" drawn />
+            {t.others}
+          </p>
         </div>
         <div className="access-sees">
           <h3 className="stack">
-            {AIS.map((name, i) => (
-              <span key={name} data-on={i === ai || undefined} aria-hidden={i !== ai}>
-                <Mark id={marks[i]!} />
-                {t.sees.replace('*', name)}
+            {AIS.map((x, i) => (
+              <span key={x.name} data-on={i === ai || undefined} aria-hidden={i !== ai}>
+                <Mark id={x.mark} drawn />
+                {t.sees.replace('*', x.name)}
               </span>
             ))}
           </h3>
@@ -72,7 +85,8 @@ export default function Access({ lang }: { lang: Lang }) {
                 aria-hidden={!mine[i]}
                 style={rest(i)}
               >
-                {space.name}
+                <b>{space.name}</b>
+                <span>{space.holds}</span>
               </li>
             ))}
             <li className="sees-none" data-on={!open || undefined} aria-hidden={open}>

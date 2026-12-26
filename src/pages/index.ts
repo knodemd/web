@@ -5,8 +5,6 @@ import type { Lang } from '@/content/home'
 // A docs page is 'docs' plus its slug: 'docs', 'docs/install'.
 export type Page =
   | 'home'
-  | 'es'
-  | 'es/install'
   | 'changelog'
   | 'brand'
   | 'developers'
@@ -33,12 +31,11 @@ export const load = {
   'not-found': () => import('./NotFoundPage'),
 } satisfies Record<string, () => Promise<unknown>>
 
-/** The page, its language and what comes after its name: 'docs/install' is 'install' of 'docs'. */
+/** The page, its language (the site is in English; the texts of the home page and of the install
+ *  page are also written in Spanish) and what comes after its name: 'docs/install' is 'install' of 'docs'. */
 export function parse(page: Page) {
-  if (page === 'es') return { name: 'home', lang: 'es', slug: '' } as const
-  const lang: Lang = page.startsWith('es/') ? 'es' : 'en'
-  const [name, ...rest] = page.replace(/^es\//, '').split('/')
-  return { name: name as keyof typeof load, lang, slug: rest.join('/') }
+  const [name, ...rest] = page.split('/')
+  return { name: name as keyof typeof load, lang: 'en' as Lang, slug: rest.join('/') }
 }
 
 export const view = async (page: Page) => ((await load[parse(page).name]()) as View).default

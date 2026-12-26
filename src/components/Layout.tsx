@@ -4,16 +4,7 @@ import { reveal } from '@/motion'
 import Footer from './Footer'
 import Navbar from './Navbar'
 
-/** `other` is this page in the other language, or its home page when there is no translation. */
-export default function Layout({
-  lang,
-  other,
-  children,
-}: {
-  lang: Lang
-  other: string
-  children: ReactNode
-}) {
+export default function Layout({ lang, children }: { lang: Lang; children: ReactNode }) {
   useEffect(reveal, [])
   useEffect(() => {
     document.documentElement.lang = lang
@@ -27,7 +18,7 @@ export default function Layout({
       >
         {lang === 'es' ? 'Saltar al contenido' : 'Skip to content'}
       </a>
-      <Navbar lang={lang} other={other} />
+      <Navbar lang={lang} />
       <main id="main">{children}</main>
       <Footer lang={lang} />
     </>
