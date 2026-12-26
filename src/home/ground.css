@@ -1,0 +1,95 @@
+/* What every section stands on: the quiet grid, and, where the colour changes, an edge of joined
+   cells with which it comes up over the one before. Both are masks, so they take its colour. */
+.home {
+  --cells: 28px;
+}
+.ground {
+  position: relative;
+  /* `start` is also the name of a Tailwind utility that moves things */
+  inset: auto;
+  isolation: isolate;
+}
+.ground::before,
+.memory-stage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background: var(--grain, rgb(255 255 255 / 0.13));
+  mask:
+    url('/assets/cells/field.svg') 50% 0 / calc(var(--cells) * 36) calc(var(--cells) * 24),
+    var(--fade, linear-gradient(#000, rgb(0 0 0 / 0.3) 40%, rgb(0 0 0 / 0.3) 60%, #000));
+  mask-composite: intersect;
+}
+:is(.hero-home, .stays) {
+  --grain: rgb(21 17 47 / 0.2);
+}
+:is(.access, .start, .open, .faq) {
+  --grain: rgb(255 255 255 / 0.1);
+}
+@media (prefers-color-scheme: light) {
+  :is(.access, .start, .open, .faq) {
+    --grain: rgb(67 56 202 / 0.2);
+  }
+}
+.hero-home::before {
+  --cells: var(--g);
+  mask-position:
+    50% 72px,
+    0 0;
+}
+.hero-home {
+  /* clear behind the words */
+  --fade: radial-gradient(
+    ellipse calc(var(--g) * 27) calc(var(--g) * 14) at 50% calc(72px + var(--g) * 7),
+    rgb(0 0 0 / 0.12) 55%,
+    #000
+  );
+}
+.edge::after {
+  content: '';
+  position: absolute;
+  inset: calc(var(--cells) * -5 + 1px) 0 auto;
+  z-index: -1;
+  height: calc(var(--cells) * 5);
+  pointer-events: none;
+  background: var(--of);
+  mask: url('/assets/cells/edge.svg') calc(50% + var(--shift, 0) * var(--cells)) 0 /
+    calc(var(--cells) * 48) 100%;
+}
+.connect {
+  --shift: 9;
+}
+.access {
+  --shift: 22;
+}
+.stays {
+  --shift: 40;
+}
+.goes {
+  --shift: 31;
+}
+.start {
+  --shift: 14;
+}
+@media (max-width: 900px) {
+  .home {
+    --cells: 18px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* the edge grows out of its own section as it comes in */
+    .edge::after {
+      animation: grow linear both;
+      animation-timeline: view();
+      animation-range: cover 14% cover 48%;
+    }
+  }
+}
+@keyframes grow {
+  from {
+    transform: translateY(100%);
+  }
+}

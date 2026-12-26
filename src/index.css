@@ -2,7 +2,8 @@
 
 /* Knode, knode.md. Three inks, two in-house typefaces, one rule: square cells,
    every corner rounded by half a cell. Fonts are served from this site, so
-   loading a page sends the visitor's address to no one else. */
+   loading a page sends the visitor's address to no one else. Geist and Geist Mono carry only the
+   letters of western Europe, arrows and, the second, the lines that draw trees. */
 @font-face {
   font-family: 'Knode Block';
   font-display: swap;
@@ -26,30 +27,29 @@
   src: url('/assets/fonts/GeistMono.woff2') format('woff2');
 }
 
-/* On paper the symbol and accents are ink: indigo is never small on paper. */
+/* Everything is on the violet side: deep grounds in the dark, tinted ones in the light, where the
+   symbol and accents take a deeper indigo that can be read. */
 :root {
-  --bg: #0b0b14;
-  --fg: #f3f2ee;
-  --muted: #a3a2ba;
-  --line: #24243b;
-  --panel: #11111c;
+  --bg: #17123a;
+  --fg: #eceeff;
+  --muted: #b7b4e4;
+  --line: #393278;
+  --panel: #231d57;
   --mark: #818cf8;
   --accent: #818cf8;
   --on-accent: #0b0b14;
-  --field-opacity: 0.12;
   color-scheme: dark;
 }
 @media (prefers-color-scheme: light) {
   :root {
-    --bg: #f3f2ee;
-    --fg: #0b0b14;
-    --muted: #5e5d73;
-    --line: #dad8e2;
-    --panel: #ffffff;
-    --mark: #0b0b14;
-    --accent: #0b0b14;
-    --on-accent: #f3f2ee;
-    --field-opacity: 0.22;
+    --bg: #dbdfff;
+    --fg: #17123a;
+    --muted: #453f7d;
+    --line: #b3bbf5;
+    --panel: #eaecff;
+    --mark: #4f46e5;
+    --accent: #4338ca;
+    --on-accent: #ffffff;
     color-scheme: light;
   }
 }
@@ -73,9 +73,13 @@
 }
 
 html {
-  scroll-behavior: smooth;
   scroll-padding-top: 5rem;
   -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+/* a long page of the docs would take too long to go by */
+html:has(.home) {
+  scroll-behavior: smooth;
 }
 body {
   background: var(--bg);
@@ -85,111 +89,341 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-/* An almost-solid ink surface keeps the navigation crisp without a frosted strip. A flat
-   1px line appears once content scrolls underneath. */
+/* The bar floats over the page with the colour of what is under it. It has no edge until content
+   goes by. */
 .site-header {
-  background: color-mix(in srgb, var(--bg) 94%, transparent);
-  backdrop-filter: blur(6px);
-  border-bottom: 1px solid transparent;
-  transition: border-color 300ms ease;
+  height: 72px;
+  padding: 8px max(12px, env(safe-area-inset-right)) 0 max(12px, env(safe-area-inset-left));
+  color: var(--fg);
+  pointer-events: none;
 }
-.site-header[data-scrolled] {
-  border-bottom-color: var(--line);
+.site-header > * {
+  pointer-events: auto;
+}
+.site-header[data-over]:not([data-open]) {
+  --accent: currentColor;
+  --mark: currentColor;
+}
+.site-header[data-over='indigo']:not([data-open]) {
+  --bg: #818cf8;
+  --fg: #15112f;
+  --muted: #221b52;
+  --line: rgb(21 17 47 / 0.4);
+}
+.site-header[data-over='deep']:not([data-open]) {
+  --bg: #17123a;
+  --fg: #eceeff;
+  --muted: #c3c1ef;
+  --line: #4a4391;
+}
+.site-header[data-over='violet']:not([data-open]) {
+  --bg: #4338ca;
+  --fg: #fff;
+  --muted: #dcdcff;
+  --line: rgb(255 255 255 / 0.4);
+}
+.site-header[data-over='tint']:not([data-open]) {
+  --bg: #1e1948;
+  --mark: #818cf8;
+}
+@media (prefers-color-scheme: light) {
+  .site-header[data-over='tint']:not([data-open]) {
+    --bg: #c9cfff;
+    --mark: #4f46e5;
+  }
+}
+/* two sections side by side: the bar is cut where they are */
+.site-header[data-over='split']:not([data-open]) {
+  --bg: #17123a;
+  --fg: #eceeff;
+  --muted: #c3c1ef;
+  --line: #4a4391;
 }
 
-.principles-heading {
-  display: flex;
+.site-bar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
   gap: 24px;
+  max-width: 1200px;
+  height: 60px;
+  margin-inline: auto;
+  padding-inline: 24px 10px;
+  border-radius: 18px;
+  transition:
+    background-color 220ms ease,
+    box-shadow 220ms ease;
 }
-.principles-heading::after {
-  content: '';
-  height: 1px;
-  flex: 1;
-  background: var(--line);
-  transform-origin: left;
+.site-header:is([data-scrolled], [data-open]) .site-bar {
+  background: var(--bg);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--fg) 14%, transparent),
+    0 10px 30px -12px rgb(11 8 40 / 0.35);
 }
-.principle-card {
-  position: relative;
-  overflow: hidden;
-  transition: border-color 250ms ease;
+.site-home {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-height: 44px;
 }
-.principle-card::before {
-  content: '';
+.site-links {
+  display: flex;
+  gap: clamp(18px, 2.1vw, 32px);
+  white-space: nowrap;
+}
+.site-header nav a {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--muted);
+  transition: color 150ms ease;
+}
+.site-side {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 22px;
+}
+.site-cta,
+.site-menu {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 16px;
+  border-radius: 11px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 160ms var(--ease-out);
+}
+.site-cta {
+  background: var(--fg);
+  color: var(--bg);
+}
+.site-menu {
+  display: none;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.site-cta:active,
+.site-menu:active {
+  transform: scale(0.97);
+}
+.site-panel {
   position: absolute;
-  top: 0;
-  left: 28px;
-  right: 28px;
-  height: 2px;
-  background: var(--color-indigo);
-  opacity: 0.65;
-  transform-origin: left;
+  inset: calc(100% + 4px) 12px auto;
+  display: grid;
+  padding: 8px 24px 16px;
+  border-radius: 18px;
+  box-shadow: inset 0 0 0 1px var(--line);
+  background: var(--bg);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition:
+    opacity 150ms ease,
+    transform 150ms ease,
+    visibility 0s 150ms;
 }
-.principle-card:hover {
-  border-color: color-mix(in srgb, var(--color-indigo) 45%, var(--line));
+.site-header[data-open] .site-panel {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 200ms ease,
+    transform 240ms var(--ease-out);
+}
+.site-panel a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  border-top: 1px solid var(--line);
+  color: var(--fg) !important;
+}
+.site-panel a:first-child {
+  border-top: 0;
+}
+@media (hover: hover) and (pointer: fine) {
+  .site-header nav a:hover {
+    color: var(--fg);
+  }
+}
+@media (min-width: 1081px) {
+  .site-panel {
+    display: none;
+  }
+}
+@media (max-width: 1080px) {
+  .site-bar {
+    grid-template-columns: 1fr auto;
+    padding-left: 14px;
+  }
+  .site-links {
+    display: none;
+  }
+  .site-side {
+    gap: 10px;
+  }
+  .site-menu {
+    display: inline-flex;
+  }
+}
+@media (max-width: 480px) {
+  .site-cta {
+    display: none;
+  }
 }
 
-/* Keep the code field quiet behind the copy and visible in the hero's open space. */
-.ascii-field {
+.site-footer {
+  --fg: #eceeff;
+  --muted: #b7b4e4;
+  --mark: #818cf8;
+  --accent: #818cf8;
+  --on-accent: #0b0b14;
+  --line: rgb(255 255 255 / 0.14);
+  position: relative;
+  background: #17123a;
+  color: var(--fg);
+}
+/* It is the last chapter of every page, and it begins like one. */
+main + .site-footer::after {
+  content: '';
+  position: absolute;
+  inset: calc(28px * -5 + 1px) 0 auto;
+  height: calc(28px * 5);
+  pointer-events: none;
+  background: #17123a;
+  mask: url('/assets/cells/edge.svg') 50% 0 / calc(28px * 48) 100%;
+}
+.site-footer {
+  --wide: min(100% - 48px - env(safe-area-inset-left) - env(safe-area-inset-right), 1720px);
+}
+/* the quiet grid of the home page goes on under it */
+.site-footer::before {
+  content: '';
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
   pointer-events: none;
-  mask-image:
-    linear-gradient(to right, rgb(0 0 0 / 0.12), rgb(0 0 0 / 0.4) 48%, #000 85%),
-    linear-gradient(to bottom, #000 45%, rgb(0 0 0 / 0.8) 65%, rgb(0 0 0 / 0.3) 85%, transparent);
-  mask-composite: intersect;
+  background: rgb(255 255 255 / 0.1);
+  mask: url('/assets/cells/field.svg') 50% 0 / calc(28px * 36) calc(28px * 24);
 }
-.field {
-  mask-image: linear-gradient(to bottom, #000, transparent);
+.site-footer > * {
+  position: relative;
 }
-[data-ascii-ready] > .field {
-  visibility: hidden;
+/* blocks on the two sides of the logo: what to do, and where to go */
+.site-footer-blocks {
+  display: grid;
+  grid-template-columns: minmax(0, 2.1fr) repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  width: var(--wide);
+  margin-inline: auto;
+  padding-block: clamp(64px, 10vh, 104px) clamp(32px, 5vh, 56px);
 }
-@media (max-width: 640px) {
-  .ascii-field {
-    mask-image: linear-gradient(to bottom, transparent 20%, #000 55%, transparent);
+.site-footer-say,
+.site-footer nav {
+  border-radius: 28px;
+}
+.site-footer-say {
+  --fg: #15112f;
+  --line: rgb(21 17 47 / 0.55);
+  grid-row: span 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 48px;
+  padding: clamp(28px, 3vw, 48px);
+  background: #818cf8;
+  color: var(--fg);
+}
+.site-footer-title {
+  font: 400 clamp(40px, 6.1vw, 104px) / 1.08 var(--font-block);
+  text-transform: uppercase;
+}
+.site-footer-title span {
+  display: block;
+  width: max-content;
+}
+.site-footer-title span + span {
+  margin-left: 1.15em;
+}
+.site-footer-say > div > p {
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+.site-footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+.site-footer nav {
+  padding: 26px 28px 22px;
+  background: #251f60;
+}
+.site-footer h2 {
+  font-size: 17px;
+  font-weight: 600;
+}
+.site-footer ul {
+  display: grid;
+  margin-top: 10px;
+}
+.site-footer li a {
+  display: block;
+  padding-block: 5px;
+}
+/* the logo runs from one side of the page to the other */
+.footer-mark {
+  display: block;
+  width: var(--wide);
+  margin-inline: auto;
+  padding-bottom: max(28px, env(safe-area-inset-bottom));
+  overflow: visible;
+}
+.footer-symbol {
+  fill: var(--mark);
+}
+.footer-word {
+  fill: var(--fg);
+}
+.site-footer {
+  overflow-x: clip;
+}
+@media (max-width: 900px) {
+  .site-footer-blocks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .site-footer-say {
+    grid-column: 1 / -1;
+  }
+  .site-footer-title {
+    font-size: min(calc((100vw - 104px) / 8.2), 84px);
+  }
+  .site-footer nav {
+    padding: 20px 20px 16px;
+    border-radius: 22px;
+  }
+  .site-footer li a {
+    padding-block: 9px;
+  }
+  main + .site-footer::after {
+    inset: calc(18px * -5 + 1px) 0 auto;
+    height: calc(18px * 5);
+    mask-size: calc(18px * 48) 100%;
   }
 }
-@keyframes field-scroll-fade {
-  from {
-    opacity: 1;
-  }
-  to {
-    opacity: 0;
-  }
-}
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .ascii-field {
-      animation: field-scroll-fade linear both;
-      animation-timeline: view();
-      animation-range: exit 0% exit 100%;
-    }
-  }
-}
+
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
   border-radius: 4px;
 }
 
-/* "Naturally." is indigo on ink; on paper it is ink over an indigo band. */
-.highlight {
-  color: var(--color-indigo);
-}
-@media (prefers-color-scheme: light) {
-  .highlight {
-    color: var(--fg);
-    background: linear-gradient(transparent 62%, var(--color-indigo) 62%);
-  }
-}
-
-/* Links come in three kinds:
+/* Links come in two kinds:
    .link-text  inside running text: brighter and medium weight, indigo on hover
    .link-nav   navigation, footer and lists: muted, indigo on hover
-   .link-sign  the author's name in the footer: like the text around it, indigo on hover
    On paper indigo is never text, so indigo states there turn ink. */
 .link-text {
   color: var(--fg);
@@ -208,115 +442,9 @@ body {
 .link-nav:hover {
   color: var(--color-indigo);
 }
-.link-sign {
-  color: inherit;
-  text-decoration: none;
-  transition: color 0.15s;
-}
-.link-sign:hover {
-  color: var(--color-indigo);
-}
 @media (prefers-color-scheme: light) {
   .link-text:hover,
-  .link-nav:hover,
-  .link-sign:hover {
-    color: var(--fg);
-    text-decoration: underline;
-    text-decoration-color: var(--color-indigo);
-    text-underline-offset: 3px;
-  }
-}
-
-/* The handbook: Markdown rendered in the site's type. */
-.prose {
-  max-width: 44em;
-  color: var(--fg);
-  font-size: 17px;
-  line-height: 1.7;
-}
-.prose > * + * {
-  margin-top: 1.1em;
-}
-.prose h2 {
-  margin-top: 2.2em;
-  font: 400 22px/1.2 var(--font-block);
-  text-transform: uppercase;
-}
-.prose h3 {
-  margin-top: 1.8em;
-  font-size: 19px;
-  font-weight: 600;
-}
-.prose p,
-.prose li {
-  color: var(--muted);
-}
-.prose strong {
-  color: var(--fg);
-  font-weight: 600;
-}
-.prose a {
-  color: var(--fg);
-  font-weight: 500;
-  text-decoration: none;
-  transition: color 0.15s;
-}
-.prose a:hover {
-  color: var(--color-indigo);
-}
-.prose ul,
-.prose ol {
-  padding-left: 1.3em;
-}
-.prose ul {
-  list-style: disc;
-}
-.prose ol {
-  list-style: decimal;
-}
-.prose li::marker {
-  color: var(--color-indigo);
-}
-.prose li + li {
-  margin-top: 0.4em;
-}
-.prose code {
-  font: 0.88em var(--font-mono);
-  color: var(--fg);
-}
-.prose pre {
-  overflow-x: auto;
-  padding: 16px 18px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--panel);
-}
-.prose table {
-  display: block;
-  overflow-x: auto;
-  border-collapse: collapse;
-  font-size: 15px;
-}
-.prose th,
-.prose td {
-  padding: 10px 14px;
-  border-bottom: 1px solid var(--line);
-  text-align: left;
-  vertical-align: top;
-}
-.prose th {
-  font: 400 12px/1.4 var(--font-line);
-  text-transform: uppercase;
-  color: var(--muted);
-}
-.prose td {
-  color: var(--muted);
-}
-.prose td:first-child {
-  color: var(--fg);
-}
-@media (prefers-color-scheme: light) {
-  .prose a:hover {
+  .link-nav:hover {
     color: var(--fg);
     text-decoration: underline;
     text-decoration-color: var(--color-indigo);
@@ -325,198 +453,78 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
+  html:has(.home) {
     scroll-behavior: auto;
   }
 }
 
-/* Motion. Calm and short: things arrive, they don't perform. Only transform and opacity move,
-   everything eases out, and with reduced motion nothing moves at all. The page reads the same
-   without JavaScript: only the scroll reveal needs it, and it hides nothing until it runs. */
+/* Calm and short: things arrive, they don't perform. Only transform and opacity move, everything
+   eases out, and with reduced motion nothing moves at all. */
 :root {
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-}
-@keyframes ink {
-  from {
-    color: var(--fg);
-  }
-}
-@keyframes band {
-  from {
-    background-size: 0% 100%;
-  }
-}
-@keyframes field-in {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-}
-@keyframes drift {
-  to {
-    translate: 0 48px;
-  }
-}
-@keyframes flow {
-  to {
-    background-position-x: 8px;
-  }
-}
-@keyframes pulse {
-  from {
-    opacity: 0.6;
-    transform: scale(1);
-  }
-  to {
-    opacity: 0;
-    transform: scale(2.6);
-  }
-}
-@keyframes pop {
-  from {
-    opacity: 0;
-    transform: scale(0.8);
-  }
-}
-
-/* The live version in the roadmap: an indigo dot with a slow ring. */
-.now-dot {
-  position: relative;
-  display: inline-block;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--color-indigo);
-}
-.now-dot::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: inherit;
-  opacity: 0;
-}
-
-/* The connections in "How it works": a row of dots, half a cell round, under the label. */
-.flow {
-  display: grid;
-  justify-items: center;
-  gap: 8px;
-}
-.flow::after {
-  content: '';
-  display: none;
-  width: 48px;
-  height: 4px;
-  background: radial-gradient(circle, var(--color-indigo) 1.5px, transparent 2px) 0 50% / 8px 4px
-    repeat-x;
-}
-@media (min-width: 768px) {
-  .flow::after {
-    display: block;
-  }
-}
-
 @media (prefers-reduced-motion: no-preference) {
-  .principle-icon {
-    transition: translate 400ms var(--ease-out);
-  }
-  .principle-card:hover .principle-icon {
-    translate: 0 -4px;
-  }
-  html[data-motion] .principles-heading::after,
-  html[data-motion] .principle-card::before {
-    transition: transform 900ms var(--ease-out) var(--delay, 0ms);
-  }
-  /* The cards rise in with the shared scroll reveal; keep their hover border transition too. */
-  html[data-motion] .principle-card[data-reveal] {
-    transition:
-      opacity 0.6s ease var(--delay, 0ms),
-      transform 0.8s var(--ease-out) var(--delay, 0ms),
-      border-color 250ms ease;
-  }
-  html[data-motion] .principles-heading[data-reveal]:not([data-shown])::after,
-  html[data-motion] .principle-card[data-reveal]:not([data-shown])::before {
-    transform: scaleX(0);
-  }
-  /* The first screen of a page: eyebrow, headline, text and buttons, one after another. */
-  .hero > * {
-    animation: rise 0.8s var(--ease-out) both;
-  }
-  .hero > :nth-child(2) {
-    animation-delay: 70ms;
-  }
-  .hero > :nth-child(3) {
-    animation-delay: 180ms;
-  }
-  .hero > :nth-child(n + 4) {
-    animation-delay: 260ms;
-  }
-  /* then the highlight settles: indigo on ink, the band drawn under it on paper */
-  .hero .highlight {
-    animation: ink 0.9s ease 0.55s both;
-  }
-  .field {
-    animation: field-in 1.6s var(--ease-out) 0.2s both;
-  }
-  @supports (animation-timeline: scroll()) {
-    .field {
-      animation:
-        field-in 1.6s var(--ease-out) 0.2s both,
-        drift linear both;
-      animation-timeline: auto, scroll();
-      animation-range:
-        normal,
-        0 100vh;
-    }
-  }
-
-  /* Scroll reveal, set up by src/motion.ts once the page is interactive. */
-  html[data-motion] [data-reveal]:not([data-shown]) {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-  html[data-motion] [data-reveal] {
-    transition:
-      opacity 0.6s ease var(--delay, 0ms),
-      transform 0.8s var(--ease-out) var(--delay, 0ms);
-  }
-
-  .flow::after {
-    animation: flow 0.9s linear infinite;
-  }
-  .now-dot::after {
-    animation: pulse 2.4s var(--ease-out) infinite;
-  }
-  .pop {
-    animation: pop 0.3s var(--ease-out);
-  }
-
   /* Moving between pages: the bar stays, the page crossfades. */
   @view-transition {
     navigation: auto;
   }
-  header {
+  .site-header {
     view-transition-name: navbar;
   }
   ::view-transition-old(root),
   ::view-transition-new(root) {
-    animation-duration: 0.25s;
+    animation-duration: 0.2s;
   }
 }
-@media (prefers-color-scheme: light) {
-  .highlight {
-    background-repeat: no-repeat;
-  }
+
+/* A button that does something here, instead of going to a page. Its texts are one over the other,
+   so it keeps its size when it says what it did (src/site.ts). */
+.send,
+:is(.command, .prose-code) button {
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 160ms var(--ease-out);
 }
-@media (prefers-reduced-motion: no-preference) and (prefers-color-scheme: light) {
-  .hero .highlight {
-    animation: band 0.7s var(--ease-out) 0.55s both;
+:is(.send, :is(.command, .prose-code) button):active {
+  transform: scale(0.97);
+}
+:is(.send, :is(.command, .prose-code) button) > span {
+  grid-area: 1 / 1;
+  transition: opacity 150ms ease;
+}
+:is(.send, :is(.command, .prose-code) button) > span + span,
+[data-said] > span:first-child {
+  opacity: 0;
+}
+:is(.send, :is(.command, .prose-code) button)[data-said='done'] > span:nth-child(2),
+:is(.command, .prose-code) button[data-said='picked'] > span:nth-child(3) {
+  opacity: 1;
+}
+.send {
+  min-height: 48px;
+  padding-inline: 22px;
+  border-radius: 12px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1;
+}
+.send-ink {
+  background: #0b0b14;
+  color: #f3f2ee;
+}
+/* A phone cannot install the Mac app: there the page goes to the Mac. */
+.on-phone {
+  display: none;
+}
+@media (pointer: coarse) and (max-width: 900px) {
+  .on-phone {
+    display: inline-grid;
+  }
+  .on-computer {
+    display: none;
   }
 }

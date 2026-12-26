@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { fetchReleases, normalizeReleases } from './releases.mjs'
+import { canKeepOld, fetchReleases, normalizeReleases } from './releases.mjs'
 
 const release = (tag, date, extra = {}) => ({
   tag_name: tag,
@@ -64,4 +64,10 @@ test('fails a build on API errors rather than reporting a false empty history', 
     fetchReleases(async () => ({ ok: false, status: 403 }), ''),
     /403/,
   )
+})
+
+test('only a local build goes on with the releases it had', () => {
+  assert.equal(canKeepOld({}), true)
+  assert.equal(canKeepOld({ CI: 'true' }), false)
+  assert.equal(canKeepOld({ RELEASES_FILE: 'some.json' }), false)
 })
