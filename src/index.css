@@ -369,56 +369,14 @@ main:has(.home) + .site-footer::after {
   padding-bottom: max(28px, env(safe-area-inset-bottom));
   overflow: visible;
 }
-.footer-logo {
-  fill: #17123a;
-}
-.footer-piece {
+.footer-symbol {
   fill: var(--mark);
-  transform-box: fill-box;
-  transform-origin: center;
 }
 .footer-word {
   fill: var(--fg);
 }
 .site-footer {
   overflow-x: clip;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .footer-message {
-    --from: translate(-3px, -3px) rotate(-24deg);
-  }
-  .footer-photo {
-    --from: translate(1px, -4px) rotate(20deg);
-  }
-  .footer-call {
-    --from: translate(3px, -3px) rotate(-14deg);
-  }
-  .footer-chat {
-    --from: translate(-3px, -2px) rotate(16deg);
-  }
-  .footer-mail {
-    --from: translate(5px, -4px) rotate(18deg);
-  }
-  .footer-note {
-    --from: translate(6px, -2px) rotate(-20deg);
-  }
-  @supports (animation-timeline: view()) {
-    .site-footer {
-      view-timeline: --footer block;
-    }
-    /* it is whole when the page ends */
-    .footer-piece {
-      animation: gather linear both;
-      animation-timing-function: cubic-bezier(0.3, 0.1, 0.2, 1);
-      animation-timeline: --footer;
-      animation-range: entry calc(45% + var(--i) * 3%) entry calc(80% + var(--i) * 3%);
-    }
-  }
-}
-@keyframes gather {
-  from {
-    transform: var(--from);
-  }
 }
 @media (max-width: 900px) {
   .site-footer-blocks {

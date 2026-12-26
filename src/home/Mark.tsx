@@ -3,7 +3,7 @@ import { platforms } from '@/brand/platforms'
 
 // Logos are files (public/assets/logos), each with its own shape and colours. Apple's own apps and
 // plain things such as a PDF have no logo here: they get a Knode pictogram, and their name.
-export const pictograms = {
+const pictograms = {
   mail: icons.mail,
   messages: icons.chat,
   contacts:

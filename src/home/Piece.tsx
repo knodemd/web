@@ -3,9 +3,23 @@ import { home, type Lang, type PieceId } from '@/content/home'
 import Mark from './Mark'
 import { PIECES, shapes } from './shapes'
 
+// What each piece is linked to in the file, and where on its edge that is said, in cells.
+const links: Partial<
+  Record<PieceId, [kind: 'answers' | 'part' | 'derived', x: number, y: number][]>
+> = {
+  photo: [['part', 4, 3.35]],
+  call: [
+    ['answers', 3, 0.5],
+    ['part', 9, 1.6],
+  ],
+  chat: [['part', 4, 0]],
+  mail: [['part', 0, 4.4]],
+  note: [['derived', 0, 4.7]],
+}
+
 /** One thing you know, with the logo of where it comes from. Its font size is one cell, so
  *  everything in it is measured in cells. */
-export function Piece({ id, lang }: { id: PieceId; lang: Lang }) {
+export function Piece({ id, lang, linked }: { id: PieceId; lang: Lang; linked?: boolean }) {
   const s = shapes[id]
   const t = home[lang].pieces[id]
   return (
@@ -30,6 +44,16 @@ export function Piece({ id, lang }: { id: PieceId; lang: Lang }) {
       <span className="pc-mini">
         <Mark id={t.mark} drawn />
       </span>
+      {linked &&
+        links[id]?.map(([kind, x, y]) => (
+          <span
+            key={kind}
+            className={`kind kind-${kind}`}
+            style={{ left: `${x}em`, top: `${y}em` }}
+          >
+            <i>{home[lang].links[kind]}</i>
+          </span>
+        ))}
     </span>
   )
 }
@@ -56,7 +80,7 @@ export function Slot({
       data-block={at === 0 ? 'in' : undefined}
       style={{ '--i': PIECES.indexOf(id), ...style } as CSSProperties}
     >
-      <Piece id={id} lang={lang} />
+      <Piece id={id} lang={lang} linked={at === 2} />
     </span>
   )
 }

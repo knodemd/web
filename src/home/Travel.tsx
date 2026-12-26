@@ -159,13 +159,13 @@ export default function Travel({ act, lang }: { act: RefObject<HTMLElement | nul
       set('open', q > 0.34)
       set('project', q > 0.54)
       set('reads', q > READS)
-      set('swapped', q > 1.42)
-      // The answer comes when the light has run along the links, however fast the page goes by.
+      set('swapped', q > 1.34)
+      // The answer comes when what it reads has lit up, however fast the page goes by.
       if (!('reads' in root.dataset)) {
         clearTimeout(answer)
         answer = 0
         delete root.dataset.answered
-      } else if (!answer) answer = window.setTimeout(() => (root.dataset.answered = ''), 1240)
+      } else if (!answer) answer = window.setTimeout(() => (root.dataset.answered = ''), 980)
       set('kept', scrollY > plan.leaves)
     }
 
@@ -316,7 +316,7 @@ export default function Travel({ act, lang }: { act: RefObject<HTMLElement | nul
           >
             <div className="go-snap">
               <div className="go-lean">
-                <Piece id={id} lang={lang} />
+                <Piece id={id} lang={lang} linked />
               </div>
             </div>
           </div>

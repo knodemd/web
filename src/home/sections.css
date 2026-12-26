@@ -361,6 +361,7 @@
 }
 .board li {
   position: relative;
+  isolation: isolate;
   border-radius: 16px;
 }
 .board button {
@@ -403,7 +404,6 @@
   color: var(--on-open);
   transition:
     background-color 180ms ease,
-    border-radius 220ms var(--ease),
     transform 160ms var(--ease);
 }
 .access {
@@ -419,31 +419,45 @@
     background: #0f0b2b;
   }
 }
-.cell[aria-checked='true'] {
-  background: var(--open);
-}
-/* two open spaces side by side are one piece */
-.cell[data-before] {
-  border-start-start-radius: 0;
-  border-end-start-radius: 0;
-}
-.cell[data-after] {
-  border-start-end-radius: 0;
-  border-end-end-radius: 0;
-}
-.cell::after {
+/* The colour of an open space reaches under the one before it, so two side by side are one piece.
+   It flows out of a neighbour that is open and back into it, and grows in place without one. */
+.cell::before {
   content: '';
   position: absolute;
-  inset: 0 -9px 0 auto;
-  width: 10px;
+  z-index: 1;
+  inset: 0 -40px;
   background: var(--open);
+  clip-path: inset(20% calc(40px + (100% - 80px) * 0.26) round 12px);
   opacity: 0;
   pointer-events: none;
+  transition:
+    clip-path 300ms var(--ease),
+    opacity 120ms ease;
 }
-.cell[data-after]::after {
+.cell[data-after]::before {
+  clip-path: inset(0 0 0 calc(100% - 16px) round 16px);
+}
+.cell[data-before]::before {
+  clip-path: inset(0 calc(100% - 16px) 0 0 round 16px);
+}
+.cell:is([data-before], [data-after])::before {
+  transition:
+    clip-path 300ms var(--ease),
+    opacity 0s 300ms;
+}
+.cell[aria-checked='true']::before {
+  clip-path: inset(0 40px round 16px);
   opacity: 1;
+  transition:
+    clip-path 300ms var(--ease),
+    opacity 0s;
+}
+.cell[aria-checked='true'][data-before]::before {
+  clip-path: inset(0 40px 0 0 round 16px);
 }
 .cell svg {
+  position: relative;
+  z-index: 2;
   width: 26px;
   fill: none;
   stroke: currentColor;
@@ -1088,10 +1102,6 @@
   .board .mark {
     width: 28px;
     height: 28px;
-  }
-  .cell::after {
-    inset-inline-end: -7px;
-    width: 8px;
   }
   .access .wrap {
     gap: 22px;

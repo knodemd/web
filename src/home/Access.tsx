@@ -50,8 +50,8 @@ export default function Access({ lang }: { lang: Lang }) {
                       aria-checked={on}
                       aria-label={`${x.name}, ${space.name}`}
                       className="cell"
-                      data-before={(on && access[row]![i - 1]) || undefined}
-                      data-after={(on && access[row]![i + 1]) || undefined}
+                      data-before={access[row]![i - 1] || undefined}
+                      data-after={access[row]![i + 1] || undefined}
                       onClick={() => toggle(row, i)}
                     >
                       <svg viewBox="0 0 14 14" aria-hidden="true">
