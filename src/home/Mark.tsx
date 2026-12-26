@@ -54,8 +54,8 @@ const logoIds = [
 ] as const
 
 /** A logo on its own small light cell, the same everywhere, so each keeps its colours. The name is
- *  always written next to it, or in the text around it. `drawn` is the same logo on the Knode grid, in
- *  one flat colour and without a cell, for where it is part of a drawing. */
+ *  always written next to it, or in the text around it. `drawn` is the same logo drawn the Knode way,
+ *  in one flat colour and without a cell, for where it is part of a drawing. */
 export default function Mark({ id, lazy, drawn }: { id: MarkId; lazy?: boolean; drawn?: boolean }) {
   if (drawn) {
     const own = id in pictograms
