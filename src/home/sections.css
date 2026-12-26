@@ -211,7 +211,7 @@
 .tiles button:active {
   transform: scale(0.96);
 }
-.home :is(.connect, .open, .memory, .statement) :focus-visible {
+.home :is(.connect, .open-now, .memory, .statement) :focus-visible {
   outline-color: #fff;
 }
 @media (hover: hover) and (pointer: fine) {
@@ -615,59 +615,84 @@
   color: var(--muted);
 }
 
-/* Open, and what is still missing */
+/* Open, and what is still missing: two blocks of one height, like the rest of the pieces */
 .open {
-  --of: var(--violet);
+  --of: var(--tint);
   background: var(--of);
-  padding-block: var(--gap);
 }
 .open .wrap {
   display: grid;
-  gap: 72px;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 12px;
 }
-.open .head {
-  align-items: start;
+.open-now,
+.soon {
+  padding: clamp(28px, 3.4vw, 48px);
+  border-radius: 28px;
 }
-.home .open .lead {
+.open-now {
+  --fg: #fff;
+  display: flex;
+  flex-direction: column;
+  background: var(--violet);
+  color: #fff;
+}
+.home .open-now h2 {
+  font-size: min(var(--title), 3.15vw);
+}
+.home .open-now .lead {
+  margin-top: 28px;
   color: #dcdcff;
 }
 .links {
   display: flex;
   flex-wrap: wrap;
   gap: 12px 28px;
-  margin-top: 26px !important;
+  margin-top: auto !important;
+  padding-top: 32px;
 }
-.home .soon h3 {
-  margin-bottom: 20px;
-}
-.soon ul {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
+.soon {
+  --rule: rgb(255 255 255 / 0.16);
+  background: var(--deep);
+  color: #eceeff;
 }
 .soon li {
   display: grid;
-  align-content: start;
-  gap: 6px;
-  padding: 26px 28px 30px;
-  border-radius: 28px;
-  background: rgb(23 18 58 / 0.34);
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 2px 18px;
+  padding-block: 22px;
+  border-top: 1px solid var(--rule);
+}
+.home .soon h3 {
+  margin-bottom: 22px;
+}
+.soon li:last-child {
+  padding-bottom: 0;
+}
+.soon svg {
+  grid-row: 1 / 3;
+  width: 44px;
+  height: 44px;
+  padding: 11px;
+  border-radius: 12px;
+  background: var(--indigo);
+  color: var(--ink);
 }
 .soon b {
-  font-size: 21px;
+  font-size: 20px;
   font-weight: 600;
   line-height: 1.3;
   letter-spacing: -0.015em;
 }
 .soon span {
   line-height: 1.45;
-  color: #dcdcff;
+  color: #bfc6ff;
 }
 
 .faq {
   --of: var(--tint);
   background: var(--of);
-  padding-block: 24px var(--gap);
+  padding-block: var(--gap) calc(var(--gap) + 40px);
 }
 .faq .wrap {
   display: grid;
@@ -799,15 +824,11 @@
   .faq .wrap {
     grid-template-columns: minmax(0, 1fr);
   }
+  .home .open-now h2 {
+    font-size: calc((100vw - 48px - 56px) / 12.2);
+  }
   .head {
     gap: 14px;
-  }
-  .soon ul {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .soon li {
-    padding: 20px 22px 22px;
-    border-radius: 22px;
   }
   .ways {
     margin-top: 28px;
@@ -995,9 +1016,6 @@
   }
   .terminal {
     padding-left: 0;
-  }
-  .open .wrap {
-    gap: 40px;
   }
   .faq summary {
     font-size: 18px;

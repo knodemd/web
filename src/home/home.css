@@ -65,7 +65,7 @@
   }
 }
 /* A section on a dark ground, in either scheme. */
-.home :is(.memory, .statement, .connect, .open, .goes, .access-sees) {
+.home :is(.memory, .statement, .connect, .goes, .access-sees) {
   --fg: #eceeff;
   --muted: #bbb9ea;
   --rule: rgb(255 255 255 / 0.2);
@@ -282,6 +282,12 @@
   pointer-events: none;
   visibility: hidden;
 }
+/* as still as the screen, so what is on it does not shake against the scroll */
+.travel-view {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
 .go {
   position: absolute;
   top: 0;
@@ -291,7 +297,8 @@
 .act[data-live] .travel {
   visibility: visible;
 }
-.act[data-live] .slot .pc {
+.act[data-live] .slot:not([data-here]) .pc,
+.act[data-live] .go[data-home] {
   visibility: hidden;
 }
 .go-snap {
@@ -390,8 +397,7 @@
   border-color: color-mix(in srgb, var(--ink) 55%, transparent);
   color: var(--ink);
 }
-.hero-home :focus-visible,
-.end :focus-visible {
+.hero-home :focus-visible {
   outline-color: var(--ink);
 }
 .hero-text small {
@@ -545,40 +551,6 @@
   --ink: #0b0b14;
 }
 
-/* The end: the mark, put together once more, as wide as the page */
-.end {
-  --of: #818cf8;
-  background: var(--of);
-  color: #0b0b14;
-  /* the pieces come from outside: cut them at the sides and the foot, not the edge on top */
-  clip-path: inset(-160px 0 0);
-}
-.end .wrap {
-  display: grid;
-  justify-items: center;
-  gap: clamp(56px, 9vh, 96px);
-  padding-block: var(--gap) clamp(56px, 9vh, 96px);
-  text-align: center;
-}
-.end .wrap > :first-child {
-  position: relative;
-  z-index: 1;
-}
-.end h2 {
-  margin-bottom: 28px;
-}
-.end-mark {
-  position: relative;
-  width: 25em;
-  height: 10em;
-  font-size: min(46.08px, calc((100vw - 48px) / 25));
-}
-.end-mark svg {
-  position: absolute;
-  overflow: visible;
-  fill: #0b0b14;
-}
-
 /* Texts that take each other's place: all in one cell, so nothing around them moves. */
 .stack {
   display: grid;
@@ -629,7 +601,7 @@
   :is(.tile, .hero-ai) {
     animation: block-in 620ms var(--spring) calc(200ms + var(--i) * 60ms) both;
   }
-  :is(.hero-pieces, .go) .pc {
+  .hero-pieces .pc {
     animation: block-in 620ms var(--spring) calc(260ms + var(--i) * 60ms) both;
   }
   .js .stepped span {
@@ -637,49 +609,6 @@
   }
   .js .stepped:not([data-in]) span + span {
     transform: translateX(calc(var(--indent) * -1));
-  }
-  /* each piece comes home as the page goes down; where there are no scroll timelines, at once */
-  .end-message {
-    --from: translate(-9em, 2em) rotate(-24deg);
-  }
-  .end-photo {
-    --from: translate(-2em, 8em) rotate(20deg);
-  }
-  .end-call {
-    --from: translate(1em, 6em) rotate(-14deg);
-  }
-  .end-chat {
-    --from: translate(-7em, 5em) rotate(16deg);
-  }
-  .end-mail {
-    --from: translate(9em, 2em) rotate(18deg);
-  }
-  .end-note {
-    --from: translate(7em, 5em) rotate(-20deg);
-  }
-  .js .end-mark svg {
-    transition: transform 800ms var(--spring) calc(var(--i) * 55ms);
-  }
-  .js .end:not([data-in]) .end-mark svg {
-    transform: var(--from);
-  }
-  @supports (animation-timeline: view()) {
-    .end-mark {
-      view-timeline: --end block;
-    }
-    .js .end .end-mark svg {
-      transform: none;
-      transition: none;
-      animation: gather linear both;
-      animation-timing-function: cubic-bezier(0.3, 0.1, 0.2, 1);
-      animation-timeline: --end;
-      animation-range: cover calc(4% + var(--i) * 2%) cover calc(38% + var(--i) * 2%);
-    }
-  }
-}
-@keyframes gather {
-  from {
-    transform: var(--from);
   }
 }
 @keyframes write {
@@ -737,7 +666,7 @@
     --g: calc(100vw / 25);
     height: auto;
     min-height: 0;
-    padding-block: calc(72px + 28px) 116px;
+    padding-block: calc(72px + 28px) 48px;
   }
   .hero-home .wrap {
     gap: 18px;

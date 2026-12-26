@@ -1,11 +1,11 @@
-/* What every section stands on: the quiet grid, and an edge of cells with which it comes up over the
-   section before. Both are masks, so they take the colour of their section. */
+/* What every section stands on: the quiet grid, and, where the page changes chapter, an edge of
+   loose cells. Both are masks, so they take the colour of their section. */
 .home {
   --cells: 28px;
 }
 .ground {
   position: relative;
-  /* `start` and `end` are also names of Tailwind utilities that move things */
+  /* `start` is also the name of a Tailwind utility that moves things */
   inset: auto;
   isolation: isolate;
 }
@@ -22,14 +22,14 @@
     var(--fade, linear-gradient(#000, rgb(0 0 0 / 0.3) 40%, rgb(0 0 0 / 0.3) 60%, #000));
   mask-composite: intersect;
 }
-:is(.hero-home, .stays, .end) {
+:is(.hero-home, .stays) {
   --grain: rgb(21 17 47 / 0.2);
 }
-:is(.access, .start, .faq) {
+:is(.access, .start, .open, .faq) {
   --grain: rgb(255 255 255 / 0.1);
 }
 @media (prefers-color-scheme: light) {
-  :is(.access, .start, .faq) {
+  :is(.access, .start, .open, .faq) {
     --grain: rgb(67 56 202 / 0.2);
   }
 }
@@ -61,20 +61,8 @@
 .connect {
   --shift: 9;
 }
-.access {
-  --shift: 22;
-}
-.goes {
-  --shift: 31;
-}
 .start {
   --shift: 14;
-}
-.open {
-  --shift: 37;
-}
-.end {
-  --shift: 5;
 }
 @media (max-width: 900px) {
   .home {
@@ -83,7 +71,7 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    /* the edge grows out of its own section as it comes in */
+    /* the cells come out of their own section as it comes in */
     .edge::after {
       animation: grow linear both;
       animation-timeline: view();

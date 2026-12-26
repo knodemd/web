@@ -1,14 +1,13 @@
 import type { Lang } from '@/content/home'
-import { Logo } from './Logo'
+import Cta from './Cta'
+import FooterMark from './FooterMark'
 
 const GH = 'https://github.com/knodemd'
 
 const text = {
   en: {
-    home: '/',
-    label: 'Knode, home',
+    title: ['Say it', 'once.'],
     line: 'One memory for the AIs you allow, in a file that is yours.',
-    by: 'A project by',
     columns: [
       {
         title: 'Knode',
@@ -41,10 +40,8 @@ const text = {
     english: '',
   },
   es: {
-    home: '/es/',
-    label: 'Knode, inicio',
+    title: ['Cuéntalo', 'una vez.'],
     line: 'Una memoria para las IA que autorices, en un archivo que es tuyo.',
-    by: 'Un proyecto de',
     columns: [
       {
         title: 'Knode',
@@ -81,13 +78,16 @@ const text = {
 export default function Footer({ lang }: { lang: Lang }) {
   const t = text[lang]
   return (
-    <footer className="site-footer">
+    <footer className="site-footer" data-tone="deep">
       <div className="site-footer-top">
-        <div>
-          <a href={t.home} aria-label={t.label} className="inline-block text-fg">
-            <Logo className="h-5" />
-          </a>
+        <div className="site-footer-say">
+          <p className="site-footer-title">
+            {t.title.map((line) => (
+              <span key={line}>{line} </span>
+            ))}
+          </p>
           <p>{t.line}</p>
+          <Cta lang={lang} />
         </div>
         {t.columns.map((col) => (
           <nav key={col.title} aria-label={col.title}>
@@ -105,13 +105,6 @@ export default function Footer({ lang }: { lang: Lang }) {
         ))}
       </div>
       <div className="site-footer-end">
-        <span>
-          {t.by}{' '}
-          <a href="https://aaangelmartin.com" className="link-sign">
-            aaangelmartin
-          </a>
-          , 2026
-        </span>
         <a href="/licenses" className="link-nav">
           {t.licenses}
         </a>
@@ -120,6 +113,7 @@ export default function Footer({ lang }: { lang: Lang }) {
         </a>
         {t.english && <span>{t.english}</span>}
       </div>
+      <FooterMark />
     </footer>
   )
 }

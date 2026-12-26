@@ -1,6 +1,6 @@
+import { icons } from '@/brand/icons'
 import Access from '@/home/Access'
 import Connect from '@/home/Connect'
-import End from '@/home/End'
 import Journey from '@/home/Journey'
 import Stepped from '@/home/Stepped'
 import { home, type Lang } from '@/content/home'
@@ -8,6 +8,13 @@ import '@/home/home.css'
 import '@/home/memory.css'
 import '@/home/sections.css'
 import '@/home/ground.css'
+
+// iPhone, sync and teams, in the order of their texts. The set has no phone, so here is one.
+const soon = [
+  'M2 0h3a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1v-5a1 1 0 0 1 1-1ZM2.500 1a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h2a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5Z',
+  icons.cloud,
+  icons.people,
+]
 
 const SIZES = '(max-width: 900px) calc(100vw - 48px), 620px'
 const shot = (lang: Lang, mode: string) =>
@@ -25,7 +32,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
         {[t.leaves.stay, t.leaves.go].map((side, i) => (
           <section
             key={side.title}
-            className={`ground edge ${i ? 'goes' : 'stays'}`}
+            className={`ground ${i ? 'goes' : 'stays'}`}
             data-tone={i ? undefined : 'split'}
           >
             <h2>{side.title}</h2>
@@ -85,6 +92,36 @@ export default function HomePage({ lang }: { lang: Lang }) {
         </div>
       </section>
 
+      <section className="open ground" data-tone="tint" aria-labelledby="h-open">
+        <div className="wrap">
+          <div className="open-now">
+            <Stepped id="h-open" lines={t.open.title} />
+            <p className="lead">{t.open.text}</p>
+            <p className="links">
+              {t.open.links.map((l) => (
+                <a key={l.href} className="underlined" href={l.href}>
+                  {l.label}
+                </a>
+              ))}
+            </p>
+          </div>
+          <div className="soon">
+            <h3>{t.open.soon}</h3>
+            <ul>
+              {t.open.items.map((x, i) => (
+                <li key={x.title}>
+                  <svg viewBox="0 0 7 7" aria-hidden="true">
+                    <path d={soon[i]} fill="currentColor" fillRule="evenodd" />
+                  </svg>
+                  <b>{x.title}</b>
+                  <span>{x.text}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
       <section id="faq" className="faq ground" data-tone="tint" aria-labelledby="h-faq">
         <div className="wrap">
           <h2 id="h-faq">{t.faq.title}</h2>
@@ -104,37 +141,6 @@ export default function HomePage({ lang }: { lang: Lang }) {
           </div>
         </div>
       </section>
-
-      <section className="open ground edge" data-tone="violet" aria-labelledby="h-open">
-        <div className="wrap">
-          <div className="head">
-            <Stepped id="h-open" lines={t.open.title} />
-            <div>
-              <p className="lead">{t.open.text}</p>
-              <p className="links">
-                {t.open.links.map((l) => (
-                  <a key={l.href} className="underlined" href={l.href}>
-                    {l.label}
-                  </a>
-                ))}
-              </p>
-            </div>
-          </div>
-          <div className="soon">
-            <h3>{t.open.soon}</h3>
-            <ul>
-              {t.open.items.map((x) => (
-                <li key={x.title}>
-                  <b>{x.title}</b>
-                  <span>{x.text}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <End lang={lang} />
     </div>
   )
 }

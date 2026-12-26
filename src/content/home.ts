@@ -85,7 +85,6 @@ type Copy = {
     items: { title: string; text: string }[]
   }
   faq: { title: string; items: { q: string; a: string }[] }
-  end: string
 }
 
 export const home: Record<Lang, Copy> = {
@@ -300,7 +299,6 @@ export const home: Record<Lang, Copy> = {
         },
       ],
     },
-    end: 'Say it once.',
   },
   es: {
     meta: {
@@ -510,6 +508,5 @@ export const home: Record<Lang, Copy> = {
         { q: '¿Cómo se pronuncia?', a: 'Como «noud». La k no suena.' },
       ],
     },
-    end: 'Cuéntalo una vez.',
   },
 }

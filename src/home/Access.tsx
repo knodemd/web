@@ -23,7 +23,7 @@ export default function Access({ lang }: { lang: Lang }) {
   const open = mine.some(Boolean)
 
   return (
-    <section className="access ground edge" data-tone="tint" aria-labelledby="h-access">
+    <section className="access ground" data-tone="tint" aria-labelledby="h-access">
       <div className="wrap">
         <div className="head">
           <Stepped id="h-access" lines={t.title} />

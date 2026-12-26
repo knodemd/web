@@ -448,6 +448,7 @@
       transform 420ms var(--ease) 110ms,
       visibility 0s 110ms;
   }
+  .js .act[data-live]:not([data-named]) .head-file,
   .js .act[data-open] :is(.head-file, .file-name),
   .js .act:not([data-joined]) .file-name,
   .js .act:not([data-open]) .head-links,
@@ -509,6 +510,7 @@
       color 260ms ease calc(var(--i) * 40ms),
       opacity 260ms ease;
   }
+  .js .act[data-reads] .graph :is(.slot-mail, .slot-chat, .slot-note) .pc,
   .js .act[data-reads] :is(.go-mail, .go-chat, .go-note):not([data-away]) .pc {
     opacity: 0;
   }

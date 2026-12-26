@@ -1,6 +1,5 @@
 // Draws the two textures of the home page, both made of the brand's own cells: `field`, the quiet
-// grid behind every section, and `edge`, the row of cells in which one section comes up over the
-// one before. Both repeat without a seam. Run it only to change them: node scripts/cells.mjs
+// grid behind every section, and `edge`, the loose cells in which a section begins. Both repeat without a seam. Run it only to change them: node scripts/cells.mjs
 import { writeFileSync } from 'node:fs'
 
 // The same numbers every time, so the files do not change on their own.
@@ -14,17 +13,12 @@ function dice(seed) {
 const n = (v) => String(Math.round(v * 1000) / 1000)
 
 /** Cells joined into one outline: outer and inner corners rounded alike, as in the symbol. */
-function joined(on, w, h, open = false, r = 0.34) {
+function joined(on, w, h, r = 0.34) {
   const has = (x, y) => y >= 0 && y < h && on[y][(x + w) % w]
   let d = ''
   for (let y = 0; y < h; y++)
     for (let x = 0; x < w; x++) {
-      const [up, right, down, left] = [
-        has(x, y - 1),
-        has(x + 1, y),
-        (open && y === h - 1) || has(x, y + 1),
-        has(x - 1, y),
-      ]
+      const [up, right, down, left] = [has(x, y - 1), has(x + 1, y), has(x, y + 1), has(x - 1, y)]
       if (on[y][x]) {
         const [a, b, c, e] = [up || left, up || right, down || right, down || left].map((f) =>
           f ? 0 : r,
@@ -40,9 +34,9 @@ function joined(on, w, h, open = false, r = 0.34) {
         if (up && left && has(x - 1, y - 1)) d += `M${x} ${y}h${r}a${r} ${r} 0 0 0 ${-r} ${r}Z`
         if (up && right && has(x + 1, y - 1))
           d += `M${x + 1} ${y}v${r}a${r} ${r} 0 0 0 ${-r} ${-r}Z`
-        if (down && left && ((open && y === h - 1) || has(x - 1, y + 1)))
+        if (down && left && has(x - 1, y + 1))
           d += `M${x} ${y + 1}v${-r}a${r} ${r} 0 0 0 ${r} ${r}Z`
-        if (down && right && ((open && y === h - 1) || has(x + 1, y + 1)))
+        if (down && right && has(x + 1, y + 1))
           d += `M${x + 1} ${y + 1}h${-r}a${r} ${r} 0 0 0 ${r} ${-r}Z`
       }
     }
@@ -53,26 +47,16 @@ const svg = (w, h, body) =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w * 28}" height="${h * 28}">${body}</svg>\n`
 
 {
+  // The nearer to the section, the more cells: they come loose one by one, and none is joined.
   const [W, H] = [48, 5]
   const roll = dice(41)
-  const on = Array.from({ length: H }, () => Array(W).fill(false))
-  let level = 2
-  for (let x = 0; x < W; ) {
-    const run = 1 + Math.floor(roll() * 4)
-    let next = Math.floor(roll() * 4)
-    if (next === level) next = (next + 1) % 4
-    level = next
-    for (let i = 0; i < run && x < W; i++, x++)
-      for (let y = H - 1 - level; y < H; y++) on[y][x] = true
-  }
-  // A few cells ahead of the rest.
-  for (let i = 0; i < 9; i++) {
-    const x = Math.floor(roll() * W)
-    const tops = [x - 1, x, x + 1].map((c) => on.findIndex((row) => row[(c + W) % W]))
-    const y = Math.min(...tops) - 2
-    if (y >= 0) on[y][x] = true
-  }
-  writeFileSync('public/assets/cells/edge.svg', svg(W, H, `<path d="${joined(on, W, H, true)}"/>`))
+  const chance = [0.07, 0.2, 0.42, 0.68, 0.9]
+  let d = ''
+  for (let y = 0; y < H; y++)
+    for (let x = 0; x < W; x++)
+      if (roll() < chance[y])
+        d += `M${x}.31 ${y}.06h.38a.25 .25 0 0 1 .25 .25v.38a.25 .25 0 0 1-.25 .25h-.38a.25 .25 0 0 1-.25-.25v-.38a.25 .25 0 0 1 .25-.25Z`
+  writeFileSync('public/assets/cells/edge.svg', svg(W, H, `<path d="${d}"/>`))
 }
 {
   // Alone, a cell is only a small mark. A few are whole, and some of those are joined to others,

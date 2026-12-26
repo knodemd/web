@@ -5,17 +5,12 @@ import { MOVES, clamp } from './scroll'
 import { PIECES } from './shapes'
 
 // The six pieces that cross the first half of the page. Every place they rest is a slot in the
-// layout; from the slots comes one function, "where is this piece at this scroll", and it is
-// handed to the browser as a scroll timeline, so the pieces move with the page itself and not a
-// frame behind it. Where there are no scroll timelines the same function runs on each frame.
+// layout, and at rest it is the slot that draws the piece, so it cannot move apart from what is
+// around it. Between two slots the piece flies on a layer that is as still as the screen: there the
+// scroll says how far along it is, and it gets there smoothly instead of in steps of the wheel.
 
-/** A spring that starts from rest and passes its goal by about 4 %. */
-const DAMP = 0.72
-const DECAY = 6.2
-const TURN = (DECAY / DAMP) * Math.sqrt(1 - DAMP * DAMP)
-const raw = (t: number) =>
-  1 - Math.exp(-DECAY * t) * (Math.cos(TURN * t) + (DECAY / TURN) * Math.sin(TURN * t))
-const spring = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : raw(t) / raw(1))
+/** Leaves slowly and arrives slowly. */
+const ease = (t: number) => t * t * t * (t * (t * 6 - 15) + 10)
 
 type Rest = {
   x: number
@@ -26,11 +21,11 @@ type Rest = {
   turn: number
   mini: number
 }
-type Move = { a: number; b: number; spin: number; slow?: number }
+type Move = { a: number; b: number; spin: number }
 type Place = { x: number; y: number; scale: number; turn: number; mini: number }
 
 /** Reads the layout once: the slots of each piece, and when it goes from one to the next. */
-function survey(act: HTMLElement) {
+function survey(act: HTMLElement, still: number) {
   const view = document.documentElement.clientHeight
   const box = act.getBoundingClientRect()
   const left = box.left
@@ -69,56 +64,54 @@ function survey(act: HTMLElement) {
       rests,
       base: Math.max(...rests.map((r) => r.cell)),
       moves: [
-        // falling with the page, so slower to leave
-        { a: view * 0.04 + late, b: pin + view * 0.1 + late, spin: 12 * side, slow: 1.5 },
+        { a: view * 0.04 + late, b: pin + view * 0.1 + late, spin: 12 * side },
         { a: pin + view * 0.5 + late, b: pin + view * 0.88 + late, spin: 5 * side },
         { a: word - view * 0.42, b: word, spin: 10 * side },
       ],
     })
   })
 
-  const stops = [pin, pin + hold]
   return {
-    way: { top, height: box.height, view, stops },
+    top,
+    view,
+    /** How far the still layer goes before the page takes it along. */
+    run: box.height - still,
     ways,
     pin,
+    freed: pin + hold,
     leaves: pin + hold + view * 0.25,
     end: pin + hold + view,
   }
 }
 
+/** Where a piece is when the page is at `y` and its journey at `s`, which comes a little behind.
+ *  `rest` is the slot it is in, if it is in one. */
 function placeAt(
   { rests, moves, base }: { rests: Rest[]; moves: Move[]; base: number },
   y: number,
-): Place {
-  const at = (r: Rest) => ({
-    x: r.x,
-    y: r.y + clamp(y - r.from, 0, r.hold),
-    cell: r.cell,
-    turn: r.turn,
-    mini: r.mini,
-  })
+  s: number,
+): Place & { rest: number } {
+  const at = (r: Rest) => ({ ...r, y: r.y + clamp(y - r.from, 0, r.hold) })
   const now = at(rests[0]!)
+  let rest = 0
   moves.forEach((m, k) => {
-    const t = clamp((y - m.a) / (m.b - m.a))
+    const t = clamp((s - m.a) / (m.b - m.a))
     if (t <= 0) return
+    rest = t < 1 ? -1 : k + 1
     const next = at(rests[k + 1]!)
-    const e = spring(t ** (m.slow ?? 1))
-    now.x += (next.x - now.x) * e
+    const e = ease(t)
+    // On the way to the file they spread out first and fall after, so they do not pile up.
+    now.x += (next.x - now.x) * (k ? e : ease(Math.min(1, t * 1.7)))
     now.y += (next.y - now.y) * e
     now.cell += (next.cell - now.cell) * e
-    now.turn += (next.turn - now.turn) * e + Math.sin(Math.PI * Math.min(1, t * 1.6)) * m.spin
-    now.mini += (next.mini - now.mini) * clamp((t - 0.16) / 0.14)
+    now.turn += (next.turn - now.turn) * e + Math.sin(Math.PI * t) ** 2 * m.spin
+    now.mini += (next.mini - now.mini) * clamp((t - 0.3) / 0.25)
   })
-  return { x: now.x, y: now.y, scale: now.cell / base, turn: now.turn, mini: now.mini }
+  return { x: now.x, y: now.y, scale: now.cell / base, turn: now.turn, mini: now.mini, rest }
 }
 
 const css = (p: Place) =>
   `translate(${p.x.toFixed(2)}px, ${p.y.toFixed(2)}px) translate(-50%, -50%) rotate(${p.turn.toFixed(3)}deg) scale(${p.scale.toFixed(4)})`
-
-type TimelineWindow = typeof window & {
-  ViewTimeline?: new (o: { subject: Element; inset: string }) => AnimationTimeline
-}
 
 export default function Travel({ act, lang }: { act: RefObject<HTMLElement | null>; lang: Lang }) {
   const layer = useRef<HTMLDivElement>(null)
@@ -134,20 +127,24 @@ export default function Travel({ act, lang }: { act: RefObject<HTMLElement | nul
         id,
         el,
         lean: el.querySelector<HTMLElement>('.go-lean')!,
+        slots: [...root.querySelectorAll<HTMLElement>(`[data-slot=${id}]`)].sort(
+          (a, b) => Number(a.dataset.at) - Number(b.dataset.at),
+        ),
         full: el.querySelector<HTMLElement>('.pc-full')!,
         mini: el.querySelector<HTMLElement>('.pc-mini')!,
       }
     })
-    const Timeline = (window as TimelineWindow).ViewTimeline
-    let running: Animation[] = []
     let plan: ReturnType<typeof survey> | null = null
     let frame = 0
+    // The scroll as the journeys follow it, and the time of the last frame.
+    let soft = 0
+    let then = 0
 
     // What is not a place but a moment: the pieces click together, the file
     // opens, an AI reads it, and another one.
     const moments = () => {
       if (!plan) return
-      const q = (scrollY - plan.pin) / plan.way.view
+      const q = (scrollY - plan.pin) / plan.view
       const set = (name: string, on: boolean) => {
         if (on !== name in root.dataset) {
           if (on) root.dataset[name] = ''
@@ -155,6 +152,8 @@ export default function Travel({ act, lang }: { act: RefObject<HTMLElement | nul
         }
       }
       set('near', q > -0.5)
+      // The title waits until the pieces have fallen past it.
+      set('named', q > 0.04)
       set('joined', q > 0.2)
       set('open', q > 0.52)
       set('project', q > 0.86)
@@ -162,95 +161,63 @@ export default function Travel({ act, lang }: { act: RefObject<HTMLElement | nul
       set('answered', q > 2.34)
       set('swapped', q > 2.72)
       set('kept', scrollY > plan.leaves)
-      // A piece takes its new colour when it crosses into the dark.
-      for (const p of parts) {
-        const y = placeAt(plan.ways.get(p.id)!, scrollY).y + plan.way.top
-        p.el.toggleAttribute('data-deep', y > plan.pin)
-        // and is seen again, after the answer, once it is past the scene.
-        p.el.toggleAttribute('data-away', y > plan.end)
-      }
     }
 
-    const still = () => {
+    const draw = () => {
       if (!plan) return
+      const y = scrollY
+      const layer = clamp(y - plan.top, 0, plan.run)
       for (const p of parts) {
-        const place = placeAt(plan.ways.get(p.id)!, scrollY)
-        p.el.style.transform = css(place)
+        const place = placeAt(plan.ways.get(p.id)!, y, soft)
+        const down = place.y + plan.top
+        // Together in the file the six move as one, so there the flying ones stay, as still as the
+        // scene is. Anywhere else a piece at rest is the one in its slot.
+        const held = place.rest === 1 || (place.rest === 2 && y < plan.freed)
+        const home = held ? -1 : place.rest
+        p.slots.forEach((slot, i) => slot.toggleAttribute('data-here', i === home))
+        p.el.toggleAttribute('data-home', home >= 0)
+        // A piece takes its new colour when it crosses into the dark,
+        p.el.toggleAttribute('data-deep', down > plan.pin)
+        // and is seen again, after the answer, once it is past the scene.
+        p.el.toggleAttribute('data-away', down > plan.end)
+        p.el.style.transform = css({ ...place, y: place.y - layer })
         p.full.style.opacity = String(1 - place.mini)
         p.mini.style.opacity = String(place.mini)
       }
     }
 
+    const tick = (now: number) => {
+      const dt = Math.min(0.05, (now - then) / 1000)
+      then = now
+      const gap = scrollY - soft
+      // A jump to another part of the page is not a journey.
+      soft =
+        Math.abs(gap) < 0.5 || Math.abs(gap) > innerHeight * 1.5
+          ? scrollY
+          : soft + gap * (1 - Math.exp(-dt * 14))
+      moments()
+      draw()
+      frame = soft === scrollY ? 0 : requestAnimationFrame(tick)
+    }
+
     const build = () => {
-      running.forEach((a) => a.cancel())
-      running = []
       if (!query.matches) {
         plan = null
         delete root.dataset.live
         return
       }
-      plan = survey(root)
-      const { way, ways } = plan
-      for (const p of parts) p.el.style.fontSize = `${ways.get(p.id)!.base}px`
-      if (Timeline) {
-        const timeline = new Timeline({ subject: root, inset: '0px' })
-        const start = way.top - way.view
-        const range = way.height + way.view
-        const ys = new Set([start, start + range, ...way.stops])
-        for (let y = 0; y < start + range; y += 14) ys.add(y)
-        const list = [...ys].sort((a, b) => a - b)
-        for (const p of parts) {
-          const places = list.map((y) => placeAt(ways.get(p.id)!, y))
-          const run = (el: HTMLElement, frames: Keyframe[]) =>
-            running.push(el.animate(frames, { timeline, fill: 'both' }))
-          const offset = (i: number) => (list[i]! - start) / range
-          run(
-            p.el,
-            places.map((x, i) => ({ offset: offset(i), transform: css(x) })),
-          )
-          // The text and the icon only need the points where one gives way to the other.
-          const turns = places
-            .map((x, i) => ({ mini: x.mini, i }))
-            .filter(
-              ({ mini, i }) =>
-                i === 0 ||
-                i === places.length - 1 ||
-                mini !== places[i - 1]!.mini ||
-                mini !== places[i + 1]!.mini,
-            )
-          run(
-            p.full,
-            turns.map(({ mini, i }) => ({ offset: offset(i), opacity: 1 - mini })),
-          )
-          run(
-            p.mini,
-            turns.map(({ mini, i }) => ({ offset: offset(i), opacity: mini })),
-          )
-        }
-      } else still()
+      plan = survey(root, box.offsetHeight)
+      soft = scrollY
+      for (const p of parts) p.el.style.fontSize = `${plan.ways.get(p.id)!.base}px`
       moments()
-      if (!('live' in root.dataset)) {
-        root.dataset.live = ''
-        // The first screen may still be arriving: go on from the same instant.
-        for (const p of parts) {
-          const from = root.querySelector(`[data-at="0"][data-slot=${p.id}] .pc`)
-          const was = from?.getAnimations()[0]
-          const same = p.el.querySelector('.pc')?.getAnimations()[0]
-          if (same) {
-            if (was && was.playState === 'running') same.currentTime = was.currentTime
-            else same.finish()
-          }
-        }
-      }
+      draw()
+      root.dataset.live = ''
     }
 
     const onScroll = () => {
-      if (!frame)
-        frame = requestAnimationFrame(() => {
-          frame = 0
-          moments()
-          if (!Timeline) still()
-        })
+      if (frame) return
+      then = performance.now()
+      frame = requestAnimationFrame(tick)
     }
 
     // The pieces give way a little to the pointer, each on its own spring.
@@ -268,7 +235,7 @@ export default function Travel({ act, lang }: { act: RefObject<HTMLElement | nul
         const r = rects[i]!
         let tx = 0
         let ty = 0
-        if (mouse) {
+        if (mouse && !('home' in parts[i]!.el.dataset)) {
           const dx = r.left + r.width / 2 - mouse.x
           const dy = r.top + r.height / 2 - mouse.y
           const d = Math.hypot(dx, dy) || 1
@@ -319,7 +286,6 @@ export default function Travel({ act, lang }: { act: RefObject<HTMLElement | nul
     document.documentElement.addEventListener('pointerleave', onLeave)
     return () => {
       gone = true
-      running.forEach((a) => a.cancel())
       size.disconnect()
       cancelAnimationFrame(frame)
       cancelAnimationFrame(leaning)
@@ -332,21 +298,23 @@ export default function Travel({ act, lang }: { act: RefObject<HTMLElement | nul
   }, [act])
 
   return (
-    <div className="travel" ref={layer} aria-hidden="true">
-      {PIECES.map((id, i) => (
-        <div
-          key={id}
-          className={`go go-${id}`}
-          data-piece={id}
-          style={{ '--i': i } as React.CSSProperties}
-        >
-          <div className="go-snap">
-            <div className="go-lean">
-              <Piece id={id} lang={lang} />
+    <div className="travel" aria-hidden="true">
+      <div className="travel-view" ref={layer}>
+        {PIECES.map((id, i) => (
+          <div
+            key={id}
+            className={`go go-${id}`}
+            data-piece={id}
+            style={{ '--i': i } as React.CSSProperties}
+          >
+            <div className="go-snap">
+              <div className="go-lean">
+                <Piece id={id} lang={lang} />
+              </div>
             </div>
           </div>
-        </div>
-      ))}
+        ))}
+      </div>
     </div>
   )
 }
