@@ -37,7 +37,7 @@ const groups: { title: string; items: Entry[] }[] = [
       {
         slug: 'ios-app',
         name: 'iPhone and iPad',
-        text: 'Read, search, write, record and save from any app.',
+        text: 'Read, search, write, save from any app, and record, also from an Apple Watch.',
         icon: 'note',
       },
       {

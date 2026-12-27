@@ -260,7 +260,10 @@ export const home: Copy = {
     ],
     also: 'Also included',
     items: [
-      { title: 'iPhone and iPad', text: 'Read, search and record on your phone.' },
+      {
+        title: 'iPhone, iPad and Apple Watch',
+        text: 'Read, search and record on your phone, or record from your wrist.',
+      },
       {
         title: 'Private sync',
         text: 'Free, with iCloud or a server you can host. Encrypted before it leaves your device.',
@@ -274,6 +277,10 @@ export const home: Copy = {
       {
         q: 'Does it save everything I do?',
         a: 'No. It saves your chats with the supported AIs on your Mac, past ones too, and you can turn that off. Mail and messages come in if you connect them. Meetings, if you record them.',
+      },
+      {
+        q: 'I already record my meetings with Granola. Do I have to change?',
+        a: 'No. Keep using it and connect it: each meeting comes in with its summary and transcript. It needs Granola’s Business or Enterprise plan. If you don’t use Granola, Knode records and transcribes your meetings on your Mac.',
       },
       {
         q: 'Can an AI change or delete my notes?',
