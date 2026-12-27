@@ -25,6 +25,7 @@ export const versions: Version[] = [
       'Knode for Apple Watch: record a voice note or a conversation from your wrist. Your iPhone turns it into text.',
       'Sync through iCloud, a folder you choose or a server you can host yourself.',
       'End-to-end encryption: whatever carries your spaces cannot read them.',
+      'The apps for Mac, iPhone and Apple Watch, in English and Spanish.',
       'Recently Deleted: bring a note back, or erase it for good on every device.',
     ],
   },
@@ -34,7 +35,8 @@ export const versions: Version[] = [
     line: 'Mail, chats and calendar come in on their own. Meetings, when you record them.',
     news: [
       'Connect Apple Mail, Gmail, WhatsApp, Messages, Telegram and Slack. Knode only reads them.',
-      'Meetings and voice memos turned into text on your Mac.',
+      'Meetings and voice memos turned into text on your Mac, in about 100 languages and with each voice apart.',
+      'A private space for your mail and chats, if you want one, that no AI reads until you say so.',
       'Already using Granola? Connect it, and its meetings come in with their summary and transcript.',
       'Calendar events linked to the notes and meetings they belong to.',
       'Use Knode from claude.ai, Claude on your phone and ChatGPT.',

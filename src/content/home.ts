@@ -226,7 +226,7 @@ export const home: Copy = {
       items: [
         'What an AI reads goes to the company behind it, like anything you type to it',
         'The connections you turn on, such as Gmail or Slack, talk to their own servers',
-        'One download comes in: the search model, about 490 MB',
+        'Two downloads come in: the search model, about 490 MB, and the one for recordings, about 600 MB, if you want it',
       ],
     },
   },
