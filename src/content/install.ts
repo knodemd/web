@@ -6,8 +6,8 @@ export const install = {
   },
   phone: {
     title: 'iPhone and iPad',
-    text: 'Read, search, write and record. Turn on sync and it has the same spaces as your Mac.',
-    needs: 'iOS 26 or later.',
+    text: 'Read, search, write and record, also from an Apple Watch. Turn on sync and it has the same spaces as your Mac.',
+    needs: 'iOS 26 or later. For the watch, watchOS 26 or later.',
   },
   cli: {
     title: 'Only the command',

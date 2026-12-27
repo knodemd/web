@@ -22,6 +22,7 @@ export const versions: Version[] = [
     news: [
       'Knode for iPhone and iPad: read, search, write and record.',
       'Save into Knode from any iPhone app with Share.',
+      'Knode for Apple Watch: record a voice note or a conversation from your wrist. Your iPhone turns it into text.',
       'Sync through iCloud, a folder you choose or a server you can host yourself.',
       'End-to-end encryption: whatever carries your spaces cannot read them.',
       'Recently Deleted: bring a note back, or erase it for good on every device.',
@@ -34,6 +35,7 @@ export const versions: Version[] = [
     news: [
       'Connect Apple Mail, Gmail, WhatsApp, Messages, Telegram and Slack. Knode only reads them.',
       'Meetings and voice memos turned into text on your Mac.',
+      'Already using Granola? Connect it, and its meetings come in with their summary and transcript.',
       'Calendar events linked to the notes and meetings they belong to.',
       'Use Knode from claude.ai, Claude on your phone and ChatGPT.',
       'Photos, video and audio, with the original, a smaller copy or only the text.',

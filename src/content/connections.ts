@@ -8,7 +8,7 @@ type Example = { title: string; links: [Kind, string, string?][] }
 
 export type Connection = {
   id: string
-  /** Two of them have no logo in our set: their name is written instead. */
+  /** Three of them have no logo in our set: their name is written instead. */
   mark: MarkId | null
   name: string
   ways: Way[]
@@ -215,6 +215,24 @@ export const connections: { title: string; items: Connection[] }[] = [
         ['live'],
         'The ones you choose to record, transcribed on your Mac.',
         ex.meeting,
+        2,
+      ),
+      c(
+        'granola',
+        null,
+        'Granola',
+        ['live'],
+        'The meetings you record with Granola, with their summary and transcript. It needs their Business or Enterprise plan.',
+        ex.meeting,
+        2,
+      ),
+      c(
+        'voice',
+        'voice',
+        'Voice Memos',
+        ['live'],
+        'What you recorded, transcribed on your Mac.',
+        ex.voice,
       ),
       c(
         'contacts',
@@ -233,14 +251,14 @@ export const connections: { title: string; items: Connection[] }[] = [
         ex.photo,
       ),
       c(
-        'voice',
-        'voice',
-        'Voice Memos',
+        'mail',
+        'mail',
+        'Apple Mail',
         ['live'],
-        'What you recorded, transcribed on your Mac.',
-        ex.voice,
+        'Every account you already have in Mail.',
+        ex.mail,
+        2,
       ),
-      c('mail', 'mail', 'Apple Mail', ['live'], 'Every account you already have in Mail.', ex.mail),
       c(
         'imap',
         'mail',
@@ -248,6 +266,7 @@ export const connections: { title: string; items: Connection[] }[] = [
         ['live'],
         'Any other mail account, such as iCloud Mail.',
         ex.mail,
+        3,
       ),
     ],
   },
