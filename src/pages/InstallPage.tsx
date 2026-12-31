@@ -1,7 +1,7 @@
 import Button from '@/components/Button'
 import { Command, PageHead, Part } from '@/components/Page'
 import { install as t } from '@/content/install'
-import { download } from '@/content/releases'
+import { download, released, repo } from '@/content/releases'
 import Mark, { type MarkId } from '@/home/Mark'
 
 const ais: [MarkId, string, string][] = [
@@ -19,16 +19,30 @@ export default function InstallPage() {
           Free, with no account. macOS 26 or later. Most people only need the app; if you prefer the
           terminal, the command works on its own.
         </p>
+        {!released && (
+          <p>
+            The first version is coming soon, and the commands on this page will work from then on.
+            Until then you can <a href={`${repo}#try-it-from-source`}>try it from source</a>.
+          </p>
+        )}
         <div className="page-actions">
-          <span className="on-computer">
-            <Button href={download} ink>
-              Download for Mac
+          {released ? (
+            <>
+              <span className="on-computer">
+                <Button href={download} ink>
+                  Download for Mac
+                </Button>
+              </span>
+              <button type="button" className="send send-ink on-phone" data-send="">
+                <span>Send to my Mac</span>
+                <span>Link copied</span>
+              </button>
+            </>
+          ) : (
+            <Button href={repo} ink>
+              Coming soon on GitHub
             </Button>
-          </span>
-          <button type="button" className="send send-ink on-phone" data-send="">
-            <span>Send to my Mac</span>
-            <span>Link copied</span>
-          </button>
+          )}
         </div>
       </PageHead>
       <div className="page-body">

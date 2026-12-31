@@ -1,7 +1,14 @@
+import { released, repo } from '@/content/releases'
 import Button from './Button'
 
 /** What the page asks for. A phone cannot install the app, so there it sends the page to the Mac. */
 export default function Cta({ ink }: { ink?: boolean }) {
+  if (!released)
+    return (
+      <Button href={repo} primary ink={ink}>
+        Coming soon on GitHub
+      </Button>
+    )
   return (
     <>
       <span className="on-computer">
