@@ -89,13 +89,13 @@ type Copy = {
 
 export const home: Copy = {
   meta: {
-    title: 'Knode: everything you know, in one file',
+    title: 'Knode: one shared memory for all your AI agents',
     description:
-      'A free Mac app that keeps your mail, messages, notes, meetings and AI chats in one file, so Claude, Codex and other AIs can search what you allow.',
+      'A free, open source app that gives Claude, Codex, Cursor and ChatGPT one shared memory on your Mac: your notes, mail, messages, meetings and past AI chats.',
   },
   hero: {
     title: ['Everything you know,', 'in one file.'],
-    lead: 'Knode is a Mac app that lets Claude, Codex and Cursor find answers in your mail, messages, notes, meetings and past AI chats. You choose what each one reads.',
+    lead: 'Knode gives Claude, Codex and Cursor one shared memory on your Mac: your mail, messages, notes, meetings and past AI chats. You choose what each one reads.',
     code: 'See the code',
     needs: 'Free and open source. macOS 26 or later, no account.',
   },
