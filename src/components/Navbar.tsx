@@ -1,3 +1,4 @@
+import { released } from '@/content/releases'
 import Icon from './Icon'
 import { Logo } from './Logo'
 
@@ -26,7 +27,7 @@ export default function Navbar() {
         </nav>
         <div className="site-side">
           <a href="/install" className="site-cta">
-            Download
+            {released ? 'Download' : 'Install'}
           </a>
           <button
             type="button"

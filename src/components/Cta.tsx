@@ -5,9 +5,11 @@ import Button from './Button'
 export default function Cta({ ink }: { ink?: boolean }) {
   if (!released)
     return (
-      <Button href={repo} primary ink={ink}>
-        Coming soon on GitHub
-      </Button>
+      <span>
+        <Button href={repo} primary ink={ink}>
+          Coming soon on GitHub
+        </Button>
+      </span>
     )
   return (
     <>
