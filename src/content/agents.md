@@ -118,6 +118,9 @@ again, because it reads their folders.
 ## What else there is
 
 - Everything Knode can do and what is still to set up: `knode setup`.
+- To update it, when they ask: do step 3 again over the `knode` they have (`command -v knode` says where it
+  is), then run `knode service stop`; it starts again, with the new version, when something uses it. Agents
+  that are open use the new one from their next session. Their notes and settings stay as they are.
 - To keep it running from login, which connectors and other devices need: `knode service install`. Ask first.
 - To take it away, in this order: remove the `knode` entry from each agent's settings; run
   `knode agents revoke <agent>` for each one and `knode service uninstall`; delete the command
