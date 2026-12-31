@@ -65,7 +65,7 @@ const pages = [
     file: 'install/index.html',
     title: 'Install - Knode',
     description:
-      'Download Knode for Mac, free, and connect your AIs. Also with Homebrew and on Linux.',
+      'Give Claude Code, Codex, Cursor and your other AIs one shared memory. Free, with no account: ask your agent to set it up, on macOS and Linux.',
   },
   {
     page: 'plan',
