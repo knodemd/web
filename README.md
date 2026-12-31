@@ -14,12 +14,12 @@ come from [knodemd/brand](https://github.com/knodemd/brand).
 | `src/pages/`                        | The landing page and the 404                                                                                                |
 | `src/components/`                   | Navbar (sticky), footer, buttons, icons, logo                                                                               |
 | `src/home/`                         | The parts of the landing page: the demo, the scene that gathers, the app screens                                            |
-| `src/content/home.ts`, `install.ts` | Their words, in English and Spanish                                                                                         |
-| `public/assets/app/`                | Screens drawn by the Mac app with invented notes, in both languages and themes                                              |
+| `src/content/home.ts`, `install.ts` | Their words, in English                                                                                                     |
+| `public/assets/app/`                | Screens drawn by the Mac app with invented notes                                                                            |
 | `src/brand/`                        | Icon and logo data copied from the brand kit                                                                                |
 | `src/index.css`                     | Tailwind, the three inks and both themes                                                                                    |
-| `scripts/prerender.mjs`             | Writes `index.html` and `404.html` as real HTML after the build                                                             |
-| `public/`                           | Fonts, favicons, link preview, `CNAME`, `robots.txt`, `sitemap.xml`                                                         |
+| `scripts/prerender.mjs`             | Writes every page as real HTML after the build, and `sitemap.xml`                                                           |
+| `public/`                           | Fonts, favicons, link preview, `CNAME`, `robots.txt`                                                                        |
 | `public/install.sh`                 | The installer served at `https://knode.md/install.sh`, tested by `sh scripts/test-install.sh`                               |
 | `scripts/releases.mjs`              | Fetches published GitHub release notes at build time for `/changelog`; drafts are omitted and notes are sorted newest first |
 

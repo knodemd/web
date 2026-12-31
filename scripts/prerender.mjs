@@ -127,6 +127,14 @@ for (const { page: name, file, title, description } of pages) {
   mkdirSync(path.dirname(path.join(dist, file)), { recursive: true })
   writeFileSync(path.join(dist, file), html)
 }
+// Every page but the 404, so a new page of the docs or the handbook is never left out.
+const addresses = pages
+  .filter((p) => p.page !== 'not-found')
+  .map((p) => `  <url><loc>${site}/${p.file.replace(/index\.html$/, '')}</loc></url>\n`)
+writeFileSync(
+  path.join(dist, 'sitemap.xml'),
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${addresses.join('')}</urlset>\n`,
+)
 rmSync(path.dirname(manifestFile), { recursive: true, force: true })
 rmSync(ssr, { recursive: true, force: true })
 console.log(`prerendered ${pages.length} pages`)

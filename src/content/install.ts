@@ -2,7 +2,7 @@ export const install = {
   app: {
     title: 'The Mac app',
     text: 'Connect your AIs, choose what comes in and see it all. The knode command is included.',
-    needs: 'macOS 26 or later, Apple silicon or Intel.',
+    needs: 'macOS 26 or later, Apple silicon or Intel. In English and Spanish.',
   },
   phone: {
     title: 'iPhone and iPad',
