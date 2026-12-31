@@ -92,6 +92,7 @@ export default function Reading({
   groups,
   current,
   source,
+  notice,
 }: {
   home: Link
   title: string
@@ -99,6 +100,8 @@ export default function Reading({
   groups: Group[]
   current: string
   source: string
+  /** What to know before reading it. */
+  notice?: ReactNode
 }) {
   const parts = headings(body)
   const all = groups.flatMap((g) => g.items)
@@ -150,6 +153,7 @@ export default function Reading({
                 </ul>
               </details>
             )}
+            {notice && <p className="reading-notice">{notice}</p>}
             <Prose>{body}</Prose>
             <nav className="reading-next" aria-label="Before and after">
               {near.map(

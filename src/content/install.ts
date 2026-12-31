@@ -1,6 +1,10 @@
 /** What a person says to an agent that can run commands; the page it reads is src/content/agents.md. */
 export const ask = 'I want to use Knode. Read https://knode.md/agents.md and set it up for me.'
 
+/** The same page says how to take it away without deleting the notes. */
+export const askToRemove =
+  'Remove Knode from this computer, as https://knode.md/agents.md says. Keep my notes.'
+
 export const install = {
   agent: {
     title: 'Ask your agent',

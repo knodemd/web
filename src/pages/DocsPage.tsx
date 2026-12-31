@@ -2,6 +2,7 @@ import Icon from '@/components/Icon'
 import { PageHead, Part } from '@/components/Page'
 import Reading from '@/components/Reading'
 import { docsGroups, docsPage, docsRepo } from '@/content/docs'
+import { released } from '@/content/releases'
 
 const groups = docsGroups.map((g) => ({
   title: g.title,
@@ -20,6 +21,14 @@ export default function DocsPage({ slug }: { slug: string }) {
         groups={groups}
         current={`/docs/${slug}`}
         source={`${docsRepo}/blob/main/${page.file}`}
+        notice={
+          !released && (
+            <>
+              There is no version to download yet, so the Homebrew and install commands do not work.
+              Today, <a href="/install#h-agent">ask your agent to set it up</a>.
+            </>
+          )
+        }
       />
     )
   return (

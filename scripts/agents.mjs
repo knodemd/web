@@ -65,7 +65,7 @@ export function llms(docs, released) {
     .map((p) => `- [${p.title}](${site}/docs/${p.slug}.md): ${p.summary}`)
   return `# Knode
 
-> One shared memory for all your AI agents: notes in one \`.knode\` file on the person's own computer, which every agent they allow can search and write through MCP. Free, open source, no account.
+> One shared memory for all your AI agents: notes in one \`.knode\` file on the person's own computer, which every agent they allow can search and write through MCP. Free, open source, no account. The npm package called \`knode\` is another project.
 
 If a person asked you to install, set up or start using Knode, read ${site}/agents.md and follow it.${released ? '' : ' There is no published version yet: that page says how to install it today.'}
 

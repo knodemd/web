@@ -1,6 +1,6 @@
 import Button from '@/components/Button'
 import { Command, PageHead, Part } from '@/components/Page'
-import { ask, install as t } from '@/content/install'
+import { ask, askToRemove, install as t } from '@/content/install'
 import { download, released } from '@/content/releases'
 import Mark, { type MarkId } from '@/home/Mark'
 
@@ -49,27 +49,33 @@ export default function InstallPage() {
             </p>
           </Part>
 
-          <Part id="h-ways" title={released ? 'Or do it yourself' : 'Coming soon'}>
+          <Part id="h-ways" title={released ? 'Or do it yourself' : 'Downloads, coming soon'}>
             <div className="pair">
               <section className="block block-violet">
                 <h3>{t.app.title}</h3>
                 <p>{t.app.text}</p>
-                <div className="way">
-                  <p>With Homebrew</p> <Command>brew install --cask knodemd/tap/knode</Command>
-                </div>
+                {released && (
+                  <div className="way">
+                    <p>With Homebrew</p> <Command>brew install --cask knodemd/tap/knode</Command>
+                  </div>
+                )}
                 <p className="needs">{t.app.needs}</p>
               </section>
               <section className="block">
                 <h3>{t.cli.title}</h3>
                 <p>{t.cli.text}</p>
-                <div className="way">
-                  <p>With Homebrew</p>
-                  <Command>brew install knodemd/tap/knode</Command>
-                </div>
-                <div className="way">
-                  <p>On Linux, without Homebrew</p>
-                  <Command>curl -fsSL https://knode.md/install.sh | sh</Command>
-                </div>
+                {released && (
+                  <>
+                    <div className="way">
+                      <p>With Homebrew</p>
+                      <Command>brew install knodemd/tap/knode</Command>
+                    </div>
+                    <div className="way">
+                      <p>On Linux, without Homebrew</p>
+                      <Command>curl -fsSL https://knode.md/install.sh | sh</Command>
+                    </div>
+                  </>
+                )}
                 <p className="needs">{t.cli.needs}</p>
               </section>
               <section className="block block-wide">
@@ -85,7 +91,11 @@ export default function InstallPage() {
           <Part
             id="h-connect"
             title="Connect your AIs"
-            text="In Settings, open Agents and click Connect next to each one. Or use the terminal:"
+            text={
+              released
+                ? 'In Settings, open Agents and click Connect next to each one. Or use the terminal:'
+                : 'Your agent connects itself. To add another one later, ask it, or use the terminal:'
+            }
           >
             <ul className="cards cards-two">
               {ais.map(([mark, name, id]) => (
@@ -115,16 +125,23 @@ export default function InstallPage() {
               </>
             }
           >
-            <div className="pair">
-              <div className="way">
-                <p>The app</p>
-                <Command>brew uninstall --cask knode</Command>
+            {released ? (
+              <div className="pair">
+                <div className="way">
+                  <p>The app</p>
+                  <Command>brew uninstall --cask knode</Command>
+                </div>
+                <div className="way">
+                  <p>Only the command</p>
+                  <Command>brew uninstall knode</Command>
+                </div>
               </div>
-              <div className="way">
-                <p>Only the command</p>
-                <Command>brew uninstall knode</Command>
-              </div>
-            </div>
+            ) : (
+              <>
+                <p>Ask the agent that installed it, or any other:</p>
+                <Command>{askToRemove}</Command>
+              </>
+            )}
             <p className="page-links">
               <a href="/docs/install">Every detail, in the docs</a>
               <a href="/changelog">What is new</a>
