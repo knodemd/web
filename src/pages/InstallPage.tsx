@@ -1,7 +1,7 @@
 import Button from '@/components/Button'
 import { Command, PageHead, Part } from '@/components/Page'
-import { install as t } from '@/content/install'
-import { download, released, repo } from '@/content/releases'
+import { ask, install as t } from '@/content/install'
+import { download, released } from '@/content/releases'
 import Mark, { type MarkId } from '@/home/Mark'
 
 const ais: [MarkId, string, string][] = [
@@ -16,15 +16,10 @@ export default function InstallPage() {
     <div className="page">
       <PageHead title={['Install', 'Knode.']} icon="import">
         <p>
-          Free, with no account. macOS 26 or later. Most people only need the app; if you prefer the
-          terminal, the command works on its own.
+          {released
+            ? 'Free, with no account. macOS 26 or later. Most people only need the app; if you prefer the terminal, the command works on its own.'
+            : 'Free, with no account. The Mac app is coming soon. Your agents can have their memory today, on macOS and Linux.'}
         </p>
-        {!released && (
-          <p>
-            The first version is coming soon, and the commands on this page will work from then on.
-            Until then you can <a href={`${repo}#try-it-from-source`}>try it from source</a>.
-          </p>
-        )}
         <div className="page-actions">
           {released ? (
             <>
@@ -39,15 +34,22 @@ export default function InstallPage() {
               </button>
             </>
           ) : (
-            <Button href={repo} ink>
-              Coming soon on GitHub
+            <Button href="#h-agent" ink>
+              Set it up with your agent
             </Button>
           )}
         </div>
       </PageHead>
       <div className="page-body">
         <div className="page-wrap">
-          <Part id="h-ways" title="Choose yours">
+          <Part id="h-agent" title={t.agent.title} text={t.agent.text}>
+            <Command>{ask}</Command>
+            <p className="page-end">
+              {t.agent.needs} <a href="/agents.md">Read what it will do</a>.
+            </p>
+          </Part>
+
+          <Part id="h-ways" title={released ? 'Or do it yourself' : 'Coming soon'}>
             <div className="pair">
               <section className="block block-violet">
                 <h3>{t.app.title}</h3>

@@ -3,6 +3,7 @@
 // serves 404.html for any address it doesn't know.
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
+import { writeAgentPages } from './agents.mjs'
 
 const handbook = JSON.parse(
   readFileSync(path.resolve(import.meta.dirname, '../src/content/handbook.json'), 'utf8'),
@@ -135,6 +136,7 @@ writeFileSync(
   path.join(dist, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${addresses.join('')}</urlset>\n`,
 )
+writeAgentPages(dist)
 rmSync(path.dirname(manifestFile), { recursive: true, force: true })
 rmSync(ssr, { recursive: true, force: true })
 console.log(`prerendered ${pages.length} pages`)
