@@ -74,7 +74,7 @@ type Copy = {
   start: {
     title: string[]
     steps: { title: string; text: string }[]
-    terminal: string
+    agent: string
     guide: string
   }
   open: {
@@ -248,7 +248,7 @@ export const home: Copy = {
       },
       { title: 'Ask', text: 'In a new chat, ask one AI what you told another.' },
     ],
-    terminal: 'Prefer the terminal?',
+    agent: 'Or ask your agent:',
     guide: 'All the ways to install',
   },
   open: {
@@ -287,8 +287,12 @@ export const home: Copy = {
         a: 'Only in the spaces where you let it write. Every change is kept, with who made it, and you can undo it.',
       },
       {
+        q: 'Do I need the app?',
+        a: 'No. Ask your agent to set Knode up, and all your agents share one memory, with nothing else to open. The app is for you: to see that memory, write in it, bring in your mail and messages, and record meetings. Install it whenever you want: it opens the same file, with everything your agents saved.',
+      },
+      {
         q: 'Do I need to know how to code?',
-        a: 'No. Open the app and click Connect next to each AI it finds. If you like the terminal, there is a command for that too.',
+        a: 'No. Your agent can set it up from a chat. In the app, click Connect next to each AI it finds.',
       },
       {
         q: 'Does it work with ChatGPT?',

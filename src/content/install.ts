@@ -1,4 +1,13 @@
+/** What a person says to an agent that can run commands; the page it reads is src/content/agents.md. */
+export const ask = 'I want to use Knode. Read https://knode.md/agents.md and set it up for me.'
+
 export const install = {
+  agent: {
+    title: 'Ask your agent',
+    text: 'Paste this in Claude Code, Codex, Cursor, T3 Code or any agent that can run commands on your computer. It asks you a few questions and does the rest, without leaving the chat.',
+    needs:
+      'macOS or Linux. You approve what it installs. Afterwards, open a new session and ask it to remember something.',
+  },
   app: {
     title: 'The Mac app',
     text: 'Connect your AIs, choose what comes in and see it all. The knode command is included.',

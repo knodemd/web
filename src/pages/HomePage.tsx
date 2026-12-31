@@ -1,4 +1,5 @@
 import Cta from '@/components/Cta'
+import { ask } from '@/content/install'
 import { icons } from '@/brand/icons'
 import Access from '@/home/Access'
 import Connect from '@/home/Connect'
@@ -65,8 +66,8 @@ export default function HomePage() {
               <small>{t.hero.needs}</small>
             </div>
             <p className="terminal">
-              <span>{t.start.terminal}</span>
-              <code>knode connect claude-code</code>
+              <span>{t.start.agent}</span>
+              <code>{ask}</code>
               <a className="underlined" href="/install">
                 {t.start.guide}
               </a>
