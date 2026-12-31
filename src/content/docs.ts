@@ -72,6 +72,65 @@ const groups: { title: string; items: Entry[] }[] = [
     ],
   },
   {
+    title: 'Common questions',
+    items: [
+      {
+        slug: 'shared-memory',
+        name: 'One shared memory',
+        text: 'The same memory in Claude Code, Codex, Cursor and ChatGPT.',
+        icon: 'group',
+      },
+      {
+        slug: 'compare',
+        name: 'Compared with others',
+        text: 'Basic Memory, claude-mem, Mem0 and Supermemory, and when to choose them.',
+        icon: 'search',
+      },
+      {
+        slug: 'search-past-ai-chats',
+        name: 'Your past AI chats',
+        text: 'ChatGPT, Claude, Gemini, Claude Code, Codex and Cursor, searched together.',
+        icon: 'history',
+      },
+      {
+        slug: 'move-from-chatgpt-to-claude',
+        name: 'From ChatGPT to Claude',
+        text: 'Bring your memory and your chats, and what stays behind.',
+        icon: 'import',
+      },
+      {
+        slug: 'search-mail-and-messages',
+        name: 'Mail and messages',
+        text: 'Let your AIs search your mail, WhatsApp and Messages on a Mac.',
+        icon: 'note',
+      },
+      {
+        slug: 'obsidian-notion-or-knode',
+        name: 'Obsidian, Notion or Knode',
+        text: 'Which one for your agents, and how to use Obsidian and Knode together.',
+        icon: 'folder',
+      },
+      {
+        slug: 'private-meeting-notes',
+        name: 'Private meeting notes',
+        text: 'Recorded and written down on your Mac, for your AIs to search.',
+        icon: 'note',
+      },
+      {
+        slug: 'knowledge-graph-memory',
+        name: 'A graph you can edit',
+        text: 'What your agents link, and how you see it and correct it.',
+        icon: 'node',
+      },
+      {
+        slug: 'what-each-agent-can-read',
+        name: 'What each agent can read',
+        text: 'A key and a level for each AI, in each space.',
+        icon: 'connect',
+      },
+    ],
+  },
+  {
     title: 'Organise and share',
     items: [
       {
