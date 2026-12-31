@@ -87,6 +87,18 @@ const groups: { title: string; items: Entry[] }[] = [
         icon: 'search',
       },
       {
+        slug: 'search-past-ai-chats',
+        name: 'Your past AI chats',
+        text: 'ChatGPT, Claude, Gemini, Claude Code, Codex and Cursor, searched together.',
+        icon: 'history',
+      },
+      {
+        slug: 'move-from-chatgpt-to-claude',
+        name: 'From ChatGPT to Claude',
+        text: 'Bring your memory and your chats, and what stays behind.',
+        icon: 'import',
+      },
+      {
         slug: 'search-mail-and-messages',
         name: 'Mail and messages',
         text: 'Let your AIs search your mail, WhatsApp and Messages on a Mac.',
