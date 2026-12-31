@@ -105,6 +105,24 @@ const groups: { title: string; items: Entry[] }[] = [
         icon: 'note',
       },
       {
+        slug: 'obsidian-notion-or-knode',
+        name: 'Obsidian, Notion or Knode',
+        text: 'Which one for your agents, and how to use Obsidian and Knode together.',
+        icon: 'folder',
+      },
+      {
+        slug: 'private-meeting-notes',
+        name: 'Private meeting notes',
+        text: 'Recorded and written down on your Mac, for your AIs to search.',
+        icon: 'note',
+      },
+      {
+        slug: 'knowledge-graph-memory',
+        name: 'A graph you can edit',
+        text: 'What your agents link, and how you see it and correct it.',
+        icon: 'node',
+      },
+      {
         slug: 'what-each-agent-can-read',
         name: 'What each agent can read',
         text: 'A key and a level for each AI, in each space.',
