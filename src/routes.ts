@@ -11,6 +11,9 @@ const routes: Record<string, Page> = {
   '/developers': 'developers',
   '/install': 'install',
   '/licenses': 'licenses',
+  '/privacy': 'legal/privacy',
+  '/terms': 'legal/terms',
+  '/support': 'legal/support',
   '/plan': 'plan',
 }
 

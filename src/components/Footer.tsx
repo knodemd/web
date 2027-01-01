@@ -27,6 +27,7 @@ const columns = [
     title: 'Take part',
     links: [
       ['Contribute', `${GH}/.github/blob/main/CONTRIBUTING.md`],
+      ['Help', '/support'],
       ['Report a problem', `${GH}/knode/issues/new/choose`],
       ['Code of conduct', `${GH}/.github/blob/main/CODE_OF_CONDUCT.md`],
     ],
@@ -35,6 +36,8 @@ const columns = [
     title: 'More',
     links: [
       ['Licenses', '/licenses'],
+      ['Privacy', '/privacy'],
+      ['Terms', '/terms'],
       ['oss@knode.md', 'mailto:oss@knode.md'],
     ],
   },

@@ -9,6 +9,9 @@ export type Page =
   | 'developers'
   | 'install'
   | 'licenses'
+  | 'legal/privacy'
+  | 'legal/terms'
+  | 'legal/support'
   | 'plan'
   | 'not-found'
   | `handbook${string}`
@@ -27,6 +30,7 @@ export const load = {
   install: () => import('./InstallPage'),
   plan: () => import('./PlanPage'),
   licenses: () => import('./LicensesPage'),
+  legal: () => import('./LegalPage'),
   'not-found': () => import('./NotFoundPage'),
 } satisfies Record<string, () => Promise<unknown>>
 
