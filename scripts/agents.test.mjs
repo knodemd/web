@@ -52,3 +52,10 @@ test('the agent settles whether to keep conversations before it connects or save
     assert.ok(capture < page.indexOf('knode import'))
   }
 })
+
+test('the server is not offered before its code is public', () => {
+  const page = { slug: 'your-own-server', title: 'Your own server', body: 'Steps' }
+  assert.match(docPage(page, false), /cannot be installed yet/)
+  assert.doesNotMatch(docPage(page, false), /agents\.md/)
+  assert.doesNotMatch(docPage(page, true), /cannot be installed/)
+})
