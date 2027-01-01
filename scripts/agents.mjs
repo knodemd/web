@@ -18,6 +18,13 @@ sh /tmp/knode-install.sh
 \`\`\``,
 }
 
+const fromBeta = {
+  ...fromRelease,
+  cost: `it is a beta, so things may change: one command of about 60 MB in
+   \`~/.local/bin\`, and one line in the settings of each agent. There is no Mac app yet, and the
+   command is not signed by Apple yet.`,
+}
+
 const fromSource = {
   look: 'git --version; rustc --version; cc --version\n',
   cost: `there is no published version yet, so you build it
@@ -38,8 +45,15 @@ Run the build in the background if you can, and tell the person it is going. Whe
 answers, delete the copy of the code: \`rm -rf ~/.cache/knode-source\`.`,
 }
 
-export function agentsPage(template, released) {
-  const parts = released ? fromRelease : fromSource
+const ways = { stable: fromRelease, beta: fromBeta, none: fromSource }
+
+/** What there is to install: a stable version, only a beta of the command, or nothing. The same rule
+ *  as src/content/releases.ts. */
+export const stage = (releases) =>
+  releases.some((r) => !r.prerelease) ? 'stable' : releases.length ? 'beta' : 'none'
+
+export function agentsPage(template, out) {
+  const parts = ways[out]
   const page = template.replace(/\{\{(\w+)\}\}/g, (_, name) => {
     if (parts[name] === undefined) throw new Error(`agents.md: nothing for {{${name}}}`)
     return parts[name]
@@ -48,12 +62,15 @@ export function agentsPage(template, released) {
 }
 
 /** A page of the docs for an agent: links to other pages go to their Markdown. */
-export function docPage(page, released) {
-  const notice = released
-    ? ''
-    : page.slug === 'your-own-server'
-      ? '> The server cannot be installed yet: its repository is private until the first version of Knode. Do not try these steps today.\n\n'
-      : `> Knode has no published version yet: downloads and Homebrew do not work. To install it today, follow ${site}/agents.md\n\n`
+export function docPage(page, out) {
+  const notice =
+    out === 'stable'
+      ? ''
+      : page.slug === 'your-own-server'
+        ? '> The server cannot be installed yet: its repository is private until the first stable version of Knode. Do not try these steps today.\n\n'
+        : out === 'beta'
+          ? `> Only a beta of the \`knode\` command is out: there is no Mac app and no Homebrew yet. To install it, follow ${site}/agents.md\n\n`
+          : `> Knode has no published version yet: downloads and Homebrew do not work. To install it today, follow ${site}/agents.md\n\n`
   const body = page.body.replace(
     /\]\(\/docs(?:\/([a-z0-9-]+))?(#[^)]*)?\)/g,
     (_, slug, hash = '') => `](${site}/docs${slug ? `/${slug}` : '/index'}.md${hash})`,
@@ -61,7 +78,13 @@ export function docPage(page, released) {
   return `# ${page.title}\n\n${notice}${body.trim()}\n`
 }
 
-export function llms(docs, released) {
+const notes = {
+  stable: '',
+  beta: ' The command is in beta, and the Mac app is not out yet.',
+  none: ' There is no published version yet: that page says how to install it today.',
+}
+
+export function llms(docs, out) {
   const list = docs.pages
     .filter((p) => p.slug)
     .map((p) => `- [${p.title}](${site}/docs/${p.slug}.md): ${p.summary}`)
@@ -69,7 +92,7 @@ export function llms(docs, released) {
 
 > One shared memory for all your AI agents: notes in one \`.knode\` file on the person's own computer, which every agent they allow can search and write through MCP. Free, open source, no account. The npm package called \`knode\` is another project.
 
-If a person asked you to install, set up or start using Knode, read ${site}/agents.md and follow it.${released ? '' : ' There is no published version yet: that page says how to install it today.'}
+If a person asked you to install, set up or start using Knode, read ${site}/agents.md and follow it.${notes[out]}
 
 ## Set up
 
@@ -89,15 +112,14 @@ ${list.join('\n')}
 export function writeAgentPages(dist) {
   const read = (file) => readFileSync(new URL(`../src/content/${file}`, import.meta.url), 'utf8')
   const docs = JSON.parse(read('docs.json'))
-  // The same rule as src/content/releases.ts.
-  const released = JSON.parse(read('releases.json')).some((r) => !r.prerelease)
+  const out = stage(JSON.parse(read('releases.json')))
   const write = (file, text) => {
     mkdirSync(path.dirname(path.join(dist, file)), { recursive: true })
     writeFileSync(path.join(dist, file), text)
   }
-  write('agents.md', agentsPage(read('agents.md'), released))
-  write('llms.txt', llms(docs, released))
-  for (const page of docs.pages) write(`docs/${page.slug || 'index'}.md`, docPage(page, released))
+  write('agents.md', agentsPage(read('agents.md'), out))
+  write('llms.txt', llms(docs, out))
+  for (const page of docs.pages) write(`docs/${page.slug || 'index'}.md`, docPage(page, out))
   console.log(`agents: ${docs.pages.length + 2} pages in Markdown`)
 }
 

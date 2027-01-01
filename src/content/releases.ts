@@ -11,8 +11,11 @@ export type Release = {
 
 export const releases = data as Release[]
 
-/** Whether there is a version to install. Until then no page offers a download. */
+/** Whether there is a stable version. Until then no page offers the app or Homebrew. */
 export const released = releases.some((r) => !r.prerelease)
+
+/** Whether only a beta of the command is out: it has an installer, and nothing else does. */
+export const beta = !released && releases.length > 0
 
 /** Where the project is followed until the first version. */
 export const repo = 'https://github.com/knodemd/knode'

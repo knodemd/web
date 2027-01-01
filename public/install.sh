@@ -15,7 +15,8 @@
 # For example: curl -fsSL https://knode.md/install.sh | sh -s -- --prefix /opt/knode
 #
 # Settings, as environment variables:
-#   KNODE_VERSION       Version to install, for example 0.2.0 (default: the latest release)
+#   KNODE_VERSION       Version to install, for example 0.2.0 (default: the latest release, or
+#                       the latest beta while there is no stable version)
 #   KNODE_INSTALL_DIR   Where to put knode (default: ~/.local/bin); --prefix wins over it
 #   KNODE_USE_SUDO      Set to 1 to use sudo when the install directory is not writable
 #   KNODE_LIBC          On Linux, gnu or musl to pick that build (default: musl on musl
@@ -53,7 +54,8 @@ Options:
   -h, --help          Show this help
 
 Settings, as environment variables:
-  KNODE_VERSION       Version to install, for example 0.2.0 (default: the latest release)
+  KNODE_VERSION       Version to install, for example 0.2.0 (default: the latest release, or
+                      the latest beta while there is no stable version)
   KNODE_INSTALL_DIR   Where to put knode (default: ~/.local/bin); --prefix wins over it
   KNODE_USE_SUDO      Set to 1 to use sudo when the install directory is not writable
   KNODE_LIBC          On Linux, gnu or musl to pick that build (default: musl on musl
@@ -98,10 +100,19 @@ latest_tag() {
   tag="${final##*/}"
   case "$tag" in
     v[0-9]*) printf '%s\n' "$tag" ;;
-    # Without a published release, GitHub sends /releases/latest to the list of releases.
-    releases) fail "no Knode release is published yet; see $RELEASES_URL" ;;
+    # Without a stable release, GitHub sends /releases/latest to the list of releases.
+    releases) latest_beta ;;
     *) fail "could not find the latest release at $url (set KNODE_VERSION to pick one)" ;;
   esac
+}
+
+# The tag of the newest pre-release, read from the feed of the releases, newest first.
+latest_beta() {
+  feed="$tmp/releases.atom"
+  download "$RELEASES_URL.atom" "$feed" || fail "could not reach $RELEASES_URL.atom"
+  tag="$(sed -n '/\/releases\/tag\/v[0-9]/{s|.*/releases/tag/\(v[0-9][0-9A-Za-z.-]*\)".*|\1|p;q;}' "$feed")"
+  [ -n "$tag" ] || fail "no Knode release is published yet; see $RELEASES_URL"
+  printf '%s\n' "$tag"
 }
 
 # The release target for this system, for example x86_64-unknown-linux-gnu.
@@ -251,6 +262,12 @@ main() {
 
   target="$(detect_target)"
 
+  tmp="$(mktemp -d 2>/dev/null || mktemp -d -t knode)"
+  # shellcheck disable=SC2064 # expand $tmp now, it is fixed from here on
+  trap "rm -rf '$tmp'" EXIT
+  trap 'exit 130' INT
+  trap 'exit 143' TERM
+
   if [ -n "${KNODE_VERSION:-}" ]; then
     tag="v${KNODE_VERSION#v}"
   else
@@ -267,14 +284,10 @@ main() {
   asset="knode-$tag-$target.tar.gz"
   base="$RELEASES_URL/download/$tag"
 
-  tmp="$(mktemp -d 2>/dev/null || mktemp -d -t knode)"
-  # shellcheck disable=SC2064 # expand $tmp now, it is fixed from here on
-  trap "rm -rf '$tmp'" EXIT
-  trap 'exit 130' INT
-  trap 'exit 143' TERM
-
-  case "$target" in
-    *-apple-darwin)
+  case "$tag:$target" in
+    # A beta is not on Homebrew and has no app.
+    *-*:*-apple-darwin) say "this is a beta of the command, not signed by Apple" ;;
+    *:*-apple-darwin)
       say "on a Mac, Homebrew keeps knode up to date: brew install knodemd/tap/knode"
       say "the Knode app includes knode too: brew install --cask knodemd/tap/knode, or https://knode.md"
       ;;

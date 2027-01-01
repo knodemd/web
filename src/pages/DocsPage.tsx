@@ -2,7 +2,7 @@ import Icon from '@/components/Icon'
 import { PageHead, Part } from '@/components/Page'
 import Reading from '@/components/Reading'
 import { docsGroups, docsPage, docsRepo } from '@/content/docs'
-import { released } from '@/content/releases'
+import { beta, released } from '@/content/releases'
 
 const groups = docsGroups.map((g) => ({
   title: g.title,
@@ -25,8 +25,13 @@ export default function DocsPage({ slug }: { slug: string }) {
           !released &&
           (slug === 'your-own-server' ? (
             <>
-              You cannot install the server yet: its code opens with the first version of Knode, and
-              these steps work from then on.
+              You cannot install the server yet: its code opens with the first stable version of
+              Knode, and these steps work from then on.
+            </>
+          ) : beta ? (
+            <>
+              Only a beta of the knode command is out: there is no Mac app and no Homebrew yet.{' '}
+              <a href="/install#h-agent">Ask your agent to set it up</a>.
             </>
           ) : (
             <>

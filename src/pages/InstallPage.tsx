@@ -1,7 +1,7 @@
 import Button from '@/components/Button'
 import { Command, PageHead, Part } from '@/components/Page'
 import { ask, askToRemove, install as t } from '@/content/install'
-import { download, released } from '@/content/releases'
+import { beta, download, released } from '@/content/releases'
 import Mark, { type MarkId } from '@/home/Mark'
 
 const ais: [MarkId, string, string][] = [
@@ -49,7 +49,10 @@ export default function InstallPage() {
             </p>
           </Part>
 
-          <Part id="h-ways" title={released ? 'Or do it yourself' : 'Downloads, coming soon'}>
+          <Part
+            id="h-ways"
+            title={released || beta ? 'Or do it yourself' : 'Downloads, coming soon'}
+          >
             <div className="pair">
               <section className="block block-violet">
                 <h3>{t.app.title}</h3>
@@ -59,7 +62,10 @@ export default function InstallPage() {
                     <p>With Homebrew</p> <Command>brew install --cask knodemd/tap/knode</Command>
                   </div>
                 )}
-                <p className="needs">{t.app.needs}</p>
+                <p className="needs">
+                  {beta && 'Coming soon. '}
+                  {t.app.needs}
+                </p>
               </section>
               <section className="block">
                 <h3>{t.cli.title}</h3>
@@ -76,6 +82,12 @@ export default function InstallPage() {
                     </div>
                   </>
                 )}
+                {beta && (
+                  <div className="way">
+                    <p>The beta, on macOS and Linux</p>
+                    <Command>curl -fsSL https://knode.md/install.sh | sh</Command>
+                  </div>
+                )}
                 <p className="needs">{t.cli.needs}</p>
               </section>
               <section className="block block-wide">
@@ -83,7 +95,10 @@ export default function InstallPage() {
                 <p>
                   {t.phone.text} <a href="/docs/ios-app">See what it does</a>.
                 </p>
-                <p className="needs">{t.phone.needs}</p>
+                <p className="needs">
+                  {beta && 'Coming soon. '}
+                  {t.phone.needs}
+                </p>
               </section>
             </div>
           </Part>
