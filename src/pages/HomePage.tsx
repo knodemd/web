@@ -150,7 +150,17 @@ export default function HomePage() {
                     <path d="M3 0h1v7H3z" />
                   </svg>
                 </summary>
-                <p>{f.a}</p>
+                <p>
+                  {f.a}
+                  {f.more && (
+                    <>
+                      {' '}
+                      <a className="underlined" href={f.more.href}>
+                        {f.more.label}
+                      </a>
+                    </>
+                  )}
+                </p>
               </details>
             ))}
           </div>

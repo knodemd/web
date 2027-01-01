@@ -4,6 +4,7 @@
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { writeAgentPages } from './agents.mjs'
+import { escape, slashed, titled } from './text.mjs'
 
 const handbook = JSON.parse(
   readFileSync(path.resolve(import.meta.dirname, '../src/content/handbook.json'), 'utf8'),
@@ -84,7 +85,12 @@ const pages = [
   ...handbook.pages.map((p) => ({
     page: p.slug ? `handbook/${p.slug}` : 'handbook',
     file: p.slug ? `handbook/${p.slug}/index.html` : 'handbook/index.html',
-    title: p.slug ? `${p.title} - Knode Handbook` : 'Handbook - Knode',
+    title: p.slug
+      ? titled(
+          p.title,
+          p.kind === 'decision' && p.number ? `Knode decision ${p.number}` : 'Knode Handbook',
+        )
+      : 'Handbook - Knode',
     description: p.slug
       ? p.summary
       : 'What Knode is, how it is made and why each decision was taken.',
@@ -92,7 +98,7 @@ const pages = [
   ...docs.pages.map((p) => ({
     page: p.slug ? `docs/${p.slug}` : 'docs',
     file: p.slug ? `docs/${p.slug}/index.html` : 'docs/index.html',
-    title: p.slug ? `${p.title} - Knode Docs` : 'Docs - Knode',
+    title: p.slug ? titled(p.title, 'Knode Docs') : 'Docs - Knode',
     description: p.slug
       ? p.summary
       : 'How to install Knode, connect your AIs and bring in your notes.',
@@ -106,23 +112,33 @@ const pages = [
 ]
 
 const site = 'https://knode.md'
-for (const { page: name, file, title, description } of pages) {
-  const app = await render(name)
+const known = new Set(pages.map((p) => p.page))
+for (const { page: name, file, ...says } of pages) {
+  const title = says.title && escape(says.title)
+  const description = says.description && escape(says.description)
+  const app = slashed(await render(name), known)
   let html = (name === 'home' ? template : page).replace('<!--app-->', () => app)
-  if (title) html = html.replace(/<title>.*?<\/title>/, `<title>${title}</title>`)
+  if (title) html = html.replace(/<title>.*?<\/title>/, () => `<title>${title}</title>`)
   if (description)
-    html = html.replace(/(<meta\s+name="description"\s+content=")[^"]*/, `$1${description}`)
+    html = html.replace(
+      /(<meta\s+name="description"\s+content=")[^"]*/,
+      (_, start) => start + description,
+    )
   const url = site + '/' + file.replace(/index\.html$/, '')
   if (name === 'not-found') html = html.replace(/\s*<link rel="canonical"[^>]*>/, '')
   else {
     html = html
       .replace(/(<link rel="canonical" href=")[^"]*(" \/>)/, `$1${url}$2`)
       .replace(/(<meta property="og:url" content=")[^"]*/, `$1${url}`)
-    if (title) html = html.replace(/(<meta\s+property="og:title"\s+content=")[^"]*/, `$1${title}`)
+    if (title)
+      html = html.replace(
+        /(<meta\s+property="og:title"\s+content=")[^"]*/,
+        (_, start) => start + title,
+      )
     if (title && description)
       html = html.replace(
         /(<meta\s+property="og:description"\s+content=")[^"]*/,
-        `$1${description}`,
+        (_, start) => start + description,
       )
   }
   mkdirSync(path.dirname(path.join(dist, file)), { recursive: true })
