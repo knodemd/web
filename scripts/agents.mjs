@@ -51,7 +51,9 @@ export function agentsPage(template, released) {
 export function docPage(page, released) {
   const notice = released
     ? ''
-    : `> Knode has no published version yet: downloads and Homebrew do not work. To install it today, follow ${site}/agents.md\n\n`
+    : page.slug === 'your-own-server'
+      ? '> The server cannot be installed yet: its repository is private until the first version of Knode. Do not try these steps today.\n\n'
+      : `> Knode has no published version yet: downloads and Homebrew do not work. To install it today, follow ${site}/agents.md\n\n`
   const body = page.body.replace(
     /\]\(\/docs(?:\/([a-z0-9-]+))?(#[^)]*)?\)/g,
     (_, slug, hash = '') => `](${site}/docs${slug ? `/${slug}` : '/index'}.md${hash})`,

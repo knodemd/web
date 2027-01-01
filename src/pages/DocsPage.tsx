@@ -22,12 +22,18 @@ export default function DocsPage({ slug }: { slug: string }) {
         current={`/docs/${slug}`}
         source={`${docsRepo}/blob/main/${page.file}`}
         notice={
-          !released && (
+          !released &&
+          (slug === 'your-own-server' ? (
+            <>
+              You cannot install the server yet: its code opens with the first version of Knode, and
+              these steps work from then on.
+            </>
+          ) : (
             <>
               There is no version to download yet, so the Homebrew and install commands do not work.
               Today, <a href="/install#h-agent">ask your agent to set it up</a>.
             </>
-          )
+          ))
         }
       />
     )
