@@ -5,6 +5,8 @@
 // Policy and the rules of Slack for apps. No lawyer has read them. Before Knode charges for anything:
 // - the LSSI asks for the postal address and the tax number of whoever offers a service for money;
 // - the terms need the price, the right to withdraw within 14 days and how to cancel;
+// - the LSSI (art. 27) asks for the steps, the language and how to correct mistakes before someone contracts;
+// - organisations need a data processing agreement (GDPR art. 28);
 // - the company that hosts Knode Cloud, and its country, go in "Who else handles it".
 
 export const legalContact = 'oss@knode.md'
@@ -25,8 +27,10 @@ export const privacy: LegalDoc = {
 ## In short
 
 - Your spaces are files on your devices. Knode needs no account.
-- Nothing leaves your devices unless you turn on sync, share something, connect an AI agent or open remote
-  access.
+- Your notes do not leave your devices unless you turn on sync, share something, connect an AI agent or open
+  remote access.
+- Knode does connect to the services you add, and downloads the models it uses. Section 10 lists every
+  connection.
 - What you sync is encrypted on your device first. Whoever runs the server cannot read your notes.
 - Knode has no analytics, no telemetry and no ads. We do not sell personal data.
 
@@ -51,9 +55,15 @@ who sees it.
 - **Secrets.** Sign-in tokens, the Telegram session, app passwords and the key of your sync account are kept
   in the keychain of the system or, where there is none, in a file that only your user can read.
 - **Settings.** Which sources are on, what you excluded and where each one stopped.
+- **A record of access.** When an AI agent asked for something, which agent, in which space and whether it was
+  allowed.
 
 Recordings are transcribed and summarised on the device, and the text in photos is read on it. All of it
 stays until you delete it. A deleted note can be recovered until you erase it for good.
+
+**If the space is synced,** erasing a note takes it out of Knode on your devices. The server or folder keeps its
+encrypted changes until the owner deletes the space there, and someone who had the key of the space could
+still open them.
 
 ## 3. Sources you connect
 
@@ -70,7 +80,10 @@ you delete it.
 | Telegram | The chats you do not exclude. Secret chats are not available to apps | Knode sends nothing |
 | Granola, Readwise | Your meetings or highlights, with a key you create there | Knode changes nothing |
 | Apple Mail, Messages, WhatsApp for Mac, Voice Memos | Their files on your Mac, with the Full Disk Access you grant | Knode never changes the original |
-| Calendar, Photos | The calendars and albums you pick, with the permission the system asks for | Knode never changes them |
+| Calendar | The events of the calendars you pick, with the names of who was invited, and their addresses only if you turn that on | Knode never changes them |
+| Photos | The albums you pick, with the date and the place of each photo. You can turn the place off, but the original file keeps its own | Knode never changes them |
+| Contacts | Names, phone numbers and addresses, to show who wrote to you in Messages, if you allow it | Knode never changes them |
+| Microphone, sound of your Mac, camera | Only when you record, take a photo or scan a code | |
 | Files and AI conversations | What you import, and the conversations of the agents you choose to capture | |
 
 Data from Google, Slack, Telegram and the rest goes straight from the service to your device. It does not
@@ -82,28 +95,44 @@ Knode's use and transfer to any other app of information received from Google AP
 [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy),
 including the Limited Use requirements. In particular:
 
-- Knode uses your Gmail data only to bring your mail into your space and show it to you and to the tools you
-  choose.
-- It is transferred only when you do it: when an AI agent you connected reads your memory, or when you sync
-  or share a space.
-- It is not used for advertising, sold, or used to train AI models.
-- No person at Knode reads it. We have no access to it in a form we can read.
+- **What Knode reads:** your Gmail address, and the messages you do not exclude, with their text, senders,
+  recipients, dates, subjects and labels. It notes the names of attachments and does not download them.
+- **What for:** to keep your mail in your space, index it on your device so that you can search it, and show it
+  to you and to the agents you allow. Nothing else.
+- **Where:** in your space and its search index, on your device, until you delete it. The sign-in token is in
+  the keychain of the system.
+- **Who receives it:** nobody, unless you let an AI agent read it, or sync or share the space. What you sync is
+  encrypted before it leaves, and if the server is Knode Cloud we hold only the encrypted copy.
+- **People:** nobody at Knode reads it. If you send us a message from it to get help, we read only what you
+  send.
+- We do not sell it, do not use it for advertising, and do not use it to decide on credit.
+- We do not use it to train AI models, and do not give it to anyone for that.
+- We will not use it in a new way until you agree to it in Knode.
 
-To remove Knode's access, disconnect Gmail in Knode or go to
+If you let an AI agent read your mail, the company behind that agent receives what it reads. **Before you do,
+check that your account there does not allow training with your content, and do not connect it if it does.**
+
+To remove Knode's access, disconnect Gmail in every space, which also asks Google to end it, or go to
 [myaccount.google.com/connections](https://myaccount.google.com/connections). To delete what Knode brought
 in, delete those notes or the space.
 
-## 5. Slack data
+## 5. Slack and Telegram data
 
 - **What is collected and why:** what the table says, to find in your own memory what was said to you.
 - **Where and for how long:** only in your space, on your devices, until you delete it. We keep no copy.
 - **Received and not used:** Slack tells Knode the id of your workspace and of your user, which are kept to
   tell accounts apart.
-- It is not used to train AI models, nor to benefit any other organisation.
+- We do not use it to train AI models or to benefit any other organisation, and do not give it to anyone for
+  that. Before you let an AI agent read it, check that your account there does not allow training with your
+  content, and do not connect it if it does.
 - **Requests** for access, transfer or deletion: [${legalContact}](mailto:${legalContact}). As we hold none of it, we will explain how to do it
   on your device.
 
-Your organisation may need to authorise Knode before you connect its workspace.
+**Connect a Slack workspace only if the organisation that runs it has authorised Knode to read, use and store its
+data.** If you are not sure, ask its administrator first.
+
+The same rules apply to your Telegram chats: they stay in your space, we do not receive them, and neither we nor
+the agents you connect may train AI models with them.
 
 ## 6. AI agents and remote access
 
@@ -127,16 +156,23 @@ A Knode server **cannot read** the text of your notes, your attachments or the n
 
 | Data | Why | For how long |
 |---|---|---|
-| The public key of your account and the name you give | To know you and show you to the people you share with | While the account exists |
-| Your devices and when they connect | To bring each one up to date, and let you sign one out | While the account exists |
-| Who is in each space, their role and who invited them | To let in only who should be | While the space is on the server |
-| The encrypted data, its size and its times | To deliver it, and to apply the limits | Until it is deleted from the server |
+| The public key of your account and the name you give | To know you and show you to the people you share with | Until you delete the account |
+| Your devices and when they connect | To bring each one up to date, and let you sign one out | Until you sign it out or delete the account |
+| Who is or was in each space, their role and who invited them, signed | To let in only who should be, and let everyone check it | While the space is on the server |
+| The encrypted data, its size, its times and who wrote it | To deliver it, and to apply the limits | While the space is on the server |
+| The ids of a deleted space and of its members | So that their devices know that it is gone | While the service exists, as a device can come back at any time |
 | Your network address | To answer, and to stop abuse | While it answers you. It is not written in a log in normal use |
+
+**If you delete your account,** your name, devices, sessions, links and the spaces that only you are in are
+deleted. In spaces you shared, your public key, your role and the encrypted changes you made stay while the space
+exists, because the others need them to check its history.
 
 What is deleted leaves the backups when they expire. Whoever you share a space with can read and copy it. A
 **read-only link** shows its note to anyone who has the link, until it ends or you delete it.
 
-The 24 recovery words are the only way into your account. We do not have them and cannot recover them.
+You get into your account with your 24 recovery words, or from a device that is already connected. If you sync
+through iCloud, the apps also keep the words in your iCloud Keychain, which Apple encrypts end to end. We never
+receive them. If you lose the words and every connected device, we cannot recover the account.
 
 ## 8. This website and messages to us
 
@@ -172,8 +208,10 @@ We give data to no one else, unless a law or a court makes us. What we cannot re
 readable form.
 
 On its own, Knode also connects to huggingface.co to download the models for search and transcripts, to Apple
-when the system downloads a language, and to GitHub or Homebrew when you install or update. They see your
-network address, and none of your notes.
+when the system downloads a language, and to GitHub or Homebrew when you install or update. When you import a web
+address, it asks that site for the page. With remote access on, it may read the public document that identifies
+an agent that asks to connect. Each service you connect receives what it needs to sign you in, such as your
+phone number for Telegram. All of them see your network address, and none receives your notes from Knode.
 
 ## 11. Your rights
 
@@ -188,13 +226,15 @@ country where you live.
 
 ## 12. Children
 
-Knode is not meant for children under 14, and we do not knowingly handle their data.
+You must be at least 14, or older if your country asks for it. We do not knowingly handle the data of anyone
+younger.
 
 ## 13. Security
 
 Connections to Knode Cloud are encrypted, and what you sync is also encrypted end to end. To report a problem,
-see [Security](https://github.com/knodemd/knode/security/policy). If a breach puts your rights at high risk,
-we will tell you and the authority as the law says.
+see [Security](https://github.com/knodemd/knode/security/policy). We will tell the authority of a breach within
+72 hours unless it is unlikely to put anyone at risk, and we will tell you without delay if the risk to you is
+high.
 
 ## 14. Changes
 
@@ -230,7 +270,10 @@ out: they can fail or change. Keep a backup of what matters to you.
 ## 4. What we ask of you
 
 - Connect only accounts, workspaces and chats that you have a right to read, and follow the terms of each
-  service and the rules of your organisation. Some organisations must authorise Knode first.
+  service and the rules of your organisation. Connect a Slack workspace only if the organisation that runs it
+  has authorised it.
+- Do not let an AI agent read what came from Google, Slack or Telegram if your account with that agent allows
+  training with your content.
 - Respect other people. Messages that others wrote, and recordings of them, are personal data. In many places
   you must tell people before you record them, or have their permission.
 - Do not use Knode to break the law, to copy what you have no right to, or to get around the limits or the
@@ -240,7 +283,7 @@ out: they can fail or change. Keep a backup of what matters to you.
 - Use Knode's registered apps at Google, Slack and Telegram only through the builds we publish. If you build
   Knode yourself, register your own.
 
-You must be at least 14 years old, or the age your country asks for.
+You must be at least 14, or older if your country asks for it.
 
 ## 5. Your content is yours
 
@@ -258,13 +301,15 @@ what they do is under the terms of whoever offers them.
 
 It is not open to the public yet. When it is, these rules apply:
 
-- **Your recovery words** are the only way into your account. If you lose them and all your devices, nobody
-  can recover what was on the server.
+- **For personal use,** until we publish a data processing agreement for organisations.
+- **Your recovery words** and your connected devices are the only ways into your account. If you lose all of
+  them, nobody can recover what was on the server.
 - **Limits.** Each account has limits of space and use, which will be shown to you.
 - **Price.** Before you pay for anything you will see its price with taxes, how long it lasts and how to
   cancel. Nothing is charged without your agreement. If you are a consumer, you will have the rights the law
   gives you, such as withdrawing within 14 days where it applies.
-- **Leaving.** You can stop at any time. Your devices keep a full copy of your spaces.
+- **Leaving.** You can stop at any time. Your notes stay on your devices. Before you delete a space or your
+  account, let Knode download any file that is only on the server: it tells you if one is missing.
 - **Suspension.** We may limit or close an account that breaks these terms or puts others at risk. Except in
   an emergency or when the law forbids it, we will tell you first and why.
 - **End of the service.** If we close it, we will tell you at least 60 days before.
@@ -273,11 +318,15 @@ It is not open to the public yet. When it is, these rules apply:
 
 Google, Slack, Telegram and the rest have their own terms, and can change or stop what they offer. A source
 may stop working because of it. Knode is not affiliated with them, nor endorsed by them. Their names and marks
-are theirs.
+are theirs. Knode uses the Telegram API and is not an official Telegram app.
 
 ## 9. No warranty, and our liability
 
-As far as the law allows:
+**If you are a consumer,** we answer for the damage we cause you as the law says, you keep all the rights it gives
+you, including those on digital services that do not match what was agreed, and nothing in this section reduces
+that.
+
+**If you use Knode for a business or an organisation,** and as far as the law allows:
 
 - Knode is offered as it is and as it is available, with no warranty that it has no errors, is never
   interrupted or suits a particular purpose;
@@ -285,9 +334,8 @@ As far as the law allows:
 - for anything else, our liability is limited to what you paid us in the 12 months before, or 50 euros if that
   is more.
 
-**Nothing here limits** liability for intent or gross negligence, for death or injury, or any other that the
-law does not let us limit. If you are a consumer, you keep all the rights that the law gives you, including
-those on digital services that do not match what was agreed.
+Nothing here limits liability for intent or gross negligence, for death or injury, or any other that the law does
+not let us limit.
 
 ## 10. Suggestions
 
@@ -296,18 +344,24 @@ repository.
 
 ## 11. Law and disputes
 
-Spanish law applies. Write to us first: most things can be solved that way. If not, the courts of Spain
-decide. If you are a consumer, you keep the protection of the law of the country where you live, and you can
-go to its courts.
+Spanish law applies. Write to us first: most things can be solved that way.
+
+**If you are a consumer,** you can go to the courts of the place where you live, and we can only bring a claim
+against you there. You also keep the protection of the law of your country. In any other case, the courts of Spain
+decide.
 
 ## 12. The rest
 
 If a part of these terms is not valid, the others stay. That we do not enforce something does not mean that we
-give it up. We may transfer these terms to whoever continues Knode, and will tell you; you can then stop using
-it.
+give it up.
 
-We may change these terms, with the date above. If a change affects a service you pay for, we will tell you at
-least 30 days before, and you can cancel. Earlier versions are in
+We may change these terms only because the law changes, for security, or because Knode adds, changes or stops a
+feature. If you have a Knode Cloud account, we will tell you in the app or by another durable means at least 30
+days before, and you can leave at no cost. A change does not apply to what happened before it. If someone else
+takes over Knode, your rights stay the same, and if you are a consumer we will ask for your agreement where the
+law requires it.
+
+Earlier versions are in
 [the repository of the site](https://github.com/knodemd/web).
 `,
 }
