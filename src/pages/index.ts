@@ -11,6 +11,7 @@ export type Page =
   | 'licenses'
   | 'legal/privacy'
   | 'legal/terms'
+  | 'legal/support'
   | 'plan'
   | 'not-found'
   | `handbook${string}`

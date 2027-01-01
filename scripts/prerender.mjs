@@ -95,6 +95,13 @@ const pages = [
     title: 'Terms of use - Knode',
     description: 'The terms of knode.md, of the builds of Knode and of Knode Cloud.',
   },
+  {
+    page: 'legal/support',
+    file: 'support/index.html',
+    title: 'Help - Knode',
+    description:
+      'How to get help with Knode: write to us, with no account, or read the documentation.',
+  },
   ...handbook.pages.map((p) => ({
     page: p.slug ? `handbook/${p.slug}` : 'handbook',
     file: p.slug ? `handbook/${p.slug}/index.html` : 'handbook/index.html',
