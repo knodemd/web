@@ -1,17 +1,18 @@
 import { StrictMode } from 'react'
-import { createRoot, hydrateRoot } from 'react-dom/client'
-import App, { pageForPath, type Page } from '@/App'
+import { hydrateRoot } from 'react-dom/client'
+import Layout from '@/components/Layout'
+import HomePage from '@/pages/HomePage'
 import '@/index.css'
 
-// Each page is prerendered at build time (see scripts/prerender.mjs) and says
-// which one it is; in development the root is empty and the path decides.
-const root = document.getElementById('root')!
-const page = (root.dataset.page as Page | undefined) ?? pageForPath(location.pathname)
-const app = (
-  <StrictMode>
-    <App page={page} />
-  </StrictMode>
-)
-
-if (root.hasChildNodes()) hydrateRoot(root, app)
-else createRoot(root).render(app)
+// The script of the home page, the only one that needs React: the others are HTML that is already
+// complete, with src/static.ts. In development every page is drawn here.
+if (import.meta.env.DEV) import('@/dev')
+else
+  hydrateRoot(
+    document.getElementById('root')!,
+    <StrictMode>
+      <Layout>
+        <HomePage />
+      </Layout>
+    </StrictMode>,
+  )

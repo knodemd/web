@@ -1,99 +1,171 @@
+import type { IconName } from '@/brand/icons'
 import Button from '@/components/Button'
 import Icon from '@/components/Icon'
-import type { IconName } from '@/brand/icons'
+import { Command, PageHead, Part } from '@/components/Page'
 
 const GH = 'https://github.com/knodemd'
 
-const pieces: { icon: IconName; title: string; state: string; text: string }[] = [
+const pieces: { icon: IconName; title: string; href: string; text: string }[] = [
   {
     icon: 'file',
-    title: 'The .knode format',
-    state: 'In design',
-    text: 'One open, documented file per map. Plain JSON you can read, diff and keep in git.',
-  },
-  {
-    icon: 'code',
-    title: 'Library',
-    state: 'In design',
-    text: 'Read and write .knode files from your own app, in Swift and TypeScript. Apache 2.0.',
-  },
-  {
-    icon: 'terminal',
-    title: 'CLI',
-    state: 'After the format',
-    text: 'One verb per action: import, search, link and export from the terminal.',
+    title: 'The format',
+    href: '/docs/format',
+    text: 'A folder with a SQLite database, your attachments and every note in Markdown. Documented, under Apache 2.0.',
   },
   {
     icon: 'connect',
-    title: 'MCP',
-    state: 'After the CLI',
-    text: 'Your map in Claude and other assistants, served from your own machine.',
+    title: 'The MCP server',
+    href: '/docs/mcp',
+    text: 'It runs on your machine, over stdio. Each client has its own key and its own permissions.',
+  },
+  {
+    icon: 'terminal',
+    title: 'The command',
+    href: '/docs/cli',
+    text: 'Create, search, link, import, export and undo from a script, on macOS and Linux.',
+  },
+  {
+    icon: 'cloud',
+    title: 'The server',
+    href: '/docs/your-own-server',
+    text: 'Knode Cloud carries encrypted changes between devices. One program, that you can host.',
+  },
+]
+
+const quick = [
+  { title: 'Create a space', code: 'knode init Notes' },
+  { title: 'Fill it with a folder of notes', code: 'knode import ~/my-notes' },
+  { title: 'Search it', code: 'knode search launch budget' },
+  { title: 'Give it to an AI', code: 'knode connect claude-code' },
+]
+
+const tools: { title: string; items: [string, string][] }[] = [
+  {
+    title: 'Find and read',
+    items: [
+      ['search', 'By words, by meaning or both.'],
+      ['read_node', 'A note, with its links and its version.'],
+      ['read_excerpt', 'Only a part of a long note.'],
+      ['projects', 'The projects, and the notes of one.'],
+      ['recent', 'What changed last.'],
+      ['read_canvas', 'A canvas, with where each thing is.'],
+      ['read_attachment', 'A file that is attached to a note.'],
+    ],
+  },
+  {
+    title: 'Write and link',
+    items: [
+      ['write_node', 'A new note, or a new version of one.'],
+      ['link_nodes', 'Join two notes and say how they relate.'],
+      ['unlink_nodes', 'Take a link away.'],
+      ['link_kinds', 'The kinds of link this space has.'],
+      ['attach_file', 'Attach a file to a note.'],
+    ],
+  },
+  {
+    title: 'Look back',
+    items: [
+      ['history', 'Who changed what, and when.'],
+      ['undo', 'Take back a change of its own.'],
+      ['delete_node', 'To Recently Deleted, where you can restore it.'],
+      ['setup_guide', 'How to set up a memory for the first time.'],
+    ],
   },
 ]
 
 export default function DevelopersPage() {
   return (
-    <>
-      <section className="hero mx-auto max-w-[1120px] px-6 pt-[clamp(40px,8vw,96px)]">
-        <p className="m-0 mb-6 font-line text-[15px] leading-[1.2] tracking-[.02em] text-accent uppercase">
-          Developers
+    <div className="page">
+      <PageHead title={['Build on', 'your memory.']} icon="code">
+        <p>
+          An open file, an MCP server and a command. Read and write your knowledge from your own
+          tools.
         </p>
-        <h1 className="m-0 font-block text-[clamp(32px,8vw,92px)] leading-[1.06] font-normal uppercase text-balance">
-          Your map,
-          <br />
-          <span className="highlight">programmable.</span>
-        </h1>
-        <p className="mt-8 mb-0 max-w-[34em] text-[clamp(18px,2vw,21px)] text-muted">
-          Your knowledge lives in an open{' '}
-          <code className="font-mono text-[.9em] text-fg">.knode</code> file. These are the tools to
-          read and write it from your own apps, your terminal and your assistant. Nothing to install
-          yet: it's being designed in public.
-        </p>
-        <div className="mt-10 flex flex-wrap gap-3">
-          <Button href={GH} primary>
+        <div className="page-actions">
+          <Button href={`${GH}/knode`} ink>
             <Icon name="github" />
-            Follow on GitHub
+            See the code
           </Button>
-          <Button href="/install">
-            <Icon name="import" />
-            How to install
-          </Button>
-          <Button href="/docs">
-            <Icon name="info" />
-            Read the docs
-          </Button>
-          <Button href={'/handbook/roadmap'}>
-            <Icon name="map" />
-            Read the roadmap
-          </Button>
+          <Button href="/docs/mcp">Read the MCP docs</Button>
         </div>
-      </section>
+      </PageHead>
+      <div className="page-body">
+        <div className="page-wrap">
+          <Part
+            id="h-quick"
+            title="From zero to asking"
+            text={
+              <>
+                First, <a href="/install">install the command</a>. Every step works without the app.
+              </>
+            }
+          >
+            <ol className="steps">
+              {quick.map((q, i) => (
+                <li key={q.code} className="block">
+                  <span aria-hidden="true">{i + 1}</span>
+                  <h3>{q.title}</h3>
+                  <Command>{q.code}</Command>
+                </li>
+              ))}
+            </ol>
+          </Part>
 
-      <section
-        aria-labelledby="h-coming"
-        className="mx-auto max-w-[1120px] px-6 pt-[clamp(64px,9vw,112px)]"
-      >
-        <h2
-          id="h-coming"
-          className="m-0 mb-8 font-line text-[15px] leading-none font-normal text-muted uppercase"
-        >
-          What's coming
-        </h2>
-        <ul className="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(min(100%,240px),1fr))] gap-4 p-0">
-          {pieces.map((p) => (
-            <li key={p.title} className="rounded-[18px] border border-line bg-panel p-7">
-              <span className="text-accent">
-                <Icon name={p.icon} className="size-7" />
-              </span>
-              <h3 className="mt-[22px] mb-1 font-block text-[22px] leading-none font-normal uppercase">
-                {p.title}
-              </h3>
-              <p className="m-0 mb-3 font-mono text-[13px] text-accent">{p.state}</p>
-              <p className="m-0 text-muted">{p.text}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-    </>
+          <Part id="h-tools" title="What there is">
+            <ul className="cards cards-two">
+              {pieces.map((p) => (
+                <li key={p.title}>
+                  <a href={p.href} className="block block-link">
+                    <Icon name={p.icon} className="block-icon" />
+                    <h3>{p.title}</h3>
+                    <p>{p.text}</p>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </Part>
+
+          <Part
+            id="h-mcp"
+            title="What an AI can do"
+            text="The tools of the MCP server. They only reach the spaces you open to that client."
+          >
+            <div className="tools">
+              {tools.map((g) => (
+                <div key={g.title} className="block">
+                  <h3>{g.title}</h3>
+                  <dl>
+                    {g.items.map(([name, text]) => (
+                      <div key={name}>
+                        <dt>
+                          <code>{name}</code>
+                        </dt>
+                        <dd>{text}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+              ))}
+            </div>
+          </Part>
+
+          <Part id="h-help" title="Take part">
+            <div className="block block-violet block-wide">
+              <h3>Knode is built in public.</h3>
+              <p>
+                A Rust core with native apps around it. Every change starts as an issue, and every
+                decision is written down with its reasons.
+              </p>
+              <div className="page-actions">
+                <Button href={`${GH}/.github/blob/main/CONTRIBUTING.md`} ink>
+                  How to contribute
+                </Button>
+                <Button href="/handbook">Read the handbook</Button>
+              </div>
+            </div>
+          </Part>
+        </div>
+      </div>
+    </div>
   )
 }

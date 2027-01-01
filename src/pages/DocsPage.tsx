@@ -1,72 +1,74 @@
-import Markdown from 'react-markdown'
-import remarkGfm from 'remark-gfm'
 import Icon from '@/components/Icon'
-import { docsPage, docsPages, docsRepo } from '@/content/docs'
+import { PageHead, Part } from '@/components/Page'
+import Reading from '@/components/Reading'
+import { docsGroups, docsPage, docsRepo } from '@/content/docs'
+import { beta, released } from '@/content/releases'
 
-function Nav({ current }: { current: string }) {
-  return (
-    <nav aria-label="Docs" className="text-sm">
-      <ul className="m-0 grid list-none gap-0.5 p-0">
-        {docsPages.map((p) => (
-          <li key={p.slug}>
-            <a
-              href={`/docs${p.slug ? `/${p.slug}` : ''}`}
-              aria-current={p.slug === current ? 'page' : undefined}
-              className={`flex gap-2.5 rounded-lg px-3 py-1.5 text-[15px] no-underline ${
-                p.slug === current ? 'bg-panel text-fg' : 'link-nav'
-              }`}
-            >
-              {p.number && (
-                <span className="w-6 shrink-0 font-mono text-[13px] leading-6 text-muted">
-                  {p.number}
-                </span>
-              )}
-              <span>{p.slug ? p.title : 'Introduction'}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </nav>
-  )
-}
+const groups = docsGroups.map((g) => ({
+  title: g.title,
+  items: g.items.map((i) => ({ href: `/docs/${i.slug}`, name: i.name })),
+}))
+const all = docsGroups.flatMap((g) => g.items)
 
 export default function DocsPage({ slug }: { slug: string }) {
-  const page = docsPage(slug) ?? docsPage('')!
+  const page = slug ? docsPage(slug) : undefined
+  if (page)
+    return (
+      <Reading
+        home={{ href: '/docs', name: 'Docs' }}
+        title={all.find((i) => i.slug === slug)?.name ?? page.title}
+        body={page.body}
+        groups={groups}
+        current={`/docs/${slug}`}
+        source={`${docsRepo}/blob/main/${page.file}`}
+        notice={
+          !released &&
+          (slug === 'your-own-server' ? (
+            <>
+              You cannot install the server yet: its code opens with the first stable version of
+              Knode, and these steps work from then on.
+            </>
+          ) : beta ? (
+            <>
+              Only a beta of the knode command is out: there is no Mac app and no Homebrew yet.{' '}
+              <a href="/install#h-agent">Ask your agent to set it up</a>.
+            </>
+          ) : (
+            <>
+              There is no version to download yet, so the Homebrew and install commands do not work.
+              Today, <a href="/install#h-agent">ask your agent to set it up</a>.
+            </>
+          ))
+        }
+      />
+    )
   return (
-    <section className="mx-auto grid max-w-[1120px] gap-10 px-6 pt-[clamp(32px,6vw,72px)] md:grid-cols-[240px_minmax(0,1fr)] md:gap-14">
-      <aside className="md:sticky md:top-24 md:self-start">
-        <details className="md:hidden" open={false}>
-          <summary className="cursor-pointer font-line text-[13px] text-muted uppercase">
-            Contents
-          </summary>
-          <div className="mt-4">
-            <Nav current={page.slug} />
-          </div>
-        </details>
-        <div className="hidden md:block">
-          <Nav current={page.slug} />
+    <div className="page">
+      <PageHead title={['Learn', 'Knode.']} icon="search">
+        <p>Install it, connect your AIs and decide what each one may read.</p>
+      </PageHead>
+      <div className="page-body">
+        <div className="page-wrap">
+          {docsGroups.map((g, i) => (
+            <Part key={g.title} id={`docs-${i}`} title={g.title}>
+              <ul className="cards">
+                {g.items.map((x) => (
+                  <li key={x.slug}>
+                    <a href={`/docs/${x.slug}`} className="block block-link">
+                      <Icon name={x.icon} className="block-icon" />
+                      <h3>{x.name}</h3>
+                      <p>{x.text}</p>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </Part>
+          ))}
+          <p className="page-end">
+            Something wrong or missing? <a href={`${docsRepo}/issues`}>Tell us on GitHub</a>.
+          </p>
         </div>
-      </aside>
-      <article className="min-w-0">
-        <p className="m-0 mb-5 font-line text-[15px] leading-[1.2] tracking-[.02em] text-accent uppercase">
-          Docs
-        </p>
-        <h1 className="m-0 mb-8 text-[clamp(30px,4.4vw,48px)] leading-[1.1] font-semibold tracking-[-.02em] text-balance">
-          {page.title}
-        </h1>
-        <div className="prose">
-          <Markdown remarkPlugins={[remarkGfm]}>{page.body}</Markdown>
-        </div>
-        <p className="mt-14 mb-0 border-t border-line pt-6">
-          <a
-            href={`${docsRepo}/blob/main/${page.file}`}
-            className="link-nav inline-flex items-center gap-2 text-[15px]"
-          >
-            <Icon name="github" />
-            Edit on GitHub
-          </a>
-        </p>
-      </article>
-    </section>
+      </div>
+    </div>
   )
 }

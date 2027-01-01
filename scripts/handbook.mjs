@@ -4,6 +4,7 @@
 import { execFileSync } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
+import { plain } from './text.mjs'
 
 const root = path.resolve(import.meta.dirname, '..')
 const repo = 'https://github.com/knodemd/handbook'
@@ -51,6 +52,14 @@ function rewrite(md, file) {
   })
 }
 
+// As many whole sentences as fit in the description of a page; if the first is longer, whole words.
+function short(text, most = 160) {
+  if (text.length <= most) return text
+  const cut = text.slice(0, most)
+  const end = cut.lastIndexOf('. ')
+  return end > 40 ? cut.slice(0, end + 1) : `${cut.slice(0, cut.lastIndexOf(' '))}…`
+}
+
 const pages = files.map((file) => {
   const raw = readFileSync(path.join(dir, file), 'utf8')
   const heading = raw.match(/^#\s+(.+)$/m)?.[1] ?? file
@@ -59,16 +68,10 @@ const pages = files.map((file) => {
     file === 'README.md' ? 'index' : file.startsWith('decisions/') ? 'decision' : 'chapter'
   // the README banner is for GitHub; the site has its own header
   const body = rewrite(raw.replace(/^<img [^>]*>\s*/m, '').replace(/^#\s+.+\n+/m, ''), file)
-  const summary =
-    body
-      .split('\n\n')
-      .find((p) => p.trim() && !/^[#|<>*-]/.test(p.trim()))
-      ?.replace(/[*`[\]]/g, '')
-      .replace(/\(\/?[^)]*\)/g, '')
-      .replace(/\s+/g, ' ')
-      .trim()
-      .slice(0, 160) ?? ''
-  return { slug: slugFor(file), file, kind, number, title, summary, body }
+  const summary = plain(
+    body.split('\n\n').find((p) => p.trim() && !/^[#|<>*-]/.test(p.trim())) ?? '',
+  )
+  return { slug: slugFor(file), file, kind, number, title, summary: short(summary), body }
 })
 
 mkdirSync(path.join(root, 'src/content'), { recursive: true })

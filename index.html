@@ -3,35 +3,78 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Knode - Connect your thoughts. Naturally.</title>
+    <title>Knode: one shared memory for all your AI agents</title>
     <meta
       name="description"
-      content="Knode turns your notes and your AI conversations into a map of knowledge that is yours, saved in an open .knode file. Native, local first, open source."
+      content="A free, open source app that gives Claude, Codex, Cursor and ChatGPT one shared memory on your Mac: your notes, mail, messages, meetings and past AI chats."
     />
-    <meta name="theme-color" content="#0B0B14" />
+    <meta name="theme-color" content="#dbdfff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#17123a" media="(prefers-color-scheme: dark)" />
     <link rel="canonical" href="https://knode.md/" />
+    <link
+      rel="alternate"
+      type="text/markdown"
+      href="/agents.md"
+      title="Set up Knode, for AI agents"
+    />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://knode.md/" />
-    <meta property="og:title" content="Knode" />
-    <meta property="og:description" content="Connect your thoughts. Naturally." />
-    <meta property="og:image" content="https://knode.md/og-image.png" />
+    <meta property="og:title" content="Knode: one shared memory for all your AI agents" />
+    <meta
+      property="og:description"
+      content="Free and open source. What you tell one AI, the others can find, in a file on your Mac."
+    />
+    <meta property="og:image" content="https://knode.md/og.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/assets/fonts/Geist.woff2" as="font" type="font/woff2" crossorigin />
     <link
       rel="preload"
-      href="/assets/fonts/GeistMono.woff2"
+      href="/assets/fonts/KnodeBlock.woff2"
       as="font"
       type="font/woff2"
       crossorigin
     />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knode.md/#website",
+            "name": "Knode",
+            "alternateName": "knode.md",
+            "url": "https://knode.md/",
+            "publisher": { "@id": "https://knode.md/#organization" }
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://knode.md/#organization",
+            "name": "Knode",
+            "alternateName": "knode.md",
+            "url": "https://knode.md/",
+            "logo": "https://knode.md/apple-touch-icon.png",
+            "description": "Knode is a free, open source shared memory for AI agents. It is not related to Knode.ai or to TD SYNNEX Knode.",
+            "sameAs": ["https://github.com/knodemd", "https://github.com/knodemd/knode"]
+          }
+        ]
+      }
+    </script>
+    <script>
+      document.documentElement.classList.add('js')
+    </script>
   </head>
   <body>
+    <!-- Cloudflare would hide the addresses in the examples of the docs from people and agents. -->
+    <!--email_off-->
     <div id="root"><!--app--></div>
     <script type="module" src="/src/main.tsx"></script>
+    <!--/email_off-->
   </body>
 </html>

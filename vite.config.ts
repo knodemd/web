@@ -12,6 +12,8 @@ export default defineConfig({
   },
   base: '/',
   build: {
-    outDir: 'dist',
+    // read, and then removed, by scripts/prerender.mjs
+    manifest: true,
+    rollupOptions: { input: { main: 'index.html', static: 'src/static.ts' } },
   },
 })

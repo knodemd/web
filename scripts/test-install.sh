@@ -55,13 +55,15 @@ make_release() {
 make_release 0.2.0
 make_release 0.1.0
 make_release 0.0.9
+make_release 0.3.0-beta.2
 # 0.0.9 has a checksum that does not match its archive.
 awk '{ print "0000000000000000000000000000000000000000000000000000000000000000  " $2 }' \
   "$work/releases/download/v0.0.9/SHA256SUMS" > "$work/sums"
 mv "$work/sums" "$work/releases/download/v0.0.9/SHA256SUMS"
 
 # A server like GitHub: /releases/latest redirects to /releases/tag/v0.2.0. Under /empty,
-# a repository with no published release: /empty/releases/latest redirects to the list.
+# a repository with no published release: /empty/releases/latest redirects to the list. Under
+# /beta, one with pre-releases only: it does the same, and its feed lists them, newest first.
 cat > "$work/server.py" <<'PY'
 import http.server, os, sys
 
@@ -75,6 +77,25 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             self.send_response(200)
             self.end_headers()
             self.wfile.write(b"no releases")
+        elif self.path == "/empty/releases.atom":
+            self.send_response(200)
+            self.end_headers()
+            self.wfile.write(b"<feed></feed>")
+        elif self.path == "/beta/releases/latest":
+            self.send_response(302)
+            self.send_header("Location", "/beta/releases")
+            self.end_headers()
+        elif self.path == "/beta/releases":
+            self.send_response(200)
+            self.end_headers()
+        elif self.path == "/beta/releases.atom":
+            self.send_response(200)
+            self.end_headers()
+            link = '<entry><link rel="alternate" type="text/html" href="https://github.com/knodemd/knode/releases/tag/%s"/></entry>\n'
+            self.wfile.write(("<feed>\n" + link % "v0.3.0-beta.2" + link % "v0.3.0-beta.1" + "</feed>").encode())
+        elif self.path.startswith("/beta/releases/download/"):
+            self.path = self.path[len("/beta"):]
+            super().do_GET()
         elif self.path.rstrip("/") == "/releases/latest":
             self.send_response(302)
             self.send_header("Location", "/releases/tag/v0.2.0")
@@ -109,6 +130,7 @@ while [ ! -s "$work/port" ]; do
 done
 releases="http://127.0.0.1:$(cat "$work/port")/releases"
 empty="http://127.0.0.1:$(cat "$work/port")/empty/releases"
+beta="http://127.0.0.1:$(cat "$work/port")/beta/releases"
 
 # uname that reports $FAKE_OS and $FAKE_ARCH.
 mkdir -p "$work/shims"
@@ -207,6 +229,12 @@ for shell in sh dash bash; do
     grep -q 'no Knode release is published yet' "$work/out" && [ ! -e "$dest/knode" ]; then
     ok "fails clearly when no release is published yet"
   else not_ok "fails clearly when no release is published yet"; fi
+
+  if run beta Darwin arm64 KNODE_RELEASES_URL="$beta" &&
+    [ "$("$dest/knode")" = "knode 0.3.0-beta.2 aarch64-apple-darwin" ] &&
+    grep -q 'this is a beta' "$work/out" && ! grep -q 'brew install' "$work/out"; then
+    ok "the newest beta while there is no stable release, without Homebrew"
+  else not_ok "the newest beta while there is no stable release, without Homebrew"; fi
 
   if with_args prefix Linux x86_64 --prefix "$work/prefix-prefix" &&
     [ "$("$work/prefix-prefix/bin/knode")" = "knode 0.2.0 x86_64-unknown-linux-gnu" ] &&
@@ -368,6 +396,12 @@ if command -v wget >/dev/null 2>&1; then
     [ "$("$dest/knode")" = "knode 0.2.0 x86_64-unknown-linux-gnu" ]; then
     ok "latest release through wget"
   else not_ok "latest release through wget"; fi
+
+  if env PATH="$nocurl" FAKE_OS=Linux FAKE_ARCH=x86_64 HOME="$work/home" \
+    KNODE_RELEASES_URL="$beta" KNODE_INSTALL_DIR="$dest" sh "$script" > "$work/out" 2>&1 &&
+    [ "$("$dest/knode")" = "knode 0.3.0-beta.2 x86_64-unknown-linux-gnu" ]; then
+    ok "the newest beta, through wget"
+  else not_ok "the newest beta, through wget"; fi
 
   if ! env PATH="$nocurl" FAKE_OS=Linux FAKE_ARCH=x86_64 HOME="$work/home" \
     KNODE_RELEASES_URL="$empty" KNODE_INSTALL_DIR="$work/bin-wget-empty" \

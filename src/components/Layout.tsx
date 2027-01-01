@@ -1,11 +1,10 @@
 import { useEffect, type ReactNode } from 'react'
-import { reveal } from '@/motion'
+import { start } from '@/site'
 import Footer from './Footer'
 import Navbar from './Navbar'
 
 export default function Layout({ children }: { children: ReactNode }) {
-  useEffect(reveal, [])
-
+  useEffect(start, [])
   return (
     <>
       <a
