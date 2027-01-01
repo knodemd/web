@@ -19,6 +19,7 @@
     />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <meta property="og:type" content="website" />
@@ -43,14 +44,26 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Organization",
-        "@id": "https://knode.md/#organization",
-        "name": "Knode",
-        "alternateName": "knode.md",
-        "url": "https://knode.md/",
-        "logo": "https://knode.md/apple-touch-icon.png",
-        "description": "Knode is a free, open source shared memory for AI agents. It is not related to Knode.ai or to TD SYNNEX Knode.",
-        "sameAs": ["https://github.com/knodemd", "https://github.com/knodemd/knode"]
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knode.md/#website",
+            "name": "Knode",
+            "alternateName": "knode.md",
+            "url": "https://knode.md/",
+            "publisher": { "@id": "https://knode.md/#organization" }
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://knode.md/#organization",
+            "name": "Knode",
+            "alternateName": "knode.md",
+            "url": "https://knode.md/",
+            "logo": "https://knode.md/apple-touch-icon.png",
+            "description": "Knode is a free, open source shared memory for AI agents. It is not related to Knode.ai or to TD SYNNEX Knode.",
+            "sameAs": ["https://github.com/knodemd", "https://github.com/knodemd/knode"]
+          }
+        ]
       }
     </script>
     <script>

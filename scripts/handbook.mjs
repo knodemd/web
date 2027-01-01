@@ -4,6 +4,7 @@
 import { execFileSync } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
+import { plain } from './text.mjs'
 
 const root = path.resolve(import.meta.dirname, '..')
 const repo = 'https://github.com/knodemd/handbook'
@@ -67,15 +68,9 @@ const pages = files.map((file) => {
     file === 'README.md' ? 'index' : file.startsWith('decisions/') ? 'decision' : 'chapter'
   // the README banner is for GitHub; the site has its own header
   const body = rewrite(raw.replace(/^<img [^>]*>\s*/m, '').replace(/^#\s+.+\n+/m, ''), file)
-  const summary =
-    body
-      .split('\n\n')
-      .find((p) => p.trim() && !/^[#|<>*-]/.test(p.trim()))
-      ?.replace(/[*`[\]]/g, '')
-      .replace(/\(\/?[^)]*\)/g, '')
-      .replace(/\s+/g, ' ')
-      .replace(/ ([,.])/g, '$1')
-      .trim() ?? ''
+  const summary = plain(
+    body.split('\n\n').find((p) => p.trim() && !/^[#|<>*-]/.test(p.trim())) ?? '',
+  )
   return { slug: slugFor(file), file, kind, number, title, summary: short(summary), body }
 })
 

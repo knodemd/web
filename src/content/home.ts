@@ -84,7 +84,7 @@ type Copy = {
     also: string
     items: { title: string; text: string }[]
   }
-  faq: { title: string; items: { q: string; a: string }[] }
+  faq: { title: string; items: { q: string; a: string; more?: { label: string; href: string } }[] }
 }
 
 export const home: Copy = {
@@ -277,14 +277,17 @@ export const home: Copy = {
       {
         q: 'Does it save everything I do?',
         a: 'No. It saves your chats with the supported AIs on your Mac, past ones too, and you can turn that off. Mail and messages come in if you connect them. Meetings, if you record them.',
+        more: { label: 'Search your past AI chats', href: '/docs/search-past-ai-chats' },
       },
       {
         q: 'I already record my meetings with Granola. Do I have to change?',
         a: 'No. Keep using it and connect it: each meeting comes in with its summary and transcript. It needs Granola’s Business or Enterprise plan. If you don’t use Granola, Knode records and transcribes your meetings on your Mac.',
+        more: { label: 'Private meeting notes', href: '/docs/private-meeting-notes' },
       },
       {
         q: 'Can an AI change or delete my notes?',
         a: 'Only in the spaces where you let it write. Every change is kept, with who made it, and you can undo it.',
+        more: { label: 'What each agent can read', href: '/docs/what-each-agent-can-read' },
       },
       {
         q: 'Do I need the app?',
@@ -297,10 +300,12 @@ export const home: Copy = {
       {
         q: 'Does it work with ChatGPT?',
         a: 'Yes. You can import your ChatGPT history. To let ChatGPT search too, turn on remote access: it takes a few steps, a free Tailscale account and your Mac on. Claude on your phone works that way too.',
+        more: { label: 'Move from ChatGPT to Claude', href: '/docs/move-from-chatgpt-to-claude' },
       },
       {
         q: 'My AI already has memory. Why another?',
         a: 'Keep it. But it only works inside that AI. Knode works with all the ones you allow, and you can open it and correct it.',
+        more: { label: 'How Knode compares', href: '/docs/compare' },
       },
       {
         q: 'Can anyone else open my file?',
