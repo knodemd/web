@@ -36,10 +36,7 @@ function asReleased(md) {
         /^> (?:Not released yet|Knode is in early development)[^\n]*\n(?:>[^\n]*\n)*\n?/gm,
         '',
       )
-      .replace(
-        / Until the first release is published, it stops and says that no release\s+is out yet\./,
-        '',
-      )
+      .replace(/ While there is no stable version, it installs the newest beta\./, '')
       .replace(/When\s+released,\s(.)/g, (_, c) => c.toUpperCase())
       .replace(/^## Later$/m, '## Also')
       // it has no address yet
