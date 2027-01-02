@@ -8,6 +8,7 @@ const routes: Record<string, Page> = {
   '/': 'home',
   '/changelog': 'changelog',
   '/brand': 'brand',
+  '/press': 'press',
   '/developers': 'developers',
   '/install': 'install',
   '/licenses': 'licenses',

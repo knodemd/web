@@ -662,6 +662,47 @@ ol.rows span {
   font: clamp(3.4px, 1vw, 12px) / 1 var(--font-mono);
   color: #818cf8;
 }
+
+/* Press */
+.press-words p {
+  user-select: all;
+}
+.press-facts > div {
+  display: grid;
+  grid-template-columns: minmax(120px, 1fr) 4fr;
+  gap: 4px 24px;
+}
+.block .press-facts {
+  margin-top: 0;
+}
+.press-facts dt {
+  font-weight: 600;
+}
+.press-shots img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.press-shots {
+  row-gap: 24px;
+}
+.press-shots p {
+  margin-top: 10px;
+  font-size: 15px;
+  color: var(--muted);
+}
+.press-phones {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 760px;
+  padding-top: 32px;
+}
+.press-phones img {
+  border-radius: 9%/4.2%;
+}
 /* nothing follows it but the footer, that comes up over it */
 .page-lost .page-head {
   min-height: 76svh;
@@ -1004,6 +1045,9 @@ ol.rows span {
     width: 28px;
     height: 28px;
     margin-bottom: 18px;
+  }
+  .press-facts > div {
+    grid-template-columns: minmax(0, 1fr);
   }
   .brand-type li {
     grid-template-columns: minmax(0, 1fr);
