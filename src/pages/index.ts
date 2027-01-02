@@ -6,6 +6,7 @@ export type Page =
   | 'home'
   | 'changelog'
   | 'brand'
+  | 'press'
   | 'developers'
   | 'install'
   | 'licenses'
@@ -26,6 +27,7 @@ export const load = {
   home: () => import('./HomePage'),
   changelog: () => import('./ChangelogPage'),
   brand: () => import('./BrandPage'),
+  press: () => import('./PressPage'),
   developers: () => import('./DevelopersPage'),
   install: () => import('./InstallPage'),
   plan: () => import('./PlanPage'),

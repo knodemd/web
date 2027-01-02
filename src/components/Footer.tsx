@@ -21,6 +21,7 @@ const columns = [
       ['Developers', '/developers'],
       ['Handbook', '/handbook'],
       ['Brand', '/brand'],
+      ['Press', '/press'],
     ],
   },
   {

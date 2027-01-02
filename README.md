@@ -16,6 +16,7 @@ come from [knodemd/brand](https://github.com/knodemd/brand).
 | `src/home/`                         | The parts of the landing page: the demo, the scene that gathers, the app screens                                            |
 | `src/content/home.ts`, `install.ts` | Their words, in English                                                                                                     |
 | `public/assets/app/`                | Screens drawn by the Mac app with invented notes                                                                            |
+| `public/assets/press/`              | The press kit of `/press`: the zip and its screenshots, smaller, copied from `13 Press Kit` of the brand kit                |
 | `src/brand/`                        | Icon and logo data copied from the brand kit                                                                                |
 | `src/index.css`                     | Tailwind, the three inks and both themes                                                                                    |
 | `scripts/prerender.mjs`             | Writes every page as real HTML after the build, and `sitemap.xml`                                                           |

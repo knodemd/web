@@ -55,6 +55,13 @@ const pages = [
     description: 'The Knode brand: logo, colour, type, icons and the brand kit to download.',
   },
   {
+    page: 'press',
+    file: 'press/index.html',
+    title: 'Press kit - Knode',
+    description:
+      'The Knode press kit to download: logos, app icons, screenshots, descriptions and a fact sheet.',
+  },
+  {
     page: 'developers',
     file: 'developers/index.html',
     title: 'Developers - Knode',
